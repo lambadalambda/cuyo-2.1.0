@@ -1,0 +1,30 @@
+# Autotools/configure outputs
+/Makefile
+/config.h
+/config.log
+/config.status
+/stamp-h1
+/autom4te.cache/
+
+# Generated subdirectory Makefiles
+/src/Makefile
+/data/Makefile
+/docs/Makefile
+/icons/Makefile
+/po/Makefile
+
+# Compiler/linker outputs
+*.o
+*.lo
+*.la
+*.dSYM/
+/src/cuyo
+
+# Automake dependency directories
+.deps/
+
+# Parser/build byproducts
+/src/parser.output
+/data/used_images
+/data/used_sounds
+/data/used_levels
