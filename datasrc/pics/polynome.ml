@@ -24,13 +24,13 @@ let zweidrittelpi = pi*.2.0*.drittel
 exception Nullpolynom
 
 let loese_0 a = if a=0.0  then raise Nullpolynom  else []
-  (* loese_0 a löst a=0 *)
+  (* loese_0 a lÃ¶st a=0 *)
 
 let loese_1 a b = if a=0.0  then loese_0 b  else [-.b/.a]
-  (* loese_1 a b löst ax+b=0 *)
+  (* loese_1 a b lÃ¶st ax+b=0 *)
 
 let loese_1'_2' a b c d e f =
-  (* loese_1'_2' a b c d e f löst das System
+  (* loese_1'_2' a b c d e f lÃ¶st das System
        ay + b = 0
        cxy + dx + ey + f = 0 *)
   let ys = try
@@ -59,7 +59,7 @@ let loese_2 a b c = if a=0.0
   else loese_2_normiert (b/.a) (c/.a)
 
 let loese_1_2' a b c d e f g =
-  (* loese_1_2' a b c d e f g löst das System
+  (* loese_1_2' a b c d e f g lÃ¶st das System
        ax + by + c = 0
        dxy + ex + fy + g = 0 *)
   if a=0.0
@@ -74,7 +74,7 @@ let loese_1_2' a b c d e f g =
       ys
 
 let loese_2'_2' a b c d e f g h =
-  (* loese_2'_2' a b c d e f g h löst das System
+  (* loese_2'_2' a b c d e f g h lÃ¶st das System
        axy + bx + cy + d = 0
        exy + fx + gy + h = 0 *)
   if a=0.0
@@ -83,14 +83,14 @@ let loese_2'_2' a b c d e f g h =
     then loese_1_2' f g h a b c d
     else
       (* Die erste Gleichung ist x*(ay+b)=-(cy+d)
-         Zunächst behandeln wir den Sonderfall ay+b=0 *)
+         ZunÃ¤chst behandeln wir den Sonderfall ay+b=0 *)
       let y_sonder = -.b/.a  in  (* Wir wissen schon a<>0.0 *)
       let loes_sonder = if c*.y_sonder+.d = 0.0
-      then (* Erste Gleichung tatsächlich erfüllt *)
+      then (* Erste Gleichung tatsÃ¤chlich erfÃ¼llt *)
         List.map (fun x -> x,y_sonder)
           (loese_1 (e*.y_sonder+.f) (g*.y_sonder+.h))
       else []  in
-      (* Sonst können wir x=-(cy+d)/(ay+b) substituieren.
+      (* Sonst kÃ¶nnen wir x=-(cy+d)/(ay+b) substituieren.
          Wir erweitern die zweite Gleichung mit ay+b und erhalten
            - e(cy+d)y - f(cy+d) + gy(ay+b) + h(ay+b) = 0 *)
       let ys = loese_2 (g*.a-.e*.c) (g*.b+.h*.a-.e*.d-.f*.c) (h*.b-.f*.d)  in
@@ -124,15 +124,15 @@ let loese_3 a b c d = if a=0.0
              Dann: t^2 + 2it + j = 0 *)
         let i2 = i*.i  in
         if i2<=j
-          then (* Für t gibt es keine reelle Lösung (außer im Spezialfall
-                  i^2=j). Dafür gibt es drei reelle Lösungen für y,
-                  (also natürlich alle über die "|t|^2=j"-Schiene). *)
+          then (* FÃ¼r t gibt es keine reelle LÃ¶sung (auÃŸer im Spezialfall
+                  i^2=j). DafÃ¼r gibt es drei reelle LÃ¶sungen fÃ¼r y,
+                  (also natÃ¼rlich alle Ã¼ber die "|t|^2=j"-Schiene). *)
             let alpha = (atan2 (sqrt (j-.i2)) (-.i))*.drittel  in
               (* t=(j^1/2, 3*alpha) in Polardarstellung *)
             let k=2.0*.(sqrt (-.h))  in    (* k=2*|z| *)
             [k*.(cos alpha)-.e; k*.(cos (alpha+.zweidrittelpi))-.e;
               k*.(cos (alpha-.zweidrittelpi))-.e]
-          else (* Jetzt ist |t|^2=j unmöglich. Also wird nur das reelle z
+          else (* Jetzt ist |t|^2=j unmÃ¶glich. Also wird nur das reelle z
                   weiterverfolgt. *)
             let t = sqrt(i2-.j)-.i  in
             let z = if t<0.0
@@ -162,13 +162,13 @@ let loese_4 a b c d e = if a=0.0
           (loese_3 1.0 0.0 j k))
         else
           (* Ziel: Faktorisierung in zwei quadratische Polynome.
-             Das wären dann (y^2 + my + l/n) und (y^2 - my + n).
+             Das wÃ¤ren dann (y^2 + my + l/n) und (y^2 - my + n).
              Da nichtreelle Nullstellen paarweise konjugiert auftreten,
              ist das auf jeden Fall mit rellem m und n machbar.
              Wir erhalten das System:
                j = n-m^2+l/n  und  k = mn-ml/n
              m=0 ist ausgeschlossen, da sonst k=0, also unter
-             Äquivalenzumformungen:
+             Ã„quivalenzumformungen:
                m^2+j = n+l/n  und  k/m = n-l/n
                m^2+j+k/m = 2n und  m^2+j-k/m = 2l/n
                4l = m^4 + 2jm^2 + j^2 - k^2/m^2  und  n = (m^2+j+k/m)/2 *)
@@ -194,7 +194,7 @@ let rec loese_2_2 a20 a11 a02 a10 a01 a00 b20 b11 b02 b10 b01 b00 =
     let c01 = a01/.a20  in
     let c00 = a00/.a20  in
     (* Also ist die erste Gleichung x^2 + (c11y+c10)x + (c02y^2+c01y+c00) = 0
-       Die Lösung ist x = d1y + d0 +- w mit w = sqrt (e2y^2 + e1y + e0) *)
+       Die LÃ¶sung ist x = d1y + d0 +- w mit w = sqrt (e2y^2 + e1y + e0) *)
     let d1 = -.c11/.2.0  in
     let d0 = -.c10/.2.0  in
     let e2 = d1*.d1 -. c02  in
@@ -212,7 +212,7 @@ let rec loese_2_2 a20 a11 a02 a10 a01 a00 b20 b11 b02 b10 b01 b00 =
     let h0 = b20*.f0 +. b10*.d0 +. b00  in
     let i1 = b20*.g1 +. b11  in
     let i0 = b20*.g0 +. b10  in
-    (* Das quadrieren wir. Wegen des +- bleibt die Lösungsmenge gleich. *)
+    (* Das quadrieren wir. Wegen des +- bleibt die LÃ¶sungsmenge gleich. *)
     let ys = loese_4
       (h2*.h2 -. i1*.i1*.e2)
       (2.0*.h2*.h1 -. i1*.i1*.e1 -. 2.0*.i1*.i0*.e2)
@@ -221,10 +221,10 @@ let rec loese_2_2 a20 a11 a02 a10 a01 a00 b20 b11 b02 b10 b01 b00 =
       (h0*.h0 -. i0*.i0*.e0)  in
     List.concat (List.map
       (fun y ->
-        (* Kommt diese Lösung von der +w oder von der -w Variante?
+        (* Kommt diese LÃ¶sung von der +w oder von der -w Variante?
            Um das herauszufinden testen wir, welches entsprechende x die
-           zweite Gleichung besser löst. Nicht, welche genau löst, denn
-           (im Gegensatz zu obigen Tests von Koeffizienten auf 0) muß mit
+           zweite Gleichung besser lÃ¶st. Nicht, welche genau lÃ¶st, denn
+           (im Gegensatz zu obigen Tests von Koeffizienten auf 0) muÃŸ mit
            numerischen Ungenauigkeiten gerechnet werden. *)
         let w2 = e2*.y*.y +. e1*.y +. e0  in
         if w2<0.0

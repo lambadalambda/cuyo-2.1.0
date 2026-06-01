@@ -25,10 +25,10 @@ class Str;
 
 
 /* In dieser Datei werden all die Dinge definiert, von denen ich nicht
-   weiß, wo ich sie hin tun soll. Unter anderem ein paar globale Variablen. */
+   weiÃŸ, wo ich sie hin tun soll. Unter anderem ein paar globale Variablen. */
 
 
-/** True, wenn -d übergeben wurde, d. h. im Debug-Modus. */
+/** True, wenn -d Ã¼bergeben wurde, d. h. im Debug-Modus. */
 extern bool gDebug;
 
 /** Pfad, wo das Cuyo-Programm liegt, das aufgerufen wurde (aus
@@ -36,10 +36,10 @@ extern bool gDebug;
     Leveln zu suchen. */
 extern Str gCuyoPfad;
 
-/** True, wenn der Benutzer den Namen einer ld-Datei übergeben hat. */
+/** True, wenn der Benutzer den Namen einer ld-Datei Ã¼bergeben hat. */
 extern bool gDateiUebergeben;
 
-/** Wenn eine ld-Datei übergeben wurde, dann ist das der Name davon. */
+/** Wenn eine ld-Datei Ã¼bergeben wurde, dann ist das der Name davon. */
 extern Str gLevelDatei;
 
 
@@ -47,20 +47,20 @@ extern Str gLevelDatei;
 
 
 /** Entfernt von p alles, was nach dem ersten Punkt kommt. Ist dazu da
-    um aus einem "bla.xpm", was unter pics steht, den Namen für Programme
+    um aus einem "bla.xpm", was unter pics steht, den Namen fÃ¼r Programme
     zu extrahieren. */
 Str picsEndungWeg(const Str & p);
 
 
 /** d sollte ein Pfad mit Dateiname sein. Liefert nur den Pfad-Anteil
-    zurück (d. h. alles vor dem letzten "/". Liefert "./", falls d keinen
-    "/" enthält. */
+    zurÃ¼ck (d. h. alles vor dem letzten "/". Liefert "./", falls d keinen
+    "/" enthÃ¤lt. */
 Str nimmPfad(Str d);
 
 
 /** d sollte ein Pfad mit Dateiname sein. Liefert nur den nicht-Pfad-Anteil
-    zurück (d. h. alles nach dem letzten "/". Liefert alles, falls d keinen
-    "/" enthält. */
+    zurÃ¼ck (d. h. alles nach dem letzten "/". Liefert alles, falls d keinen
+    "/" enthÃ¤lt. */
 Str vergissPfad(Str d);
 
 

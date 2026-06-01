@@ -39,7 +39,7 @@ class BlopGitter: public BlopBesitzer {
   BlopGitter(bool re, Spielfeld * spf);
   ~BlopGitter();
 
-  /** Löscht alles */
+  /** LÃ¶scht alles */
   void init();
 
   /** Liefert true, wenn was am platzen ist */
@@ -50,17 +50,17 @@ class BlopGitter: public BlopBesitzer {
       soll. */
   void animiere();
 		
-  /** Liefert ein Feldinhalt zurück */
+  /** Liefert ein Feldinhalt zurÃ¼ck */
   const Blop & getFeld(int x, int y) const;
 
-  /** Liefert ein Feldinhalt zurück */
+  /** Liefert ein Feldinhalt zurÃ¼ck */
   Blop & getFeld(int x, int y);
 
   /** liefert true, wenn der Blob bei x, y sich mit b verbinden kann. */
   bool getFeldVerbindbar(int x, int y, const Blop & b) const;
 	
   /** liefert die Feldart bei x, y; (d. h. grau oder gras oder leer
-      oder normaler Stein oder außerhalb vom Spielfeld). */
+      oder normaler Stein oder auÃŸerhalb vom Spielfeld). */
   int getFeldArt(int x, int y) const;
 
   /** Testet das Verhalten des Blobs bei x,y. Liefert false, wenn es den
@@ -71,7 +71,7 @@ class BlopGitter: public BlopBesitzer {
       sonstwie grad animiert ist).  */
   //void verschiebBlop(int x1, int y1, int x2, int y2);
 
-  /** liefert eine VerbindungsBitliste für den Blop bei x, y. */
+  /** liefert eine VerbindungsBitliste fÃ¼r den Blop bei x, y. */
   int getBesitzVerbindungen(int x, int y) const;
   /** liefert true, wenn (x,y) im Spielfeld liegt */
   bool koordOK(int x, int y) const;
@@ -80,22 +80,22 @@ class BlopGitter: public BlopBesitzer {
   *  einer der Hexmodus-Rand-Blops.
   *  Im Moment testen wir gar nicht, ob wir im Hexmodus
   *  sind (und wenn ja, in einer geeigneten Spalte). Das
-  *  heißt, dass ein bisschen Zeit verschwendet wird, wenn
+  *  heiÃŸt, dass ein bisschen Zeit verschwendet wird, wenn
   *  Cual-Code an eine der gar nicht sichtbaren Stellen
   *  malt.
   */
   bool koordMalOK(int x, int y) const;
-  /** Setzt, ob die Rüberreihe existiert. */
+  /** Setzt, ob die RÃ¼berreihe existiert. */
   void setRueberReihe(bool ex);
-  /** Liefert die Anzahl der Zeilen zurück, d. h. normalerweise
-      gry; aber wenn die Rübergebreihe existiert, dann eins mehr. */
+  /** Liefert die Anzahl der Zeilen zurÃ¼ck, d. h. normalerweise
+      gry; aber wenn die RÃ¼bergebreihe existiert, dann eins mehr. */
   int getGrY() const;
   /** Liefert true, wenn man mal wieder testen sollte, ob was
       platzt. Achtung: Das Flag wird bei diesem Aufruf gleich
-      gelöscht. */
+      gelÃ¶scht. */
   bool getTestPlatz();
-  /** Liefert true, wenn (x, y) leer ist und das erste nichtleere darüber
-      schwebend ist. Wird von Fall benötigt. */
+  /** Liefert true, wenn (x, y) leer ist und das erste nichtleere darÃ¼ber
+      schwebend ist. Wird von Fall benÃ¶tigt. */
   bool testPlatzSpalte(int x, int y);
   
   /** Sendet an alle Blops das connect-Event. */
@@ -105,19 +105,19 @@ class BlopGitter: public BlopBesitzer {
 
  protected:
 
-  /** _die_ Spielfelddaten. Letzte Zeile für die Rüberreihe. */
+  /** _die_ Spielfelddaten. Letzte Zeile fÃ¼r die RÃ¼berreihe. */
   Blop mDaten[grx][gry + 1];
-  /** Extra-Zeile nur-Bildstapel-Blops, für den unteren Bereich
+  /** Extra-Zeile nur-Bildstapel-Blops, fÃ¼r den unteren Bereich
       im Hex-Modus. (Nur jeder zweite dieser Blops wird verwendet.) */
   Blop mHexExtra[grx];
 
   /** True, wenn mal wieder getestet werden sollte, ob was platzt. */
   //bool mTestPlatz;
 	
-  /** Existiert die Rüberreihe? */
+  /** Existiert die RÃ¼berreihe? */
   bool mRueberReihe;
 
-  /** Punkte, die während der Animationen angefallen sind */
+  /** Punkte, die wÃ¤hrend der Animationen angefallen sind */
   //int mNeuePunkte;
 };
 

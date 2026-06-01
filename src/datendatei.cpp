@@ -43,7 +43,7 @@ DatenDatei::~DatenDatei() {
 
 
 /** Entfernt alles, was bisher geladen wurde. Aufrufen, wenn man alles
-    neu laden möchte. */
+    neu laden mÃ¶chte. */
 void DatenDatei::leeren() {
   delete mDaten;
   mDaten = new DefKnoten();
@@ -54,7 +54,7 @@ void DatenDatei::leeren() {
 
 
 
-/** Lädt die angegebene Datei. (Kann mehrmals aufgerufen werden, um
+/** LÃ¤dt die angegebene Datei. (Kann mehrmals aufgerufen werden, um
     mehrere Dateien gleichzeitig zu laden.) */
 void DatenDatei::laden(const Str & name) {
   parse(name, mDaten);
@@ -89,7 +89,7 @@ Str DatenDatei::getSquirrelPosString() const {
 }
 
 
-/** Das Eichhörnchen klettert weiter weg von der Wurzel. Wird von
+/** Das EichhÃ¶rnchen klettert weiter weg von der Wurzel. Wird von
     DatenDateiPush benutzt. */
 void DatenDatei::kletterWeiter(const Str & na, const Version & version) {
 
@@ -110,7 +110,7 @@ void DatenDatei::kletterWeiter(const Str & na, const Version & version) {
 
 
 
-/** Liefert die Squirrel-Position zurück (und zwar
+/** Liefert die Squirrel-Position zurÃ¼ck (und zwar
     mSquirrelCodeKnoten; siehe dort). */
 DefKnoten * DatenDatei::getSquirrelPos() const {
   return mSquirrelCodeKnoten;
@@ -124,7 +124,7 @@ DefKnoten * DatenDatei::getSquirrelPos() const {
 
 
 /** Liefert den angegebenen Eintrag beim Squirrel.
-    Prüft, ob der Typ der gewünschte ist.
+    PrÃ¼ft, ob der Typ der gewÃ¼nschte ist.
     Liefert 0, wenn's den Eintrag nicht gibt, aber defaultVorhanden.
     Throwt bei sonstigem Fehler. */
 Knoten * DatenDatei::getEintragKnoten(const Str & schluessel,
@@ -171,7 +171,7 @@ const DatenKnoten * DatenDatei::getEintrag(const Str & schluessel,
     return 0;
 }
 
-/** Dito für Wörter. Default für def ist "". */
+/** Dito fÃ¼r WÃ¶rter. Default fÃ¼r def ist "". */
 Str DatenDatei::getWortEintragOhneDefault(const Str & schluessel,
 					       const Version & version) const {
   return getEintrag(schluessel,version,false,type_WortDatum)->getWort();
@@ -258,8 +258,8 @@ ListenKnoten * DatenDatei::getListenEintrag(const Str & schluessel,
   Knoten * e = getEintragKnoten(schluessel, version, defaultVorhanden,
 				type_ListenKnoten);
   if (e) {
-    /* Früher freute sich der Aufrufer darüber, daß er wusste, daß die
-       Liste nur Wörter enthält. Es könnten noch Probleme existieren */
+    /* FrÃ¼her freute sich der Aufrufer darÃ¼ber, daÃŸ er wusste, daÃŸ die
+       Liste nur WÃ¶rter enthÃ¤lt. Es kÃ¶nnten noch Probleme existieren */
     ListenKnoten * ret = (ListenKnoten*) e;
     for (int i = 0; i < ret->getLaenge(); i++)
       if (ret->getKind(i)->type() != type_DatenKnoten)
@@ -271,8 +271,8 @@ ListenKnoten * DatenDatei::getListenEintrag(const Str & schluessel,
 
 
 
-/** Sucht einen Code beim Squirrel oder näher an der Wurzel.
-    Behält den Besitz am Code/an der VarDefinition.
+/** Sucht einen Code beim Squirrel oder nÃ¤her an der Wurzel.
+    BehÃ¤lt den Besitz am Code/an der VarDefinition.
     Throwt bei nicht-existenz. */
 Code * DatenDatei::getCode(const Str & name,
 			   const Version & version, bool defaultVorhanden) {

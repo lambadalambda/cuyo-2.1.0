@@ -22,18 +22,18 @@ open Farbe
 type punkt = float * float
 
 type bildchen = int * int * (punkt -> farbe)
-  (* Die ints sind Breite und Höhe in Elementarquadraten *)
+  (* Die ints sind Breite und HÃ¶he in Elementarquadraten *)
 
 val monochrom: farbe -> int -> int -> bildchen
 val spiegel_x: bildchen -> bildchen
 val kombiniere_bildchen: int -> int -> (int * int * bildchen) list -> bildchen
-  (* Breite, Höhe, zu kombinierende Bildchen mit Positionen *)
+  (* Breite, HÃ¶he, zu kombinierende Bildchen mit Positionen *)
 val ueberlagerung: bildchen -> bildchen -> bildchen option -> bildchen
   (* ueberlagerung unten oben maske
-     malt oben über unten.
+     malt oben Ã¼ber unten.
      Dabei wird die Transparenz von oben aus dem durchsichtig-Kanal von
      maske genommen. Ist maske None, so stattdessen aus dem von oben.
-     Breite und Höhe des Ergebnisses sind die von unten. *)
+     Breite und HÃ¶he des Ergebnisses sind die von unten. *)
 
 
 
@@ -46,15 +46,15 @@ val abstrahiere : int -> pixelbild -> bildchen
   (* Der int ist die Anzahl an Pixeln pro Elementarquadrat. *)
 
 val ausschnitt : int -> int -> int -> int -> pixelbild -> pixelbild
-  (* Die ints sind x0,y0,x1,y1. Der Ausschnitt ist von (x0,y0) einschließlich
-     bis (x1,y1) ausschließlich. *)
+  (* Die ints sind x0,y0,x1,y1. Der Ausschnitt ist von (x0,y0) einschlieÃŸlich
+     bis (x1,y1) ausschlieÃŸlich. *)
 val kleb : bool -> pixelbild -> pixelbild -> pixelbild
-  (* Hängt die Bilder aneinander. Der bool gibt an, ob das waagerecht
-     geschehen soll (sonst senkrecht). Je nachdem muß die Höhe oder Breite
-     der Bilder übereinstimmen. *)
+  (* HÃ¤ngt die Bilder aneinander. Der bool gibt an, ob das waagerecht
+     geschehen soll (sonst senkrecht). Je nachdem muÃŸ die HÃ¶he oder Breite
+     der Bilder Ã¼bereinstimmen. *)
 val durchschnitt : int -> pixelbild -> pixelbild
   (* Es werden je n*n pixel zusammengefasst, wobei n der int ist.
-     Es wird erwartet, daß die Maße des Bildes durch n teilbar sind. *)
+     Es wird erwartet, daÃŸ die MaÃŸe des Bildes durch n teilbar sind. *)
 
 val extrahiere_farben: pixelbild -> palette * farbkarte
 val extrahiere_verteilung : pixelbild -> farbverteilung
@@ -77,7 +77,7 @@ val gib_xpm_aus_anzahl: ?methode:farbreduktions_methode ->
   rgb_farbe -> int -> string -> pixelbild -> unit
 val gib_xpm_aus: ?methode:farbreduktions_methode ->
   rgb_farbe -> string -> pixelbild -> unit
-  (* Die rgb_farbe wird bei Mischfarben für durchsichtig und hintergrund
+  (* Die rgb_farbe wird bei Mischfarben fÃ¼r durchsichtig und hintergrund
      benutzt.
      Der string ist der Dateiname.
      Die letzten beiden Versionen reduzieren auf eine Anzahl an Farben.

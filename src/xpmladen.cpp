@@ -41,14 +41,14 @@ static char * gDatBei;
 static char * gDatEnde;
 
 /* True, wenn eine .xpm.gz-Datei gefunden wurde. Diese Var. ist nur
-   nötig, damit wenn eine gezippte Datei gefunden wurde, die aber nicht
+   nÃ¶tig, damit wenn eine gezippte Datei gefunden wurde, die aber nicht
    von meinem Algorithmus lesbar ist, nicht ein "Datei nicht gefunden"
    ausgegeben wird. */
 static bool gDateiGezippt;
 
 
-/* Damit in ladeDateiLow nicht ein Haufen #ifdefs stehen müssen, hier
-   ein paar Dummy-Definitionen für wenn's die zlib nicht gibt. */
+/* Damit in ladeDateiLow nicht ein Haufen #ifdefs stehen mÃ¼ssen, hier
+   ein paar Dummy-Definitionen fÃ¼r wenn's die zlib nicht gibt. */
    
    
 #if !HAVE_LIBZ
@@ -67,7 +67,7 @@ bool ladeDateiLow(Str na, bool gz) {
   FILE * f = 0; // Das "= 0" ist nur um keine Warnungen zu bekommen
   gzFile gzf = 0;
 
-  /* Datei öffnen */
+  /* Datei Ã¶ffnen */
   if (gz) {
     /* Das "b" bedeutet binary-Datei. */
     gzf = gzopen(na.data(), "rb");
@@ -84,8 +84,8 @@ bool ladeDateiLow(Str na, bool gz) {
        schon haben, plus 4096 */
     int neu = bei + 4096;
 
-    /* Speicher für neu zu ladendes alloziieren. (Wenn noch nix
-       geladen war, ist gDatAnfang = 0 und realloc äquivalent zu malloc) */
+    /* Speicher fÃ¼r neu zu ladendes alloziieren. (Wenn noch nix
+       geladen war, ist gDatAnfang = 0 und realloc Ã¤quivalent zu malloc) */
     gDatAnfang = (char *) realloc(gDatAnfang, bei + neu);
   
     if (gz) {
@@ -107,7 +107,7 @@ bool ladeDateiLow(Str na, bool gz) {
   
   /* OK, jetzt ist wahrscheinlich zu viel Speicher alloziiert.
      Korrigieren wir das mal noch ein bisschen. Das "+1" ist, weil
-     wir am Ende noch eine "0" anhängen wollen. */
+     wir am Ende noch eine "0" anhÃ¤ngen wollen. */
   gDatAnfang = (char *) realloc(gDatAnfang, bei + 1);
   
   gDatEnde = gDatAnfang + bei;
@@ -123,8 +123,8 @@ bool ladeDateiLow(Str na, bool gz) {
 
 
 
-/** Läd die angegebene Datei komplett. Danach zeigt gDatAnfang auf den
-    Anfang und gDatEnde auf das Ende. Fügt außerdem noch eine 0 ans Ende
+/** LÃ¤d die angegebene Datei komplett. Danach zeigt gDatAnfang auf den
+    Anfang und gDatEnde auf das Ende. FÃ¼gt auÃŸerdem noch eine 0 ans Ende
     an.
     Liefert false, wenn die Datei nicht gefunden wird.
     Sucht auch nach der Datei na.gz. */
@@ -201,7 +201,7 @@ void liesBis(char c) {
 }
 
 
-/** Prüft, ob der String s jetzt kommt. Wenn ja, wird
+/** PrÃ¼ft, ob der String s jetzt kommt. Wenn ja, wird
     er weggelesen */
 bool kommtString(const char * s) {
   char * merk = gDatBei;
@@ -307,7 +307,7 @@ union suchbaum {
 
 
 /* Versucht die Datei na zu laden.
-   Versucht außerdem, die Datei na.gz zu laden.
+   Versucht auÃŸerdem, die Datei na.gz zu laden.
    Liefert 0, wenn keine der Dateien existiert.
    Throwt, wenn's beim Laden einen Fehler gibt.
    (Falls die SDL-Lad-Routine verwendet wird, kann nicht versucht werden,
@@ -384,17 +384,17 @@ SDL_Surface * ladXPM(Str na, RohMaske & maske) {
       } else if (kommtString("white")) {
         index->farbcode = SDL_MapRGBA(pf, 255, 255, 255, 255);
       } else if (kommtString("Background")) {
-        // Farbe vom Level-Hintergrund (für Explosion)
+        // Farbe vom Level-Hintergrund (fÃ¼r Explosion)
         index->farbcode = ld->mHintergrundFarbe.getPixel(pf);
         index->hintergrund = true;
 //       } else if (kommtString("FontDark")) {
-//         // Farbe der Schrift in dem Level (für Punkt-Ziffern)
+//         // Farbe der Schrift in dem Level (fÃ¼r Punkt-Ziffern)
 //         *index = ld->mSchriftFarbe[schrift_dunkel].getPixel(pf);
 //       } else if (kommtString("Font")) {
-//         // Farbe der Schrift in dem Level (für Punkt-Ziffern)
+//         // Farbe der Schrift in dem Level (fÃ¼r Punkt-Ziffern)
 //         *index = ld->mSchriftFarbe[schrift_normal].getPixel(pf);
 //       } else if (kommtString("FontLight")) {
-//         // Farbe der Schrift in dem Level (für Punkt-Ziffern)
+//         // Farbe der Schrift in dem Level (fÃ¼r Punkt-Ziffern)
 //         *index = ld->mSchriftFarbe[schrift_hell].getPixel(pf);
       } else {
         erwarte('#');
@@ -434,7 +434,7 @@ SDL_Surface * ladXPM(Str na, RohMaske & maske) {
 
     farben.loesch(tiefe);
 
-    /* Angeblich dürfen jetzt noch Extensionen von xpm kommen. Da kümmern wir
+    /* Angeblich dÃ¼rfen jetzt noch Extensionen von xpm kommen. Da kÃ¼mmern wir
        uns nicht weiter drum. */
 
     free(gDatAnfang);

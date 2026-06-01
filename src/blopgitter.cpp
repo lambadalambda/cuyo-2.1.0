@@ -36,7 +36,7 @@ BlopGitter::~BlopGitter() {
 }
 
 
-/** Löscht alles (am Level-Anfang) */
+/** LÃ¶scht alles (am Level-Anfang) */
 void BlopGitter::init() {
   for (int x = 0; x < grx; x++) {
     for (int y = 0; y <= gry; y++)
@@ -84,7 +84,7 @@ void BlopGitter::animiere() {
 }
 
 
-/** Liefert ein Feldinhalt zurück */
+/** Liefert ein Feldinhalt zurÃ¼ck */
 const Blop & BlopGitter::getFeld(int x, int y) const {
   CASSERT(koordMalOK(x, y));
   if (y >= getGrY()) return mHexExtra[x];
@@ -93,7 +93,7 @@ const Blop & BlopGitter::getFeld(int x, int y) const {
 
 
 
-/** Liefert ein Feldinhalt zurück */
+/** Liefert ein Feldinhalt zurÃ¼ck */
 Blop & BlopGitter::getFeld(int x, int y) {
   CASSERT(koordMalOK(x, y));
   if (y >= getGrY()) return mHexExtra[x];
@@ -104,7 +104,7 @@ Blop & BlopGitter::getFeld(int x, int y) {
 /** liefert true, wenn der Blob bei x, y sich mit b verbinden kann. */
 bool BlopGitter::getFeldVerbindbar(int x, int y, const Blop & b) const {
   if (!koordOK(x, y)) {
-    /* Außerhalb vom Rand genau dann verbinden, wenn die Sorte das
+    /* AuÃŸerhalb vom Rand genau dann verbinden, wenn die Sorte das
        Special hat */
     bool ret = true;
     if (x < 0) ret &= b.verbindetMitRand(rand_links);
@@ -132,7 +132,7 @@ void BlopGitter::verschiebBlop(int x1, int y1, int x2, int y2,
 
 
 /** liefert die Feldart bei x, y; (d. h. grau oder gras oder leer
-    oder normaler Stein oder außerhalb vom Spielfeld). */
+    oder normaler Stein oder auÃŸerhalb vom Spielfeld). */
 int BlopGitter::getFeldArt(int x, int y) const {
   if (x < 0 || x >= grx || y >= getGrY())
     return blopart_ausserhalb;
@@ -153,16 +153,16 @@ bool BlopGitter::getFeldVerhalten(int x, int y, int verhalten) const {
 }
 
 
-/** liefert eine VerbindungsBitliste für den Blop bei x, y. */
+/** liefert eine VerbindungsBitliste fÃ¼r den Blop bei x, y. */
 int BlopGitter::getBesitzVerbindungen(int x, int y) const {
   int verb = 0;
   const Blop & b = mDaten[x][y];
 	
-  /* Sonderfälle bei Sechseck-Muster:
-     os = obenschräg; 1, wenn die Verbinung nach lo / ro wirklich
-     schräg ist...*/
+  /* SonderfÃ¤lle bei Sechseck-Muster:
+     os = obenschrÃ¤g; 1, wenn die Verbinung nach lo / ro wirklich
+     schrÃ¤g ist...*/
   int os = !ld->mSechseck | mSpf->getHexShift(x);
-  /* Dito für unten */
+  /* Dito fÃ¼r unten */
   int us = !ld->mSechseck | !mSpf->getHexShift(x);
 
   /* Bei Sechtsecken keine waag. Verbindung */
@@ -202,7 +202,7 @@ bool BlopGitter::koordOK(int x, int y) const {
  *  einer der Hexmodus-Rand-Blops.
  *  Im Moment testen wir gar nicht, ob wir im Hexmodus
  *  sind (und wenn ja, in einer geeigneten Spalte). Das
- *  heißt, dass ein bisschen Zeit verschwendet wird, wenn
+ *  heiÃŸt, dass ein bisschen Zeit verschwendet wird, wenn
  *  Cual-Code an eine der gar nicht sichtbaren Stellen
  *  malt.
  */
@@ -212,17 +212,17 @@ bool BlopGitter::koordMalOK(int x, int y) const {
 
 
 
-/** Setzt, ob die Rüberreihe existiert. */
+/** Setzt, ob die RÃ¼berreihe existiert. */
 void BlopGitter::setRueberReihe(bool ex){
   mRueberReihe = ex;
   //mTestPlatz = true;
-  /* ... Ist fast sicher unnötig, weil beim Reihe rübergeben
+  /* ... Ist fast sicher unnÃ¶tig, weil beim Reihe rÃ¼bergeben
      sowieso genug passiert, was mTestPlatz auf true setzt */
 }
 
 
-/** Liefert die Anzahl der Zeilen zurück, d. h. normalerweise
-gry; aber wenn die Rübergebreihe existiert, dann eins mehr. */
+/** Liefert die Anzahl der Zeilen zurÃ¼ck, d. h. normalerweise
+gry; aber wenn die RÃ¼bergebreihe existiert, dann eins mehr. */
 int BlopGitter::getGrY() const{
   return mRueberReihe ? gry + 1 : gry;
 }
@@ -230,7 +230,7 @@ int BlopGitter::getGrY() const{
 
 /** Liefert true, wenn man mal wieder testen sollte, ob was
 platzt. Achtung: Das Flag wird bei diesem Aufruf gleich
-gelöscht. */
+gelÃ¶scht. */
 /*
 bool BlopGitter::getTestPlatz(){
   bool r = mTestPlatz;
@@ -242,7 +242,7 @@ bool BlopGitter::getTestPlatz(){
 bool BlopGitter::testPlatzSpalte(int x, int y){
   if (!koordOK(x, y))
     return false;
-  /* Das Fall möchte nicht in die Rüberreihe fallen. */
+  /* Das Fall mÃ¶chte nicht in die RÃ¼berreihe fallen. */
   if (y == gry)
     return false;
   bool schon_bewegt=false;
@@ -280,7 +280,7 @@ int BlopGitter::getSpezConst(int vnr, const Blop * wer) const {
   }
 
   /* Wir wissen von nix; Blop::getSpezConst() soll den Default-Wert
-     zurückliefern. */
+     zurÃ¼ckliefern. */
   return spezconst_defaultwert;
 }
 

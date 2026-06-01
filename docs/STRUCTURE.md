@@ -30,8 +30,13 @@ Useful legacy commands:
 
 - `./configure --datadir=$(pwd)/data --localedir=$(pwd)/locale`: configure for local data lookup as described in `README`.
 - `make`: build.
+- `make app`: build `Cuyo.app` for moving into `/Applications`.
 - `make -C src run`: run the built game in debug mode.
 - `./autogen.sh`: regenerate Autotools files when changing `configure.ac` or `Makefile.am`.
+
+## Text Encoding
+
+Source, build, documentation, and maintainer text files are maintained as UTF-8. Runtime level data under `data/` and translation catalogs under `po/` preserve their original encodings unless they are deliberately migrated with parser, font, and gettext verification.
 
 ## Runtime Data Lookup
 
@@ -39,7 +44,7 @@ Runtime assets are found through `PfadIterator` in `src/pfaditerator.cpp`.
 
 - Passed level files can make their own directory the search base.
 - Installed builds use the compiled `PKGDATADIR` value.
-- Builds defining `MACOSX` ignore `PKGDATADIR` and search relative to the executable at `../Resources/`, which is the old app-bundle path.
+- macOS builds first search `Contents/Resources` when the executable is inside an app bundle, then fall back to `PKGDATADIR` for source-tree and installed command-line runs.
 - For source-tree builds configured with `--datadir=$(pwd)/data`, Automake expands runtime data to `$(datadir)/cuyo`. Create `data/cuyo -> .` or run with an equivalent local data layout.
 
 Modern macOS porting should preserve this behavior for app bundles while also making local development builds easy to run from the source tree.
@@ -66,6 +71,7 @@ Modern macOS porting should preserve this behavior for app bundles while also ma
 - `data/pics/`: PNG, XPM, and XPM.GZ images loaded by level and UI code.
 - `data/sounds/`: WAV samples and module music.
 - `data/used_*.sh`, `data/genSummary.pl`: Scripts used by the data makefile to derive generated lists and summaries.
+- `macos/build-app.sh`: Creates a macOS `.app` bundle with runtime resources and non-system Homebrew dylibs.
 
 ## macOS Porting Notes
 

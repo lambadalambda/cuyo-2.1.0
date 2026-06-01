@@ -202,8 +202,8 @@ void Code::kopiere(DefKnoten * knoten, const Code & f, bool neueBusyNummern) {
 
 
 
-/** Liefert einen String zurück, der angibt, wo dieser Code
-    definiert wurde (für Fehlermeldungen) */
+/** Liefert einen String zurÃ¼ck, der angibt, wo dieser Code
+    definiert wurde (fÃ¼r Fehlermeldungen) */
 Str Code::getDefString() const {
   return _sprintf("%s:%d", mDateiName.data(), mZeilenNr);
 }
@@ -212,11 +212,11 @@ Str Code::getDefString() const {
 
 
 
-/** Liefert zurück, wie viele Bilder dieser Code höchstens gleichzeitig
+/** Liefert zurÃ¼ck, wie viele Bilder dieser Code hÃ¶chstens gleichzeitig
     malt. Dabei wird (im Moment) der Einfachheit halber davon ausgegangen,
-    dass Ausdrücke nix malen können; dementsprechend darf getStapelHoehe()
-    dafür auch nicht aufgerufen werden. nsh wird um die Anzahl der
-    Nachbarstapel-Malungen erhöht. */
+    dass AusdrÃ¼cke nix malen kÃ¶nnen; dementsprechend darf getStapelHoehe()
+    dafÃ¼r auch nicht aufgerufen werden. nsh wird um die Anzahl der
+    Nachbarstapel-Malungen erhÃ¶ht. */
 int Code::getStapelHoehe(int & nsh) const {
   switch (mArt) {
     case weiterleit_code:
@@ -258,7 +258,7 @@ int Code::getStapelHoehe(int & nsh) const {
       int a3 = mF3->getStapelHoehe(nsh);
       return a2 > a3 ? a2 : a3;
     }
-    /* Für die ganzen Ausdruck-Codes darf getStapelHoehe() nicht aufgerufen
+    /* FÃ¼r die ganzen Ausdruck-Codes darf getStapelHoehe() nicht aufgerufen
        werden. */
     case variable_acode:
     case zahl_acode:
@@ -348,7 +348,7 @@ int Code::eval(Blop & b, bool & busy) const {
 
         /* setVariable() entscheidet anhand von mArt, was zu tun ist.
 	   Insbesondere wird die Operation vielleicht erst in der Zukunft
-	   ausgeführt. */
+	   ausgefÃ¼hrt. */
 	b.setVariable(*mVar1, w, mArt);
 
 	return 0;
@@ -371,14 +371,14 @@ int Code::eval(Blop & b, bool & busy) const {
 	 - bool1 wechseln. busy zurueckliefern <=> Wechsel 1->2
 
          (Alte Version:)
-	 A - Wenn niemand beschäftigt ist (weder ich noch Kinder), dann fängt
-             die Folge frisch an => Kind1, selbst auf beschäftigt schalten
-	 B - Wenn ich beschäftigt bin, schaue ob Kind1 beschäftigt.
+	 A - Wenn niemand beschÃ¤ftigt ist (weder ich noch Kinder), dann fÃ¤ngt
+             die Folge frisch an => Kind1, selbst auf beschÃ¤ftigt schalten
+	 B - Wenn ich beschÃ¤ftigt bin, schaue ob Kind1 beschÃ¤ftigt.
 	 C   - Wenn ja, sind wir noch in der Kind1 Folge => Kind1
 	 D   - Wenn nein, sind wir mit Kind1 fertig => Kind2
-               Außerdem selbst auf unbeschäftigt schalten, wenn Kind2 fertig ist
-               (also auf unbeschäftigt geschaltet hat)
-	   - Wenn ich selbst unbeschäftigt bin, aber ein Kind, ist irgend was
+               AuÃŸerdem selbst auf unbeschÃ¤ftigt schalten, wenn Kind2 fertig ist
+               (also auf unbeschÃ¤ftigt geschaltet hat)
+	   - Wenn ich selbst unbeschÃ¤ftigt bin, aber ein Kind, ist irgend was
              schiefgelaufen. Das kann eigentlich noch nicht mal durch Programm-
              unterbrechung passieren.
 	*/
@@ -643,9 +643,9 @@ void Code::busyReset(Blop & b) const {
 /************************************************************************/
 
 
-/** Erzeugt einen Code, der prüft, ob es die
-    gewünschten Nachbarn gibt (aus "01?"-String).
-    Der "01?"-String kann Länge 6 oder 8 haben. */
+/** Erzeugt einen Code, der prÃ¼ft, ob es die
+    gewÃ¼nschten Nachbarn gibt (aus "01?"-String).
+    Der "01?"-String kann LÃ¤nge 6 oder 8 haben. */
 Code * newNachbarCode(DefKnoten * knoten, Str datna, int znr, Str * str) {
   /* Getestet wird nachher: x & z1 == z2 */
   int l = str->length();
@@ -658,8 +658,8 @@ Code * newNachbarCode(DefKnoten * knoten, Str datna, int znr, Str * str) {
     if ((*str)[i] == '1')
       z2 |= bit;
     bit *= 2;
-    /* Wenn die Länge 6 ist, dann intern noch Fragezeichen für
-       die waagrechten Richtungen einfügen (nach den Hex-Zeichen
+    /* Wenn die LÃ¤nge 6 ist, dann intern noch Fragezeichen fÃ¼r
+       die waagrechten Richtungen einfÃ¼gen (nach den Hex-Zeichen
        1 und 4). */
     if (l == 6 && (i == 1 || i == 4))
       bit *= 2;

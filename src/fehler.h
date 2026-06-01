@@ -29,12 +29,12 @@ Modified 2001,2002,2006,2008,2010,2011,2014 by the cuyo developers
 
 
 /** Fehler, der gethrowt werden kann. Macht beim Erzeugen gleich ein
-    bisschen Aufräumarbeiten: Blop::abbruchGleichzeitig() wird aufgerufen. */
+    bisschen AufrÃ¤umarbeiten: Blop::abbruchGleichzeitig() wird aufgerufen. */
 class Fehler {
   friend Fehler iFehler(const char * fmt, ...);
 
   /** Erzeugt einen Fehler, bei dem der Text noch nicht gesetzt ist.
-      Ist nur für iFehler() gedacht. */
+      Ist nur fÃ¼r iFehler() gedacht. */
   Fehler();
 
 public:
@@ -46,12 +46,12 @@ public:
 #endif
     ;
 
-  /** Liefert true, wenn dieser Fehler gerne eine Log-Datei schicken würde,
+  /** Liefert true, wenn dieser Fehler gerne eine Log-Datei schicken wÃ¼rde,
       d. h. wenn es ein interner Fehler ist oder - bei nicht internen
-      Fehlern - wenn _keine_ ld-Datei an Cuyo übergeben wurde. */
+      Fehlern - wenn _keine_ ld-Datei an Cuyo Ã¼bergeben wurde. */
   bool getSendLog() const;
 
-  /** True, wenn ggf. "please send log" angehängt werden soll. GGf heißt:
+  /** True, wenn ggf. "please send log" angehÃ¤ngt werden soll. GGf heiÃŸt:
       Wenn getSendLog() true liefert. */
   Str getText(bool mitLog = false) const;
   
@@ -91,7 +91,7 @@ Fehler iFehler(const char * fmt, ...)
 /* PBEGIN_TRY und PEND_TRY() werden in scanner.ll und parser.yy verwendet.
    Sie fangen Fehler ab und geben sie aus, damit
    weitergeparst werden kann und mehrere Fehler gleichzeitig ausgegeben
-   werden können. (P = Parse) */
+   werden kÃ¶nnen. (P = Parse) */
 
 #define PBEGIN_TRY try {
 #define PEND_TRY(on_error) } catch (Fehler fe) {\
@@ -104,7 +104,7 @@ Fehler iFehler(const char * fmt, ...)
 
 
 
-/* Debug-Macro: Zählt, wie oft es aufgerufen wird. Gibt nach schritte
+/* Debug-Macro: ZÃ¤hlt, wie oft es aufgerufen wird. Gibt nach schritte
    vielen Malen den neuen Wert und string aus. */
 #define D_ZAEHLEN(schritte, string) do { \
   static int _zzz = 0;\

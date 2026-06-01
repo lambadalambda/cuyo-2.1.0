@@ -109,24 +109,24 @@ Modified 2002,2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 /***********************************************************************/
 /* Globale Parse-Variablen */
 
-/** Für Fehlerausgabe: Aktueller Dateiname */
+/** FÃ¼r Fehlerausgabe: Aktueller Dateiname */
 Str gDateiName;
-/** Für Fehlerausgabe: Aktuelle Zeilen-Nummer */
+/** FÃ¼r Fehlerausgabe: Aktuelle Zeilen-Nummer */
 int gZeilenNr;
 
-/** True, wenn es während des Parsens (mindestens) einen Fehler gab. */
+/** True, wenn es wÃ¤hrend des Parsens (mindestens) einen Fehler gab. */
 bool gGabFehler;
 
 
 /** Wenn der Parser aufgerufen wird, muss in DefKnoten schon ein DefKnoten
-    stehen, an den alles geparste angefügt wird. Normalerweise erzeugt man
+    stehen, an den alles geparste angefÃ¼gt wird. Normalerweise erzeugt man
     einen neuen Defknoten. Beim Includen will man da aber schon was drin
     haben.
     Siehe auch %type <defknoten> alles */
 static DefKnoten * gAktDefKnoten;
 
 //#define MAX_INCLUDE_TIEFE 16
-/** YY_BUFFER_STATE ist ein flex-Datentyp für eine Datei, an der grade
+/** YY_BUFFER_STATE ist ein flex-Datentyp fÃ¼r eine Datei, an der grade
     geparst wird. */
 //static YY_BUFFER_STATE gIncludeStack[MAX_INCLUDE_TIEFE];
 /** Aktuelle Include-Tiefe. (0 bei Hauptdatei) */
@@ -135,11 +135,11 @@ static DefKnoten * gAktDefKnoten;
 //static DefKnoten * gIncludeMerk;
 
 
-/* Beim Erzeugen eines Codes müssen einige Variablen jedes Mal übergeben
+/* Beim Erzeugen eines Codes mÃ¼ssen einige Variablen jedes Mal Ã¼bergeben
    werden:
-   - der zugehörige DefKnoten, damit ggf. noch Variablen reserviert werden
-     können (genauer: die Busy-Variable).
-   - Dateiname und Zeilennummer, damit der Code schönere Fehlermeldungen
+   - der zugehÃ¶rige DefKnoten, damit ggf. noch Variablen reserviert werden
+     kÃ¶nnen (genauer: die Busy-Variable).
+   - Dateiname und Zeilennummer, damit der Code schÃ¶nere Fehlermeldungen
      ausgeben kann.
    Damit ich das aber nicht jedes Mal eintippen muss, hier ein paar Macros:
  */
@@ -164,16 +164,16 @@ static DefKnoten * gAktDefKnoten;
 
 /* PBEGIN_TRY und PEND_TRY() fangen Fehler ab und geben sie aus, damit
    weitergeparst werden kann und mehrere Fehler gleichzeitig ausgegeben
-   werden können. Sie werden in fehler.h definiert. */
+   werden kÃ¶nnen. Sie werden in fehler.h definiert. */
 
 
 #define YYDEBUG 1
 
 
-/* Bug in Bison? Er scheint den Stack nicht automatisch vergrößern zu wollen,
-   wenn er voll ist. Es sieht so aus, als hätte er angst, dass da c++-Variablen
+/* Bug in Bison? Er scheint den Stack nicht automatisch vergrÃ¶ÃŸern zu wollen,
+   wenn er voll ist. Es sieht so aus, als hÃ¤tte er angst, dass da c++-Variablen
    vorkommen, wo er (wegen constructor und so) nicht einfach so rumalloziieren
-   kann. (Ich weiß nicht, was der LTYPE ist, von dem er nicht festgestellt hat,
+   kann. (Ich weiÃŸ nicht, was der LTYPE ist, von dem er nicht festgestellt hat,
    das er trivial ist.) */
 #define YYLTYPE_IS_TRIVIAL 1
 
@@ -345,10 +345,10 @@ typedef union YYSTYPE
 int yyerror(const char * s);
 int yylex(YYSTYPE * lvalPtr);
 
-/** Wechselt die Lex-Datei temporär. Liefert was zurück, was an popLex
-    übergeben werden muss, um wieder zurückzuschalten. Throwt evtl.
-    setzdefault wird an den Pfaditerator übergeben.
-    Wird in lex.ll definiert, weil da die nötigen Lex-Dinge definiert sind. */
+/** Wechselt die Lex-Datei temporÃ¤r. Liefert was zurÃ¼ck, was an popLex
+    Ã¼bergeben werden muss, um wieder zurÃ¼ckzuschalten. Throwt evtl.
+    setzdefault wird an den Pfaditerator Ã¼bergeben.
+    Wird in lex.ll definiert, weil da die nÃ¶tigen Lex-Dinge definiert sind. */
 void * pushLex(const char * na, bool setzdefault = false);
 void popLex(void * merkBuf);
 
@@ -2000,7 +2000,7 @@ yyreduce:
 	void * merkBuf = pushLex((yyvsp[(3) - (3)].str)->data());
 
 
-        /***** Bison-Aufruf für include-Datei *****/
+        /***** Bison-Aufruf fÃ¼r include-Datei *****/
         /* Hier muss man aufpassen, dass mit allen globalen Variablen
 	   das richtige passiert. Nichts zu tun ist bei:
 	   - gGabFehler (Fehler in include-Datei ist halt auch Fehler)
@@ -2016,7 +2016,7 @@ yyreduce:
 	gZeilenNr = 1;
 	
 	/* Der rekursive Aufruf! Hier! Live! (Die Ergebnisse werden in
-	   gAktDefKnoten eingefügt.) */
+	   gAktDefKnoten eingefÃ¼gt.) */
 	if ((yyparse()) && !gGabFehler) {
 	  print_to_stderr("Unknown error during file inclusion!\n");
 	  gGabFehler = true;
@@ -2025,7 +2025,7 @@ yyreduce:
 	gDateiName = merkDat;
 	gZeilenNr = merkZNr;
 		
-	/* Lex auf alte Datei zurückschalten */
+	/* Lex auf alte Datei zurÃ¼ckschalten */
 	popLex(merkBuf);
 	
       PEND_TRY(;);
@@ -2101,7 +2101,7 @@ yyreduce:
 /* Line 1806 of yacc.c  */
 #line 324 "parser.yy"
     {
-      /* OK, hier wird ein neuer Defknoten eröffnet. Der alte wird
+      /* OK, hier wird ein neuer Defknoten erÃ¶ffnet. Der alte wird
          auf dem Bison-Stack zwischengespeichert... */
       DefKnoten * merk = gAktDefKnoten;
       /* Neuen Defknoten erzeugen, mit dem alten als Vater */
@@ -2117,8 +2117,8 @@ yyreduce:
 #line 332 "parser.yy"
     {
 		    
-      /* Jetzt wurde gAktDefKnoten mit Inhalt gefüllt, den wir
-         zurückliefern */
+      /* Jetzt wurde gAktDefKnoten mit Inhalt gefÃ¼llt, den wir
+         zurÃ¼ckliefern */
       (yyval.knoten) = gAktDefKnoten;
       /* POP DefKnoten */
       gAktDefKnoten = (yyvsp[(2) - (4)].defknoten);
@@ -2279,7 +2279,7 @@ yyreduce:
 /* Line 1806 of yacc.c  */
 #line 417 "parser.yy"
     {
-      /* Wie gibt man einen Fehler möglichst umständlich aus?
+      /* Wie gibt man einen Fehler mÃ¶glichst umstÃ¤ndlich aus?
          (Aber so, dass er genauso aussieht wie die anderen Fehler. */
       PBEGIN_TRY
         throw Fehler("%s","Procedure names can't be single letters.");
@@ -2339,7 +2339,7 @@ yyreduce:
 /* Line 1806 of yacc.c  */
 #line 453 "parser.yy"
     {
-      /* Wie gibt man einen Fehler möglichst umständlich aus?
+      /* Wie gibt man einen Fehler mÃ¶glichst umstÃ¤ndlich aus?
          (Aber so, dass er genauso aussieht wie die anderen Fehler. */
       PBEGIN_TRY
         throw Fehler("%s","Variable names can't be single letters.");
@@ -2417,7 +2417,7 @@ yyreduce:
     {
       /* Nach else kann, muss aber kein Pfeil stehen.
          (Kein Pfeil will man vermutlich, wenn dann gleich das
-	 nächste if kommt.) */
+	 nÃ¤chste if kommt.) */
       (yyval.code) = newCode4(bedingung_code, (yyvsp[(2) - (7)].code), (yyvsp[(4) - (7)].code),
                      (yyvsp[(7) - (7)].code),
                      (yyvsp[(3) - (7)].zahl) + 2 * (yyvsp[(6) - (7)].zahl));
@@ -3027,7 +3027,7 @@ yyreduce:
 /* Line 1806 of yacc.c  */
 #line 724 "parser.yy"
     {
-      /* Wie gibt man einen Fehler möglichst umständlich aus?
+      /* Wie gibt man einen Fehler mÃ¶glichst umstÃ¤ndlich aus?
          (Aber so, dass er genauso aussieht wie die anderen Fehler. */
       PBEGIN_TRY
         throw Fehler("%s","Variable names can't be single letters.");
@@ -3535,17 +3535,17 @@ int yyerror (const char * s)  /* Called by yyparse on error */
 }
 
 
-/* Öffnet die Datei mit dem angegebenen Namen und parst sie. Das
+/* Ã–ffnet die Datei mit dem angegebenen Namen und parst sie. Das
    Ergebnis wird in den Defknoten erg geschrieben. */
 /** Komplettbeschreibung vom Parse-Vorgang siehe leveldaten.h */
 void parse(const Str & name, DefKnoten * erg) {
 
-  /* Datei öffnen, Lex initialisieren. Eigentlich bräuchte man
-     kein pushLex und popLex ganz außen; aber es ist irgendwie
+  /* Datei Ã¶ffnen, Lex initialisieren. Eigentlich brÃ¤uchte man
+     kein pushLex und popLex ganz auÃŸen; aber es ist irgendwie
      sauberer. Vor allem ist dann sicher, dass ein Fehler in einem
-     früheren Parsen keine Auswirkungen auf ein späteres Parsen
+     frÃ¼heren Parsen keine Auswirkungen auf ein spÃ¤teres Parsen
      hat.
-     true = Default-Pfad merken für die Includes. (wird an den
+     true = Default-Pfad merken fÃ¼r die Includes. (wird an den
             Pfaditerator weitergegeben.) */
   void * merkBuf = pushLex(name.data(), true);
 
@@ -3559,15 +3559,15 @@ void parse(const Str & name, DefKnoten * erg) {
   
   /* Hier findet das Parsen statt. Man beachte: Um Flex und Bison nicht
      zu verwirren, kann yyparse() nicht mit throw verlassen werden.
-     Deshalb brauchen wir nix zu catchen, um alles wieder aufräumen zu
-     können. */
+     Deshalb brauchen wir nix zu catchen, um alles wieder aufrÃ¤umen zu
+     kÃ¶nnen. */
   int perg = yyparse();
   
-  /* Datei schließen, lex zurücksetzen. */
+  /* Datei schlieÃŸen, lex zurÃ¼cksetzen. */
   popLex(merkBuf);
   
   
-  /* Hier werden vermutlich mehr Bedingungen getestet als nötig. */
+  /* Hier werden vermutlich mehr Bedingungen getestet als nÃ¶tig. */
   if (perg || gGabFehler)
     throw Fehler("%s","There have been errors parsing the level description files.");
   

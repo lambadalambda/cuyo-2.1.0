@@ -47,11 +47,11 @@ Modified 2006-2008,2010,2011,2014 by the cuyo developers
 /*****************************************************************************/
 
 DrawDing::DrawDing(const Str & text, int hotkey,
-   	           int binSubBereich, /* Subbereich, zu dem dieses Drawding gehˆrt */
+                   int binSubBereich, /* Subbereich, zu dem dieses Drawding geh√∂rt */
                    int x, int y,
 		   int align /*= AlignHCenter*/,   /* Akzeptiert nur waagerechtes Zeug,
 				       senkrecht ist immer zentriert. */
-                   Font * font, /*= NULL*/  /* Default h‰ngt von aktSubBereich ab */
+                   Font * font, /*= NULL*/  /* Default h√§ngt von aktSubBereich ab */
 		   int * xmin /*= NULL*/, int * xmax /*= NULL*/
 		   /* Wenn die !=0 sind, wird dort schon mal unsere Ausdehung
 		      reingeschrieben. */) :
@@ -97,8 +97,8 @@ DrawDing::DrawDing(int bild, int bildchen, int x, int y) :
     mX0(x-gric/2), mX1(x+gric/2), mY0(y-gric/2), mY1(y+gric/2), mXPos(mX0),
     mAbschneiden(false) {}
 
-/* Wenn man nicht mˆchte, dass das Bild zur Grˆﬂe des Hintergrundrahmens
-   beitr‰gt, w‰re es vielleicht inzwischen sauberer, binsubbereich auf
+/* Wenn man nicht m√∂chte, dass das Bild zur Gr√∂√üe des Hintergrundrahmens
+   beitr√§gt, w√§re es vielleicht inzwischen sauberer, binsubbereich auf
    subbereich_keiner zu setzen (und in anzeigen() einbauen, dass das
    erlaubt ist) */
 /* Folgende Funktion geht grad nicht: */
@@ -247,7 +247,7 @@ void MenuEintrag::setSubBereich(int subBereich) {
     updateDrawDinge();
 }
 
-/* Aufrufen, wenn sich mˆglicherweise der Stromstatus ge‰ndert hat */
+/* Aufrufen, wenn sich m√∂glicherweise der Stromstatus ge√§ndert hat */
 void MenuEintrag::updateStrom() {
   bool neustrom = getStrom();
   if (neustrom != (mSubBereich != subbereich_keinStrom))
@@ -279,12 +279,12 @@ void MenuEintrag::deactivateAccel() {
 
 void MenuEintrag::anzeigen(int x, int y, bool graue) {
 
-  /* Unschˆn, kˆnnte irgendwann mal ein Bug werden, tut aber im Moment:
-     Eigentlich m¸sste ein Men¸Eintrag informiert werden, wenn es sich
-     ‰ndert, ob die Grauen neben ihm sitzen oder nicht, damit er ein
+  /* Unsch√∂n, k√∂nnte irgendwann mal ein Bug werden, tut aber im Moment:
+     Eigentlich m√ºsste ein Men√ºEintrag informiert werden, wenn es sich
+     √§ndert, ob die Grauen neben ihm sitzen oder nicht, damit er ein
      Graphik-Update machen kann (mit setUpdateFlag()). Im Moment werden
      die grauen aber immer nur dann verschoben, wenn auch was anderes am
-     Eintrag ver‰ndert wird, so dass die erforderlichen Graphik-Updates
+     Eintrag ver√§ndert wird, so dass die erforderlichen Graphik-Updates
      sowieso geschehen */
 
   CASSERT(mSubBereich != subbereich_nichtInitialisiert);
@@ -354,10 +354,10 @@ void MenuEintrag::anzeigen(int x, int y, bool graue) {
     // Senkrechte Kanten
     bild.malStreifenV(hx0, hy0+h1, h2, SDLTools::rect(gric-w1,gric,w1,gric));
     bild.malStreifenV(hx1-w3, hy0+h1, h2, SDLTools::rect(2*gric,gric,w3,gric));
-    // Fl‰che
+    // Fl√§che
     if (w2>0 && h2>0)
       Area::fillRect(hx0+w1, hy0+h1, w2, h2, Color(50, 50, 120));
-        /* Wenn diese Farbe ge‰ndert wird, muﬂ das auch in
+        /* Wenn diese Farbe ge√§ndert wird, mu√ü das auch in
 	   some_pic_sources/highlight.pov geschehen. */
   }
 
@@ -450,7 +450,7 @@ MenuEintragEscape::MenuEintragEscape(BlattMenu * papi) :
 }
 
 void MenuEintragEscape::doReturn(bool) {
-  /* Sound wird gespielt, wenn das Men¸ sich zumacht. */
+  /* Sound wird gespielt, wenn das Men√º sich zumacht. */
   doPapiEscape();
 }
 
@@ -492,8 +492,8 @@ void MenuEintragAuswahl::doReturn(bool) {
   //Sound::playSample(sample_menuclick,so_fenster);
   /* Vorsicht: Im Moment *muss* das folgende in dieser Reihenfolge
      passieren wegen des levelpack-menus: Bei doPapiEscape() wird
-     die Graphik des Levelpack-Men¸eintrags geupdatet. Der neue
-     Levelpack muss davor schon ausgew‰hlt worden sein. */
+     die Graphik des Levelpack-Men√ºeintrags geupdatet. Der neue
+     Levelpack muss davor schon ausgew√§hlt worden sein. */
   mDoReturnInt(mArg);
   doPapiEscape();
 }
@@ -514,7 +514,7 @@ BlattMenu * auswahlmenu(MenuEintragSubmenu * obereintrag, BlattMenu * obermenu,
   if (titel=="")
     vorlauf = 0;
   else {
-    /* Erstmal alle '~' rauslˆschen */
+    /* Erstmal alle '~' rausl√∂schen */
     Str titel_ = titel;
     for (int i=0; i<titel_.length(); i++)
       if (titel_[i]=='~')
@@ -590,9 +590,9 @@ void MenuEintragAuswahlmenu::doHyperaktiv(const SDL_keysym & key, int taste) {
 
 int MenuEintragAuswahlmenu::getMausPos(int x, int y) {
 
-  /* Manuel zusammengeflicktes befindet-sich-die-Maus-¸ber-einem-Pfeil.
+  /* Manuel zusammengeflicktes befindet-sich-die-Maus-√ºber-einem-Pfeil.
      Wenn wir irgendwann mehr solche SubBereiche haben, will man das
-     schˆner machen. */
+     sch√∂ner machen. */
     
   if (y >= mHoehe/2) {
     if (x >= mPfeil1X0 && x < mPfeil1X1)
@@ -678,7 +678,7 @@ void MenuEintragAuswahlmenu::updateDDIntern() {
 
 
 //   if (mSubBereich != subbereich_keiner) {
-//     /* Erstmal deaktiviert, weil's mir nicht so gef‰llt
+//     /* Erstmal deaktiviert, weil's mir nicht so gef√§llt
 //     neuDraw() = DrawDing((*mAuswahlen)[schiebAktuell(-1)],-1,
 // 			 0,
 // 			 x0-L_auswahlsep,y,
@@ -708,7 +708,7 @@ void MenuEintragAuswahlmenu::doPfeil(int d) {
   
   /* Abstand zwischen altem und neuem Text bestimmen. Soll eigentlich
      L_auswahlmenu_anim_dx, aber evtl. mehr, wenn sonst der neue Text
-     schon vorher reingeguckt h‰tte oder umgekehrt */
+     schon vorher reingeguckt h√§tte oder umgekehrt */
   int w1 = Font::gMenu->getLineWidth(mAnimationWahlAlt.data()) / 2;
   int w2 = Font::gMenu->getLineWidth((*mAuswahlen)[mGetAktuell()].data()) / 2;
   if (w1 < L_auswahlmenu_pfeilsep - L_auswahlmenu_anim_dx)
@@ -735,7 +735,7 @@ int MenuEintragAuswahlmenu::schiebAktuell(int d) {
 /* Wer hat zur Zeit das Kreuz? */
 /* Wo ist diese Variable besser gekapselt? Wenn sie ein private Member von
    MenuEintragSpielerModus ist oder wenn sie nur hier in dieser Datei steht
-   (und ein "static" hat, damit der Linker auch nicht verr‰t, dass es diese
+   (und ein "static" hat, damit der Linker auch nicht verr√§t, dass es diese
    Variable gibt)? */
 static MenuEintragSpielerModus * gMenuEintragSpielerModusAktuell = NULL;
 
@@ -758,9 +758,9 @@ void MenuEintragSpielerModus::doReturn(bool) {
   //gMenuEintragRestartLastLevel->updateDrawDinge();
 
   /* Da steht im Moment die Funktion drin, die Restart-last-level
-     neu malt (wegen Strom‰nderung).
-     Eigentlich kˆnnte man hieraus auch gleich einen generischen
-     Ankreuzlisten-Men¸EintragTyp machen, im Stil der anderen Auswahlmen¸s. */
+     neu malt (wegen Strom√§nderung).
+     Eigentlich k√∂nnte man hieraus auch gleich einen generischen
+     Ankreuzlisten-Men√ºEintragTyp machen, im Stil der anderen Auswahlmen√ºs. */
   (*mDoWechsel)();
 
   updateDrawDinge();
@@ -890,9 +890,9 @@ void MenuEintragAI::doPfeil(int d) {
 
 int MenuEintragAI::getMausPos(int x, int y) {
 
-  /* Manuel zusammengeflicktes befindet-sich-die-Maus-¸ber-einem-Pfeil.
+  /* Manuel zusammengeflicktes befindet-sich-die-Maus-√ºber-einem-Pfeil.
      Wenn wir irgendwann mehr solche SubBereiche haben, will man das
-     schˆner machen. */
+     sch√∂ner machen. */
     
   if (x >= mPfeil1X0 && x < mPfeil1X1)
     return 1;
@@ -919,8 +919,8 @@ void MenuEintragSound::updateDDIntern() {
 
 void MenuEintragSound::doReturn(bool) {
   /* Da es auf manchen Rechnern ziemlich lange dauert, bis SDL merkt, dass
-     es den Sound doch nicht anschalten kann, f¸r diese Wartezeit eine optische
-     R¸ckkopplung */
+     es den Sound doch nicht anschalten kann, f√ºr diese Wartezeit eine optische
+     R√ºckkopplung */
   mBitteWarten = true;
   updateDrawDinge();
   UI::sofortAllesAnzeigen();

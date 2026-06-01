@@ -91,9 +91,9 @@ enum CodeArt {
   letzter_acode           = bittest_acode
 };
 
-/** Für positive b gelten a=divv(a,b)*b+modd(a,b) und 0<=modd(a,b)<b.
-    Für b=0 gibt es die üblichen Fehlermeldungen.
-    Für negative b gelten a=divv(a,b)*b+modd(a,b) und b<modd(a,b)<=0. */
+/** FÃ¼r positive b gelten a=divv(a,b)*b+modd(a,b) und 0<=modd(a,b)<b.
+    FÃ¼r b=0 gibt es die Ã¼blichen Fehlermeldungen.
+    FÃ¼r negative b gelten a=divv(a,b)*b+modd(a,b) und b<modd(a,b)<=0. */
 
 inline int divv(int a, int b) {
   if (a<0)
@@ -123,10 +123,10 @@ inline int modd(int a, int b) {
 
 
 
-/* Konstanten für die verschiedenen Pfeilsorten bei Entscheidungscodeen.
-   Man übergebe als Zahl an den Constructor für Entscheidungscodeen
+/* Konstanten fÃ¼r die verschiedenen Pfeilsorten bei Entscheidungscodeen.
+   Man Ã¼bergebe als Zahl an den Constructor fÃ¼r Entscheidungscodeen
      xxx_merk_pfeil + 2 * yyy_merk_pfeil,
-   wenn der Code folgendermaßen aussieht:
+   wenn der Code folgendermaÃŸen aussieht:
    {
      bla xxx> blub1;
      yyy> blub2;
@@ -142,7 +142,7 @@ class Blop;
 class DefKnoten;
 class Ort;
 
-/** Ein Cual-Code-Baum. Diese Bäume werden beim Parsen der ld-Dateien
+/** Ein Cual-Code-Baum. Diese BÃ¤ume werden beim Parsen der ld-Dateien
     erzeugt und dann erst mal in Knoten abgespeichert. Wenn ein Level
     geladen wird, werden die entsprechenden Code-Pointer in die Sorten-
     Objekte gespeichert.
@@ -158,9 +158,9 @@ class Code: public Definition {
   /** Nr. der Bool-Var fuer Busy-Dinge. */
   int mBool1Nr, mBool2Nr;
 
-  /** Datei, in der dieser Code definiert wurde (für Fehlermeldungen) */
+  /** Datei, in der dieser Code definiert wurde (fÃ¼r Fehlermeldungen) */
   Str mDateiName;
-  /** Zeilen-Nr, in der dieser Code definiert wurde (für Fehlermeldungen) */
+  /** Zeilen-Nr, in der dieser Code definiert wurde (fÃ¼r Fehlermeldungen) */
   int mZeilenNr;
 
   Code * mF1;
@@ -231,18 +231,18 @@ public:
   void kopiere(DefKnoten * knoten, const Code & f, bool neueBusyNummern);
   
   
-  /** Liefert einen String zurück, der angibt, wo dieser Code
-      definiert wurde (für Fehlermeldungen) */
+  /** Liefert einen String zurÃ¼ck, der angibt, wo dieser Code
+      definiert wurde (fÃ¼r Fehlermeldungen) */
   Str getDefString() const;
 
   public:
   
 
-  /** Liefert zurück, wie viele Bilder dieser Code höchstens gleichzeitig
+  /** Liefert zurÃ¼ck, wie viele Bilder dieser Code hÃ¶chstens gleichzeitig
       malt. Dabei wird (im Moment) der Einfachheit halber davon ausgegangen,
-      dass Ausdrücke nix malen können; dementsprechend darf getStapelHoehe()
-      dafür auch nicht aufgerufen werden. nsh wird um die Anzahl der
-      Nachbarstapel-Malungen erhöht. */
+      dass AusdrÃ¼cke nix malen kÃ¶nnen; dementsprechend darf getStapelHoehe()
+      dafÃ¼r auch nicht aufgerufen werden. nsh wird um die Anzahl der
+      Nachbarstapel-Malungen erhÃ¶ht. */
   int getStapelHoehe(int & nsh) const;
     
 
@@ -265,9 +265,9 @@ public:
 };
 
 
-/** Erzeugt einen Code, der prüft, ob es die
-    gewünschten Nachbarn gibt (aus "01?"-String).
-    Der "01?"-String kann Länge 6 oder 8 haben. */
+/** Erzeugt einen Code, der prÃ¼ft, ob es die
+    gewÃ¼nschten Nachbarn gibt (aus "01?"-String).
+    Der "01?"-String kann LÃ¤nge 6 oder 8 haben. */
 Code * newNachbarCode(DefKnoten * knoten, Str datna, int znr,
                       Str * str);
 

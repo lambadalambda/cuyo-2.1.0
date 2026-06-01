@@ -40,7 +40,7 @@ val schwarz : farbe
 val weiss : farbe
 
 val zufallsfarbe : float -> float -> rgb_farbe
-  (* Die Argumente sind Helligkeit (größter Kanalwert)
+  (* Die Argumente sind Helligkeit (grÃ¶ÃŸter Kanalwert)
      und Kontrast (Abstand zum kleinsten Kanalwert). *)
 
 val nur_rot: farbe -> float
@@ -50,7 +50,7 @@ val nur_durchsichtig: farbe -> float
   (* extrahiert den Kanal *)
 
 val zu_rgb: rgb_farbe -> rgb_farbe -> farbe -> rgb_farbe
-  (* Erste Argumente: Ersatz für durchsichtig und hintergrund  *)
+  (* Erste Argumente: Ersatz fÃ¼r durchsichtig und hintergrund  *)
 
 val misch2: farbe -> farbe -> float -> farbe
   (* Der float ist das Gewicht der zweiten farbe. *)
@@ -60,7 +60,7 @@ val misch: (float * farbe) list -> farbe
      Voraussetzung: Kein Gewicht negativ, nicht alle Gewichte 0 *)
 
 val mischspezial: farbe -> farbe -> farbe
-  (* Der Blaukanal der zweiten Farbe wird durch weiß ersetzt, der 
+  (* Der Blaukanal der zweiten Farbe wird durch weiÃŸ ersetzt, der
      rot-minus-blau-Kanal durch die erste Farbe. *)
 
 
@@ -68,7 +68,7 @@ val mischspezial: farbe -> farbe -> farbe
 module FarbMap : Map.S with type key=farbe
 
 type palette = farbe array
-type farbkarte = int FarbMap.t            (* Eine Palette rückwärts *)
+type farbkarte = int FarbMap.t            (* Eine Palette rÃ¼ckwÃ¤rts *)
 type farbverteilung = (farbe*int) array   (* Eine Multimenge *)
 type farbindex
 
@@ -79,20 +79,20 @@ val naechste_farbe : palette -> farbindex -> farbe -> int
 val reduziere_farben1 : palette -> farbverteilung -> int -> palette
   (* Macht median cut immer in der Richtung, die die Varianz maximiert.
      Das Minimierungsziel ist also mittlerer euklidischer Abstand.
-     Die Laufzeit bei n ist-Farben, m soll-Farben und k Kanälen ist dann
+     Die Laufzeit bei n ist-Farben, m soll-Farben und k KanÃ¤len ist dann
        O((k^2*n + k^3/log delta + n*(log n))*log m),
-     wobei delta das Verhältnis zwischen den beiden größten beteiligten
-     Eigenwertbeträgen ist.
+     wobei delta das VerhÃ¤ltnis zwischen den beiden grÃ¶ÃŸten beteiligten
+     EigenwertbetrÃ¤gen ist.
 
-     Die übergebene palette enthält Farben, die auf jeden Fall übernommen
+     Die Ã¼bergebene palette enthÃ¤lt Farben, die auf jeden Fall Ã¼bernommen
      werden sollen. *)
 
 val reduziere_farben2 : palette -> palette -> int -> palette
   (* Sammelt greedy die m entferntesten Farben.
      Das Minimierungsziel ist also maximaler euklidischer Abstand.
-     Die Laufzeit bei n ist-Farben, m soll-Farben und k Kanälen ist dann
+     Die Laufzeit bei n ist-Farben, m soll-Farben und k KanÃ¤len ist dann
        O(n^2*k + n*m^2*k)
 
-     Die erste palette enthält Farben, die auf jeden Fall übernommen
+     Die erste palette enthÃ¤lt Farben, die auf jeden Fall Ã¼bernommen
      werden sollen. *)
 

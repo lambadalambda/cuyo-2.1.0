@@ -39,14 +39,14 @@ namespace Aufnahme {
 
 /** Am Anfang eines Levels aufrufen.
     Allerdings erst *nach* ladLevel(), weil der
-    Levelname schon zur Verfügung stehen muss.
+    Levelname schon zur VerfÃ¼gung stehen muss.
     spz gibt die Anzahl der Spieler an (bzw. = spielermodus_computer falls gegen KI). */
 void init(bool abspielen, int spz);
 
 
 /** Liefert eine Zufallszahl... evtl. eine aufgenommene. (Im Moment bemerkt
     man die Tatsache, dass es sich um eine aufgenommene Zufallszahl handelt,
-    gar nicht, weil das über das randseed geht.) */
+    gar nicht, weil das Ã¼ber das randseed geht.) */
 int rnd(int bis);
 
 /** Nimmt ggf. den Tastendruck t von Spieler sp auf.
@@ -54,9 +54,9 @@ int rnd(int bis);
 void recTaste(int sp, int t);
 
 /** Muss einmal vor jedem Spielschritt aufgerufen werden. Spielt ggf.
-    Tastendrücke ab.
-    spf muss das Haupt-Spielfeld-Array sein, damit Tastendrücke
-    ausgeführt werden können. */
+    TastendrÃ¼cke ab.
+    spf muss das Haupt-Spielfeld-Array sein, damit TastendrÃ¼cke
+    ausgefÃ¼hrt werden kÃ¶nnen. */
 void recSchritt(Spielfeld ** spf);
 
 
@@ -66,10 +66,10 @@ void laden(Str pfad);
 void speichern(Str pfad);
 
 
-/** Liefert den Level-Namen zurück, für den die aktuelle Aufnahme ist. */
+/** Liefert den Level-Namen zurÃ¼ck, fÃ¼r den die aktuelle Aufnahme ist. */
 Str getLevelName();
 
-/** Liefert die Spielerzahl zurück, für die die aktuelle Aufnahme ist. */
+/** Liefert die Spielerzahl zurÃ¼ck, fÃ¼r die die aktuelle Aufnahme ist. */
 int getSpielerModus();
 
 

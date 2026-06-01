@@ -89,7 +89,7 @@ bool ConfigDatei::setAbschnitt(Str na /*= ""*/) {
     return true;
 		
   } else {
-    /* Datei überhaupt offen? */
+    /* Datei Ã¼berhaupt offen? */
     if (!mDatei)
       return false;
 	
@@ -116,7 +116,7 @@ bool ConfigDatei::setAbschnitt(Str na /*= ""*/) {
 }
 
 
-/** Liefert zurück, was für ein Zeilentyp die Zeile ist:
+/** Liefert zurÃ¼ck, was fÃ¼r ein Zeilentyp die Zeile ist:
     leer, abschnitt, zuweisung. In a und b werden interessante
     Positionen abgespeichert:
     Bei abschnitt: a = Pos. nach "["; b = Pos von "]"
@@ -147,7 +147,7 @@ int ConfigDatei::getZeilenTyp(const Str & z, int & a, int & b) const {
     }
     b = p;
 		
-    /* Hier könnte man jetzt noch testen, ob danach auch wirklich nichts mehr
+    /* Hier kÃ¶nnte man jetzt noch testen, ob danach auch wirklich nichts mehr
        kommt... */
 		
     return zeilentyp_abschnitt;
@@ -181,7 +181,7 @@ void ConfigDatei::fehlerZeile(const Str & z) const {
 bool ConfigDatei::getEintragIntern(const Str & schluessel,
 				  Str & ret) const {
 	
-  /* Datei überhaupt offen? */
+  /* Datei Ã¼berhaupt offen? */
   if (!mDatei)
     return false;
 
@@ -214,7 +214,7 @@ bool ConfigDatei::getEintragIntern(const Str & schluessel,
 Str ConfigDatei::getEintrag(const Str & schluessel,
 				  Str def /* = "" */) const {
 	
-  /* Datei überhaupt offen? */
+  /* Datei Ã¼berhaupt offen? */
   if (!mDatei)
     return def;
 
@@ -279,14 +279,14 @@ int ConfigDatei::getMengenEintrag(const Str & schluessel,
   if (!getEintragIntern(schluessel, e))
     return 0;
 
-  /* Menge löschen */
+  /* Menge lÃ¶schen */
   menge.clear();
 	
   /* Leere Liste? */
   if (e.isEmpty())
     return 0;
 		
-  /* Evtl. Schlusskomma anhängen */
+  /* Evtl. Schlusskomma anhÃ¤ngen */
   if (e[e.length() - 1] != ',')
     e += ',';
 	

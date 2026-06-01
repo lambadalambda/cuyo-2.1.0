@@ -33,7 +33,7 @@ class KIPlayer {
 public: 
   KIPlayer(Spielfeld * sp);
   ~KIPlayer();
-  /** Teilt der KI mit, dass ein neuer Level anfängt. (Initialisiert
+  /** Teilt der KI mit, dass ein neuer Level anfÃ¤ngt. (Initialisiert
       alles.) */
   void startLevel();
 public:
@@ -50,11 +50,11 @@ protected:
   int mNochDr;
   int mNochDx;
 protected: // Protected methods
-  /** Liefert zurück, wie gut ein Blop der Farbe f in Spalte y wäre,
+  /** Liefert zurÃ¼ck, wie gut ein Blop der Farbe f in Spalte y wÃ¤re,
       um dy nach oben verschoben. */
   int bewerteBlop(int x, int dy, int f);
-  /** Liefert zurück, wie gut das Fallende bei x in Richtung r
-      wäre. (r = Anzahl der Dreh-Tastendrücke) */
+  /** Liefert zurÃ¼ck, wie gut das Fallende bei x in Richtung r
+      wÃ¤re. (r = Anzahl der Dreh-TastendrÃ¼cke) */
   int bewerteZweiBlops(int x, int r);
 };
 

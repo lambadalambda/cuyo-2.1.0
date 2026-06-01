@@ -68,7 +68,7 @@
 }}
 
 
-// Die Werte der folgenden Funktionen sind Abstände vom Mittelpunkt der Linie.
+// Die Werte der folgenden Funktionen sind AbstÃ¤nde vom Mittelpunkt der Linie.
 // Die Ziffer ist horizontal zentriert.
 
 #declare Ziffer0 = function(X,Z) {
@@ -107,7 +107,7 @@
 }
 
 #declare Ziffer8 = function(X,Z) {
-  // Setzt voraus, daß ZahlLinienHoehe >= 4*ZifferRad.
+  // Setzt voraus, daÃŸ ZahlLinienHoehe >= 4*ZifferRad.
   abs(sqrt(
     pow(X,2)+
     pow(max(0,abs(abs(Z-ZahlZMitte)-ZahlLinienHoehe/4)
@@ -122,13 +122,13 @@
     function {sqrt(
       // Kreisform
       pow(max(0,sqrt(pow(x,2)+pow(z,2))-Rad+Rundheit),2) +
-      // Prägung
+      // PrÃ¤gung
       pow(max(0,
         abs(y)-HDicke+Rundheit +
         max(0,min(Gravurtiefe,Rad-Rand-sqrt(pow(x,2)+pow(z,2)))) -
         max(0,min(Gravurtiefe,Gravurtiefe-select(y,
             // Ab hier: Abstand vom Mittelpunkt der Linie
-          // Rückseite
+          // RÃ¼ckseite
           Gravurtiefe*NasenkugelGrau(-x,z,0).x,
           // Vorderseite
           select(z-ZahlZMax,
@@ -181,7 +181,7 @@
 
 #if (Gross)
 
-  /* Zwei Münzen (Vorder- und Rückseite) in Großaufnahme */
+  /* Zwei MÃ¼nzen (Vorder- und RÃ¼ckseite) in GroÃŸaufnahme */
 
   camera {orthographic location -2*z right 4*x up 2*y}
 

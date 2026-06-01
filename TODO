@@ -5,7 +5,7 @@ Gleich nach dem Release-Freeze:
 - Sound-Ausgabe im Fall feiner lokalisieren.
 - players in global.ld definieren statt als spezconst zu behandeln
   (dann schneller).
-  (und vorher drüber diskutieren)
+  (und vorher drÃ¼ber diskutieren)
 
 
 
@@ -14,7 +14,7 @@ Bugs, die behoben werden sollten
 Mark:
 - In data/pics liegt semiglobal rum.
   Das ist wohl ein dummy, dessen Notwendigkeit wir abschaffen sollten.
-  Danach auch data/Makefile.am entsprechend ändern.
+  Danach auch data/Makefile.am entsprechend Ã¤ndern.
 - Eine Levelbeschreibung darf ein Feld "music" haben. Das ist noch nicht
   dokumentiert, sollte es aber werden.
 
@@ -34,7 +34,7 @@ Bernis Wunsch:
 - Alle Level ueberarbeiten
 Marks Wuensche:
 - cual.6 auf Stand von cuyo bringen.
-  Bei der Gelegenheit gleich noch auf saubere Formatierung überprüfen.
+  Bei der Gelegenheit gleich noch auf saubere Formatierung Ã¼berprÃ¼fen.
 
 
 Bugs, die sich bemerkbar machen koennen, wenn man in Cual programmiert
@@ -42,7 +42,7 @@ Bugs, die sich bemerkbar machen koennen, wenn man in Cual programmiert
 Immi:
 - Busy-Zeugs bei switch (und if) richtig machen:
   "if bla -> blub;" soll busy sein, wenn blub busy ist (falls bla true ist)
-  (Wenn man das im Moment einbauen würde, würde das switch nicht mehr
+  (Wenn man das im Moment einbauen wÃ¼rde, wÃ¼rde das switch nicht mehr
   richtig tun.)
 - Bug, der in folgendem Code auftritt, beheben:
     bla = {A, B, C, D, E; *;};
@@ -54,8 +54,8 @@ Aufraeumen der Sprache Cual
 ---------------------------
 Immi:
 - Hex-Modus:
-  - Prüfen, ob 6-Nachbar-01???01 nur bei hex-Level kommt.
-  - Prüfen, ob @(1,.5) nur im Hex-Level kommt.
+  - PrÃ¼fen, ob 6-Nachbar-01???01 nur bei hex-Level kommt.
+  - PrÃ¼fen, ob @(1,.5) nur im Hex-Level kommt.
 
 
 
@@ -77,21 +77,21 @@ Immi:
   Moment erst zu Level-Lade-Zeit statt (und nicht zu parse-Zeit).
   Das sollte auf jeden Fall mal auch auf parse-Zeit verschoben werden.
   Danach kann man:
-  - Warnung bei unverwendeten level-descr-Einträgen:
-    Sowohl in als auch außerhalb von << >>
+  - Warnung bei unverwendeten level-descr-EintrÃ¤gen:
+    Sowohl in als auch auÃŸerhalb von << >>
   - Wenn eine Code-Definition von einem Level benutzt wird (und zwar
-    direkt benutzt, z. B. als Blopsorte, und nicht indirekt über einen
+    direkt benutzt, z. B. als Blopsorte, und nicht indirekt Ã¼ber einen
     Aufruf), wird das zu Levelstart-Zeit evaluiert. Es findet also beliebige
     globale Definitionen. Auch solche, die erst *nach* der Level-Definition
-    stehen. Dafür wurden aber in dem Level keine Variablen reserviert; das
-    führt also zu merkwürdigen Fehlern.
+    stehen. DafÃ¼r wurden aber in dem Level keine Variablen reserviert; das
+    fÃ¼hrt also zu merkwÃ¼rdigen Fehlern.
 - xpmLaden aufraeumen
 - Titelbild-Funktionen weg
 - Bilddatei "semiglobal" unnoetig machen
 Mark:
 - In der Fehlerbehandlung stehen indirekt selbst ein paar CASSERTs und so.
-  Im bösen Fall wird das vielleicht rekursiv, bis der call-Stack überläuft.
-  Wenn man eine gute Alternativ-Idee hat, könnte man es ja mal verbessern...
+  Im bÃ¶sen Fall wird das vielleicht rekursiv, bis der call-Stack Ã¼berlÃ¤uft.
+  Wenn man eine gute Alternativ-Idee hat, kÃ¶nnte man es ja mal verbessern...
 
 
 Ideen/Wuensche fuer das eigentliche Cuyo-Programm
@@ -106,7 +106,7 @@ Immi:
 - Bei Parse-Fehler sollen nicht falsche Folgefehler angezeigt werden
 - Besseres Skript zum entscheiden, welche xpms mitinstalliert werden.
 - Doku von keys in ld-Dateien fertig machen
-  Mark: Ist jetzt Teil von cual.6; Änderungen sollten dort stattfinden.
+  Mark: Ist jetzt Teil von cual.6; Ã„nderungen sollten dort stattfinden.
 Immi:
 - Feintuning der SDL-Graphik: Rausfinden, wie's am schnellsten
   laeuft: HWSURFACE/SWSURFACE?
@@ -120,15 +120,15 @@ Ideen/Wuensche fuer Cual-Features
 Immi:
 - Levelanfangs-Zufalls-Features:
   - Keine Nachbarn gleich ausschaltbar
-  - Auch Grau und Gras zufällig reinmischen
+  - Auch Grau und Gras zufÃ¤llig reinmischen
 - "." um pos auf "nix malen" zu setzen.
 - Variablen nach Sorten getrennt.
-- Ermöglichen, dass auch nach einer Level-Definition noch globaler cual-Code
+- ErmÃ¶glichen, dass auch nach einer Level-Definition noch globaler cual-Code
   kommt.
 - Fehler ausgeben, wenn manche Blops Hex-Modus-Nachbarschaft haben und
   andere nicht.
 - Fehlermeldungs-Positionsangaben zu einzelnen Feldern in der ld verbessern
-  (z. B. pics, die nicht geladen werden können)
+  (z. B. pics, die nicht geladen werden kÃ¶nnen)
 - Feature: Fall mit drei Blops
 - Explodier-Event (oder gibt's den schon?)
 Mark:
@@ -136,11 +136,11 @@ Mark:
   Noch unklar: Semantik bei Konflikten.
 - Cual-Definitionen parametrisiert
 - Grau-bekomm-Parameter variabel (Anzahl der Graue in Abh. von
-  Reaktionsgröße)
+  ReaktionsgrÃ¶ÃŸe)
 - Es folgt eine uralte Liste von Ideen fuer behaviour-bits.
-  - Eigenschaften, die dann alle haben können sollen:
-    - fällt runter, wenn dort frei ist
-- Mehrere unabhängige Verbindungsebenen (etwa für mini-cuyo)
+  - Eigenschaften, die dann alle haben kÃ¶nnen sollen:
+    - fÃ¤llt runter, wenn dort frei ist
+- Mehrere unabhÃ¤ngige Verbindungsebenen (etwa fÃ¼r mini-cuyo)
 
 
 
@@ -195,21 +195,21 @@ Erstellen einer Distribution (Alternative):
 - Versions-Nummer in configure.ac (momentan Zeile 21) richtig einstellen.
 - In datasrc und datasrc/pics jeweils "make all" und "make install".
 - commiten.
-- Temporäres Verzeichnis erstellen, reinwechseln.
+- TemporÃ¤res Verzeichnis erstellen, reinwechseln.
 - cvs -z3 -d:pserver:anonymous@cvs.savannah.nongnu.org:/sources/cuyo co cuyo
 - An Ort mit aktuellen autotools kopieren. Ab jetzt dort.
 - ./autogen.sh
 - ./configure --enable-maintainer-mode --enable-datasrc-maintainer-mode
 - make
 - make dist
-- Weiteres temporäres Verzeichnis erstellen, cuyo-....tar.gz reinkopieren,
+- Weiteres temporÃ¤res Verzeichnis erstellen, cuyo-....tar.gz reinkopieren,
   reinwechseln, entpacken.
 - ./configure
 - make
 - make install
 - testen
-- make uninstall (und das Zeug manuell löschen, das übrig bleibt)
-- in erstes temporäres Verzeichnis zurück
+- make uninstall (und das Zeug manuell lÃ¶schen, das Ã¼brig bleibt)
+- in erstes temporÃ¤res Verzeichnis zurÃ¼ck
 - gpg -b cuyo-....tar.gz
 - uploaden:
   - sftp ...@dl.sv.gnu.org:/releases/cuyo/
@@ -222,7 +222,7 @@ Erstellen einer Distribution (Alternative):
 CVS-Bedienung...:
 - Alte Version auschecken: 
   cvs update -r cuyo-1-6-0beta2
-- Wieder zurück zur aktuellen Version:
+- Wieder zurÃ¼ck zur aktuellen Version:
   cvs update -A
 
 

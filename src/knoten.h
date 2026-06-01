@@ -68,7 +68,7 @@ class Definition;
 
 
 /** Wenn die Level.descr geparst wird, wird das Ergebnis als ein
-    Baum von Knoten gespeichert. Für den Baum gilt (im Moment) folgendes:
+    Baum von Knoten gespeichert. FÃ¼r den Baum gilt (im Moment) folgendes:
     - Die Wurzel ist ein DefKnoten.
     - Kinder von DefKnoten sind DefKnoten oder ListenKnoten.
     - Kinder von ListenKnoten sind DatenKnoten.
@@ -76,9 +76,9 @@ class Definition;
 class Knoten {
 
 
-  /** Datei, in der dieser Knoten definiert wurde (für Fehlermeldungen) */
+  /** Datei, in der dieser Knoten definiert wurde (fÃ¼r Fehlermeldungen) */
   Str mDateiName;
-  /** Zeilen-Nr, in der dieser Knoten definiert wurde (für Fehlermeldungen) */
+  /** Zeilen-Nr, in der dieser Knoten definiert wurde (fÃ¼r Fehlermeldungen) */
   int mZeilenNr;
 
 public:
@@ -90,8 +90,8 @@ public:
   
   virtual Str toString() const = 0;
 
-  /** Liefert einen String zurück, der angibt, wo dieser Code
-      definiert wurde (für Fehlermeldungen) */
+  /** Liefert einen String zurÃ¼ck, der angibt, wo dieser Code
+      definiert wurde (fÃ¼r Fehlermeldungen) */
   Str getDefString() const;
 };
 
@@ -131,15 +131,15 @@ class DefKnoten: public Knoten {
   /** Die Code-"Kinder" dieses Knotens */
   tCodeSpeicher mCodeSpeicher[2];
   
-  /** Wenn man von hier aus im Baum nach oben läuft der nächste
-      DefKnoten, den man trifft. (Wird benötigt, um auf den
+  /** Wenn man von hier aus im Baum nach oben lÃ¤uft der nÃ¤chste
+      DefKnoten, den man trifft. (Wird benÃ¶tigt, um auf den
       CodeSpeicher vom Vater zuzufreifen.) */
   DefKnoten * mVater;
   
   /** 0 bei der Wurzel, 1 bei Kindern der Wurzel (Level-DefKnoten), etc. */
   int mTiefe;
   
-  /** Nur für den Top-Knoten: 1, wenn schon eine Level-Defintion
+  /** Nur fÃ¼r den Top-Knoten: 1, wenn schon eine Level-Defintion
       gespeichert ist. Wenn danach noch Cual-Code kommt, wird eine Warnung
       ausgeben.
       3, wenn die Warnung schon ausgegeben wurde. */
@@ -147,31 +147,31 @@ class DefKnoten: public Knoten {
 
 
   /** Variablen werden intern durchnummeriert. Hier steht die
-      nächste freie Nummer (bzw. die Anzahl der belegten Nummern).
+      nÃ¤chste freie Nummer (bzw. die Anzahl der belegten Nummern).
       
       Bei Sorten-Defknoten sind diese Variablen nicht von Bedeutung;
-      um die Nummerierung der Sorten-Variablen kümmert sich auch der
+      um die Nummerierung der Sorten-Variablen kÃ¼mmert sich auch der
       Level-DefKnoten. So hat intern jede Sorte alle Variablen.
       (Die Variablen-Definitionen stehen allerdings trotzdem im
       Code-Speicher der Sorten, so dass die Sortenvariablen-Namespace
       getrennt ist.
       
-      Überblick über die ganzen Spezial-Variablen-Nummern siehe
+      Ãœberblick Ã¼ber die ganzen Spezial-Variablen-Nummern siehe
       definition.h, bei class VarDefinition. */
   int mVarNrBei;
-  /** Nummer der nächsten freien Bool-Variable. -1, wenn's grad
+  /** Nummer der nÃ¤chsten freien Bool-Variable. -1, wenn's grad
       keine freien Bool-Variablen gibt. */
   int mBoolNrBei;
   
   /** Die Default-Werte der Variablen, nochmal nach Nummer aufgelistet.
-      Wird von den Blops benötigt, wenn die Variablen am Anfang
+      Wird von den Blops benÃ¶tigt, wenn die Variablen am Anfang
       initialisiert werden. Allerdings nur Default-Werte von echten
       Variablen (d. h. von Variablen, die Speicher belegen.) */
   std::vector<int> mDefaultWerte;
   std::vector<int> mDefaultArten;
 
-  /** Wenn dieser Knoten VarDefinitionen für Sortennamen verwalten soll,
-      muß er sich merken, für welche Sortenliste er bei welcher Nummer
+  /** Wenn dieser Knoten VarDefinitionen fÃ¼r Sortennamen verwalten soll,
+      muÃŸ er sich merken, fÃ¼r welche Sortenliste er bei welcher Nummer
       angefangen hat. Das ist mit den jeweiligen bloparten indiziert. */
   std::map<Str,int> mSortenAnfaenge;
 
@@ -193,8 +193,8 @@ public:
   
   void fuegeEin(const Str & na, const Version & version, Knoten * wert);
   
-  /** Löscht alle Kinder raus, die DefKnoten sind und nicht
-      "Title" heißen.
+  /** LÃ¶scht alle Kinder raus, die DefKnoten sind und nicht
+      "Title" heiÃŸen.
       Wird von LevelDaten::ladLevelSummary() gebraucht. */
   void loeschAlleLevel();
   
@@ -206,11 +206,11 @@ public:
   }
   
   
-  /***** Methoden für den Codespeicher *****/
+  /***** Methoden fÃ¼r den Codespeicher *****/
 
 
   /** Speichert alle vordefinierten Variablen in den
-      Namespace, außer die pics-Konstanten. Wird vom Constructor
+      Namespace, auÃŸer die pics-Konstanten. Wird vom Constructor
       des WurzelKnotens aufgerufen. */
   void speicherGlobaleVordefinierte();
 
@@ -236,15 +236,15 @@ public:
   void neueVarDefinition(const Str & na, const Version& version,
                          int def, int defart);
 
-  /* Speichert eine neue Definition - Code oder Variable. Noch unschön:
-     Sollte von außen nur für Code aufgerufen werden. Bei Variablen immer
+  /* Speichert eine neue Definition - Code oder Variable. Noch unschÃ¶n:
+     Sollte von auÃŸen nur fÃ¼r Code aufgerufen werden. Bei Variablen immer
      neueVarDefinition verwenden! */
   void speicherDefinition(int ns, const Str & na, const Version & version,
 			  Definition * f);
   
   /** Liefert eine Code-Definition aus diesem Speicher oder von
       weiter oben. Throwt bei nichtexistenz.
-      Achtung: Behält den Besitz an der Defintion. */
+      Achtung: BehÃ¤lt den Besitz an der Defintion. */
   Definition * getDefinition(int ns, const Str & na,
 			     const Version & version, bool defaultVorhanden);
 
@@ -258,25 +258,25 @@ public:
 
 
   
-  /** Erzeugt eine unbenannte Variable und liefert die Nummer zurück.
+  /** Erzeugt eine unbenannte Variable und liefert die Nummer zurÃ¼ck.
       def wird als default-Wert in mDefaultWerte gespeichert. */
   int neueVariable(int def, int defart);
 
   void neuerDefault(int var, int def, int defart);
 
   /** Erzeugt eine unbenannte Bool-Variable und liefert
-      die Nummer zurück. */
+      die Nummer zurÃ¼ck. */
   int neueBoolVariable();
   
   
-  /** Liefert zurück, wie viel Speicher für Variablen jeder Blop
+  /** Liefert zurÃ¼ck, wie viel Speicher fÃ¼r Variablen jeder Blop
       reservieren muss. Nur auf Level-Ebene aufrufen. */
   int getDatenLaenge() const;
   
   /** Liefert den Default-Wert der Variable mit Nummer nr. Es
       muss aber eine richtige Variable sein, die echten Blop-
       Speicherplatz verbraucht. (Sonst soll man sich den Default-
-      Wert aus der VarDefinition holen. Das hier ist nur für
+      Wert aus der VarDefinition holen. Das hier ist nur fÃ¼r
       Variablen-Anfangs-Initialisierung.) */
   int getDefaultWert(int nr) const;
   int getDefaultArt(int nr) const;
@@ -350,7 +350,7 @@ public:
   const DatenKnoten * getImplizitesDatum(int nr, int solltyp = type_EgalDatum);
 
 
-  /** Setzt voraus, daß es nur einen Eintrag gibt. Gibt diesen Eintrag. */
+  /** Setzt voraus, daÃŸ es nur einen Eintrag gibt. Gibt diesen Eintrag. */
   const DatenKnoten * getEinzigesDatum(int solltyp = type_EgalDatum);
 };
 
@@ -361,7 +361,7 @@ public:
 /* DatenKnoten */
 
 
-/** Enthält echte Daten und nicht bloß weitere Knoten */
+/** EnthÃ¤lt echte Daten und nicht bloÃŸ weitere Knoten */
 class DatenKnoten: public Knoten {
 
 public:
@@ -372,7 +372,7 @@ public:
 
   virtual int datatype() const = 0;
 
-  /** liefert sich selbst zurück, damit man keinen namespace verschwendet */
+  /** liefert sich selbst zurÃ¼ck, damit man keinen namespace verschwendet */
   const DatenKnoten * assert_datatype(int) const;
 
   virtual int getZahl(int /* rolle */ = zahlrolle_einzige) const {
@@ -414,7 +414,7 @@ public:
 /* ZahlKnoten */
 
 
-/** Enthält eine Zahl */
+/** EnthÃ¤lt eine Zahl */
 class ZahlKnoten: public DatenKnoten {
   int mZahl;
 
@@ -436,7 +436,7 @@ public:
 /* VielfachheitKnoten */
 
 
-/** Enthält ein Wort und eine Vielfachheit des Wortes. */
+/** EnthÃ¤lt ein Wort und eine Vielfachheit des Wortes. */
 class VielfachheitKnoten: public DatenKnoten {
   Str mWort;
   int mZahl;

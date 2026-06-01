@@ -44,7 +44,7 @@ namespace UI {
   
   /* Zeigt *jetzt* den neuen Bildschirminhalt an */
   void sofortAllesAnzeigen();
-  /* Zeigt den Bildschirminhalt zu einem vernünftigen
+  /* Zeigt den Bildschirminhalt zu einem vernÃ¼nftigen
      Zeitpunkt neu an */
   void nachEventAllesAnzeigen();
   
@@ -56,7 +56,7 @@ namespace UI {
   void stopSpiel();
   
   /** Cuyo teilt dem ui mit, dass sich die Farbe des Randes
-      geändert hat und der deshalb bei Gelegenheit neu gemalt
+      geÃ¤ndert hat und der deshalb bei Gelegenheit neu gemalt
       werden muss */
   void randNeuMalen();
   

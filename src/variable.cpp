@@ -25,8 +25,8 @@ Modified 2002,2005,2006,2008,2010,2011,2014 by the cuyo developers
 #include "ort.h"
 
 
-/** Erzeugt eine Müll-Variable. Wird verwendet, wenn es einen Fehler
-    gab (üblicherweise Variable nicht definiert). Die Müll-Variable
+/** Erzeugt eine MÃ¼ll-Variable. Wird verwendet, wenn es einen Fehler
+    gab (Ã¼blicherweise Variable nicht definiert). Die MÃ¼ll-Variable
     versucht, Folgefehler zu vermeiden, so dass wenigstens noch fertig
     geparst werden kann. */
 Variable::Variable():
@@ -89,8 +89,8 @@ ort_absolut Variable::getOrt(ort_absolut vonhieraus, Blop & fuer_code) const {
 
 bool Variable::istKonstante() const {
   if (!mDeklaration) {
-    /* Müllvariable sollten sich lieber für Variablen als für Konstanten
-       halten. Das führt zu weniger Folgefehlern. */
+    /* MÃ¼llvariable sollten sich lieber fÃ¼r Variablen als fÃ¼r Konstanten
+       halten. Das fÃ¼hrt zu weniger Folgefehlern. */
     return false;
   }
   return mDeklaration->mArt == vd_konstante;

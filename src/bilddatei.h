@@ -29,16 +29,16 @@ Modified 2001,2002,2006,2008,2010,2011 by the cuyo developers
 #include "stringzeug.h"
 
 
-/* Zur Übergabe an malBildchen(): Welches Viertel soll gemalt werden?
-   Entweder viertel_alle übergeben oder
+/* Zur Ãœbergabe an malBildchen(): Welches Viertel soll gemalt werden?
+   Entweder viertel_alle Ã¼bergeben oder
    viertel_q** | viertel_z**
    Ersteres (Quelle) gibt an, welches Viertel aus der Datei genommen wird,
    zweiteres (Ziel) in welches Viertel gemalt wird.
 */
 #define viertel_alle (-1)
 
-/* Achtung: Wenn die nachfolgenden Konstanten geändert werden, muss
-   auch const_werte in blop.cpp geändert werden. */
+/* Achtung: Wenn die nachfolgenden Konstanten geÃ¤ndert werden, muss
+   auch const_werte in blop.cpp geÃ¤ndert werden. */
 #define viertel_qlo 0
 #define viertel_qro 1
 #define viertel_qlu 2
@@ -55,7 +55,7 @@ Modified 2001,2002,2006,2008,2010,2011 by the cuyo developers
 #define viertel_zr 4
 #define viertel_zu 8
 
-/* Für range-Check (siehe BildStapel::speichereBild()) */
+/* FÃ¼r range-Check (siehe BildStapel::speichereBild()) */
 #define viertel_min (-1)
 #define viertel_max 15
 
@@ -65,7 +65,7 @@ Modified 2001,2002,2006,2008,2010,2011 by the cuyo developers
 class BildOriginal;
 
 /**verwaltet ein xpm als Ansammlung von 16x16-Bildchen; und auch sonstige
-  *Bilder. Kümmert sich insbesondere um Umfärbung und Bildschirmskalierung
+  *Bilder. KÃ¼mmert sich insbesondere um UmfÃ¤rbung und Bildschirmskalierung
   */
 
 class Bilddatei {
@@ -75,12 +75,12 @@ class Bilddatei {
   
   void datenLoeschen();
 
-  /* Für gleiche Quelle aber unabhängige Nachbearbeitung.
-     Diese wird gleich schon mal in Form einer Umfärbung vollzogen. */
+  /* FÃ¼r gleiche Quelle aber unabhÃ¤ngige Nachbearbeitung.
+     Diese wird gleich schon mal in Form einer UmfÃ¤rbung vollzogen. */
   Bilddatei(Bilddatei *, const Color &);
 
 
-  /** Lädt das Bild mit dem angegebenen Namen. Sucht in verschiedenen
+  /** LÃ¤dt das Bild mit dem angegebenen Namen. Sucht in verschiedenen
       Pfaden danach.Throwt ggf. */
   void laden(Str name);
   void klonen(Bilddatei & quelle);
@@ -90,22 +90,22 @@ class Bilddatei {
   /** malt das k-te Viertel vom n-te Bildchen an xx,yy. Oder evtl. das
       ganze Bildchen */
   void malBildchen(int xx, int yy, int n, int k = viertel_alle) const;
-  /** liefert zurück, wie viele Bildchen in dieser Datei sind. */
+  /** liefert zurÃ¼ck, wie viele Bildchen in dieser Datei sind. */
   int anzBildchen() const;
   /** malt das gesamte Bild */
   void malBild(int xx, int yy) const;
   /** malt einen beliebigen Bildausschnitt */
   void malBildAusschnitt(int xx, int yy, const SDL_Rect & src) const;
   /* Malt das angegebene Rechteck (bzw. Teile davon) so oft, dass
-     ein horizontaler Streifen der Länge l entsteht. Geht davon aus,
+     ein horizontaler Streifen der LÃ¤nge l entsteht. Geht davon aus,
      das in dem Bildchen das src-Rechteck horizontal einheitlich ist.
-     Je größer src, desto schneller geht das malen. */
+     Je grÃ¶ÃŸer src, desto schneller geht das malen. */
   void malStreifenH(int xx, int yy, int l, const SDL_Rect & src) const;
   /* Das selbe in vertikal */
   void malStreifenV(int xx, int yy, int l, const SDL_Rect & src) const;
-  /** liefert die Gesamtbreite in Pixeln zurück */
+  /** liefert die Gesamtbreite in Pixeln zurÃ¼ck */
   int getBreite() const;
-  /** liefert die Gesamthoehe in Pixeln zurück */
+  /** liefert die Gesamthoehe in Pixeln zurÃ¼ck */
   int getHoehe() const;
 
   /** liefert true, wenn das Bild (erfolgreich) geladen ist */

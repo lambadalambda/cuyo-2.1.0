@@ -33,7 +33,7 @@ NachbarIterator::~NachbarIterator(){
 }
 
 
-/** Nächster Nachbar */
+/** NÃ¤chster Nachbar */
 NachbarIterator & NachbarIterator::operator++() {
   if (!mEnde) {
     mI++;

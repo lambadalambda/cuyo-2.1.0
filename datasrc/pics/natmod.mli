@@ -18,7 +18,7 @@
 
 module type Nat = sig  val n : int  end
   (* Ein Wertmodul.
-     Nötig, um z.B. Vektoren als Funktor der Länge zu implementieren. *)
+     NÃ¶tig, um z.B. Vektoren als Funktor der LÃ¤nge zu implementieren. *)
 
 module Null : Nat
 module Eins : Nat

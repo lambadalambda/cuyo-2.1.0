@@ -656,12 +656,12 @@ Modified 2002,2003,2005-2008,2010,2011,2014 by the cuyo developers
 /***** lex-Einstellungen *****/
 
 
-/* _Nicht_ so parsen, dass man interaktiv die level.descr eingeben könnte,
-   während sie geparst wird. */
+/* _Nicht_ so parsen, dass man interaktiv die level.descr eingeben kÃ¶nnte,
+   wÃ¤hrend sie geparst wird. */
 #define YY_NEVER_INTERACTIVE 1
 
 /* Wenn bison reentrant sein soll (d. h. nur lokale Variablen benutzen),
-   wird die an die Lex-Hauptroutine yylex() noch ein Pointer übergeben
+   wird die an die Lex-Hauptroutine yylex() noch ein Pointer Ã¼bergeben
    auf die Variable, in die man den lval schreiben kann. */
 #define YY_DECL int yylex(YYSTYPE * lvalPtr)
 
@@ -676,7 +676,7 @@ extern bool gGabFehler;
 
 Str * expandiereBackslash(char * a) {
   Str r;
-  a++; // erstes " überspringen
+  a++; // erstes " Ã¼berspringen
   while (*(a + 1)) { // Letztes Zeichen auch auslassen
     if (*a == '\\') {
       a++;
@@ -704,9 +704,9 @@ Str * expandiereBackslash(char * a) {
 
 
 
-/** Wechselt die Lex-Datei temporär. Liefert was zurück, was an popLex
-    übergeben werden muss, um wieder zurückzuschalten. Throwt evtl.
-    setzdefault wird an den Pfaditerator übergeben. */
+/** Wechselt die Lex-Datei temporÃ¤r. Liefert was zurÃ¼ck, was an popLex
+    Ã¼bergeben werden muss, um wieder zurÃ¼ckzuschalten. Throwt evtl.
+    setzdefault wird an den Pfaditerator Ã¼bergeben. */
 void * pushLex(const char * na, bool setzdefault = false) {
   /* Alte Datei merken */
   YY_BUFFER_STATE merkBuf = YY_CURRENT_BUFFER;
@@ -724,18 +724,18 @@ void * pushLex(const char * na, bool setzdefault = false) {
 
 
 void popLex(void * merkBuf) {
-  /* Aktuelle Datei schließen */
+  /* Aktuelle Datei schlieÃŸen */
   FILE * f = yyin;
   yy_delete_buffer(YY_CURRENT_BUFFER );
-  /* Die Datei lieber erst nach dem yy_delete_buffer() schließen.
-     Man weiß nicht so recht, ob yy_delete_buffer() noch was mit
+  /* Die Datei lieber erst nach dem yy_delete_buffer() schlieÃŸen.
+     Man weiÃŸ nicht so recht, ob yy_delete_buffer() noch was mit
      der Datei macht... */
   fclose(f);
 
-  /* Auf ursprüngliche Datei zurückschalten */
+  /* Auf ursprÃ¼ngliche Datei zurÃ¼ckschalten */
   yy_switch_to_buffer((YY_BUFFER_STATE) merkBuf);
-  /* Hoffentlich kümmert sich lex drum, die neu geöffnete Datei
-     yyin wieder zu schließen und yyin zurückzusetzen. */
+  /* Hoffentlich kÃ¼mmert sich lex drum, die neu geÃ¶ffnete Datei
+     yyin wieder zu schlieÃŸen und yyin zurÃ¼ckzusetzen. */
 }
 
 

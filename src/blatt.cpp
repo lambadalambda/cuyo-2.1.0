@@ -219,7 +219,7 @@ void BlattSpiel::malInfos(int sp, int x) {
 
   Area::enter(SDLTools::rect(x, L_punkte_y,
                              L_infos_breite, L_punkte_hoehe));
-  /* Wenn sich die Randfarbe geändert hat, dann Punkte auf
+  /* Wenn sich die Randfarbe geÃ¤ndert hat, dann Punkte auf
      jeden Fall neu malen */
   mPunktefeld[sp]->updateGraphik(mDekoUpdaten);
   Area::leave();
@@ -396,7 +396,7 @@ void BlattMenu::oeffnen(bool /*durchMaus*/, int wahl /*= eintrag_keiner*/) {
   mHyperaktiv = eintrag_keiner;
   mWahl = MausBereich(wahl);
   /* Nicht die nachfolgenden Setzroutinen verwenden, weil sonst
-     evtl. ein nicht-mehr existenter voriger gewählter Menüpunkt neu
+     evtl. ein nicht-mehr existenter voriger gewÃ¤hlter MenÃ¼punkt neu
      gemalt wird. */
   //setHyperaktiv(eintrag_keiner);
   //setWahl(wahl);
@@ -405,7 +405,7 @@ void BlattMenu::oeffnen(bool /*durchMaus*/, int wahl /*= eintrag_keiner*/) {
   for (size_t i = 0; i < mEintraege.size(); i++)
     updateEintrag(i);
 
-  /* Dafür manuell der Infozeile sagen, dass sie geupdatet werden muss */
+  /* DafÃ¼r manuell der Infozeile sagen, dass sie geupdatet werden muss */
   updateInfo();
 
   /* Zentrierlinien berechnen */
@@ -513,7 +513,7 @@ void BlattMenu::keyEvent(const SDL_keysym & taste) {
       doReturn(false);
       break;
     default:
-      /* Accelerator-Taste gedrückt? */
+      /* Accelerator-Taste gedrÃ¼ckt? */
       for (int i = 0; i < (int) mEintraege.size(); i++) {
         if (t == mEintraege[i]->getAccel() && mEintraege[i]->getWaehlbar()) {
 	  
@@ -522,7 +522,7 @@ void BlattMenu::keyEvent(const SDL_keysym & taste) {
 	  return;
         }
       }
-      /* Vielleicht ist der gewählte Eintrag aktiv? */
+      /* Vielleicht ist der gewÃ¤hlte Eintrag aktiv? */
       if (mWahl.mEintrag >= 0)
 	if (mEintraege[mWahl.mEintrag]->getAktiv()) {
 	  mEintraege[mWahl.mEintrag]->doHyperaktiv(taste,t);
@@ -564,7 +564,7 @@ MausBereich BlattMenu::getMausPos(int x, int y) {
   int e=mEintraege.size();
   for (y-=mY0; e>=0 && y<mEintraegeY[e]; e--) {}
   /*                ~~ C garantiert, dass die rechte Seite nur
-     ausgeführt wird, wenn's nötig ist */
+     ausgefÃ¼hrt wird, wenn's nÃ¶tig ist */
   if (e < mAnimZeigVon || e >= mAnimZeigBis)
     return MausBereich();
   if (!mEintraege[e]->getWaehlbar())
@@ -590,8 +590,8 @@ int BlattMenu::getTastenCursorPos() {
 
 void BlattMenu::mouseMotionEvent(bool press, int x, int y, int x_alt, int y_alt) {
 
-  /* Bei gedrückter Maustaste rumfahren
-     => Dort, wo der Knopf runter ging bleibt's ausgewählt */
+  /* Bei gedrÃ¼ckter Maustaste rumfahren
+     => Dort, wo der Knopf runter ging bleibt's ausgewÃ¤hlt */
   if (press) {
     return;
   }
@@ -625,7 +625,7 @@ void BlattMenu::mouseButtonEvent(bool press, int x, int y) {
   if (mWahl.mEintrag >= 0)
     doReturn(true);
   else if (mWahl.mEintrag == eintrag_scrollleiste) {
-    /* Um ganz hoch oder runter zu scrollen, können wir einfach auf
+    /* Um ganz hoch oder runter zu scrollen, kÃ¶nnen wir einfach auf
        viel zu weit setzen; setScrollZielLow macht das dann schon richtig */
     switch (mWahl.mSubBereich) {
       case 0: setScrollZielLow(99999); break;
@@ -654,20 +654,20 @@ void BlattMenu::anzeigen() {
   
   /* Oberer und unterer Rand */
   if (mRaenderUpdaten) {
-    /* Rand oberhalb des Menüs */
+    /* Rand oberhalb des MenÃ¼s */
     Area::fillRect(0, 0, L_fenster_breite_menus, mAnimY0+mEintraegeY[mAnimZeigVon],
 		   Color(30, 30, 70));
     Area::updateRect(0, 0,
 		     L_fenster_breite_menus, mAnimY0+mEintraegeY[mAnimZeigVon]);
 		     
-    /* Zwischen Menü und Infozeile */
-    /* Mark: Häh, ist das nicht das gleiche wie
+    /* Zwischen MenÃ¼ und Infozeile */
+    /* Mark: HÃ¤h, ist das nicht das gleiche wie
        mAnimY0+mEintraegeY[mAnimZeigBis] ? */
-    /* Immi: Weiß auch nicht mehr. Vielleicht wusste ich nicht, dass
-       mEintraegeY eins weiter geht als Gesamtzahl der Einträge */
+    /* Immi: WeiÃŸ auch nicht mehr. Vielleicht wusste ich nicht, dass
+       mEintraegeY eins weiter geht als Gesamtzahl der EintrÃ¤ge */
     int y_u = mAnimY0+mEintraegeY[mAnimZeigBis - 1]
       + mEintraege[mAnimZeigBis - 1]->mHoehe;
-    /* Provisorisch: Das Hauptmenü ist zu lang, wenn "debug-mode" drunter steht;
+    /* Provisorisch: Das HauptmenÃ¼ ist zu lang, wenn "debug-mode" drunter steht;
        das produziert graphik-Fehler... */
     if (L_fenster_hoehe - L_info_hoehe - y_u > 0) {
       Area::fillRect(0, y_u, L_fenster_breite_menus, L_fenster_hoehe - L_info_hoehe - y_u,
@@ -675,7 +675,7 @@ void BlattMenu::anzeigen() {
       Area::updateRect(0, y_u, L_fenster_breite_menus, L_fenster_hoehe - L_info_hoehe - y_u);
     }
     
-    /* Wenn diese Farbe geändert wird, muß das auch in
+    /* Wenn diese Farbe geÃ¤ndert wird, muÃŸ das auch in
        some_pic_sources/highlight.pov und some_pic_sources/Makefile
        geschehen. Und in menueintrag.cpp */
        
@@ -762,17 +762,17 @@ void BlattMenu::zeitSchritt() {
     UI::nachEventAllesAnzeigen();
   }
   
-  /* Menüeinträge dürfen ihre Privat-Animation haben */
+  /* MenÃ¼eintrÃ¤ge dÃ¼rfen ihre Privat-Animation haben */
   for (size_t i=0; i<mEintraege.size(); i++)
     mEintraege[i]->zeitSchritt();
   
-  /* Maus auf Scrollpfeil gedrückt? */
+  /* Maus auf Scrollpfeil gedrÃ¼ckt? */
   if (mWahl.mEintrag == eintrag_scrollleiste && mPress) {
     if (mWahl.mSubBereich == 1) scrollleisteScroll(1); // hoch
     else if (mWahl.mSubBereich == 2) scrollleisteScroll(-1); // runter
   }
   
-  /* Echte Scrollpos an gewünschte anpassen */
+  /* Echte Scrollpos an gewÃ¼nschte anpassen */
   scrollZeitSchritt();
 }
 
@@ -828,7 +828,7 @@ void BlattMenu::menuLoeschen() {
 
 
 
-/* Ändert wahl und kümmert sich drum, dass Graphik geupdatet wird */
+/* Ã„ndert wahl und kÃ¼mmert sich drum, dass Graphik geupdatet wird */
 void BlattMenu::setWahl(MausBereich wahl) {
   int walt = mWahl.mEintrag;
   mWahl = wahl;
@@ -873,7 +873,7 @@ void BlattMenu::updateInfo() {
 
 
 
-/* Teilt dem Eintrag seinen neuen Subbereich mit. Der Eintrag kümmert
+/* Teilt dem Eintrag seinen neuen Subbereich mit. Der Eintrag kÃ¼mmert
    sich dann um sein Graphik-Update */
 void BlattMenu::updateEintrag(int e) {
   if (e < 0) return;
@@ -909,10 +909,10 @@ void BlattMenu::scrollleisteScroll(int sgn) {
    sprung = true => keine Animation, sondern direkt dort hin. */  
 void BlattMenu::setScrollZielHigh(yneuwahl ynw /*=ynw_mitte*/, bool sprung /* = false */) {
 
-  /* Kein Menüpunkt gewählt? Dann nach oben */
+  /* Kein MenÃ¼punkt gewÃ¤hlt? Dann nach oben */
   int w = mWahl.mEintrag < 0 ? 0 : mWahl.mEintrag;
 
-  /* Erstmal nehmen wir an, daß wir mWahl gemäß ynw ausrichten wollen */
+  /* Erstmal nehmen wir an, daÃŸ wir mWahl gemÃ¤ÃŸ ynw ausrichten wollen */
   int neuy = (L_menu_hoehe - mEintraege[w]->mHoehe)/2 - mEintraegeY[w];
   switch (ynw) {
     case ynw_mitte: break;
@@ -931,11 +931,11 @@ void BlattMenu::setScrollZielHigh(yneuwahl ynw /*=ynw_mitte*/, bool sprung /* = 
 void BlattMenu::setScrollZielLow(int neuy, bool sprung /* = false */) {
 
   if (!istScrollbar()) {
-    /* Das Menü passt komplett auf den Bildschirm. Dann wird der Scrollwunsch ignoriert. */
+    /* Das MenÃ¼ passt komplett auf den Bildschirm. Dann wird der Scrollwunsch ignoriert. */
     neuy = (L_menu_hoehe-mEintraegeY[mEintraege.size()])/2;
     
   } else {
-    /* Wenn scrollbar, dann aber nicht weiter rausscrollen als gesund wäre */
+    /* Wenn scrollbar, dann aber nicht weiter rausscrollen als gesund wÃ¤re */
     if (neuy>L_menu_scroll_freiraum) {
       neuy = L_menu_scroll_freiraum;
     } else if (neuy+mEintraegeY[mEintraege.size()]+L_menu_scroll_freiraum<L_menu_hoehe) {
@@ -978,7 +978,7 @@ void BlattMenu::scrollZeitSchritt() {
     return;
   }
   
-  /* Wie schnell wären wir am liebsten, unter Berücksichtigung des Bremswegs?
+  /* Wie schnell wÃ¤ren wir am liebsten, unter BerÃ¼cksichtigung des Bremswegs?
      Die Formel mit der Wurzel und dem Abrunden sollte aufs Pixel genau stimmen. */
   int diff = mY0 - mAnimY0;
   int sgn = diff > 0 ? 1 : -1;
@@ -1007,7 +1007,7 @@ void BlattMenu::scrollZeitSchritt() {
 
 void BlattStartAt::oeffnen(bool durchMaus, int) {
   /* Zu umstaendlich:
-     Im Moment liefert getMoeglicheLevel einen Vector von Strings zurück,
+     Im Moment liefert getMoeglicheLevel einen Vector von Strings zurÃ¼ck,
      der hier in einen Vector von Menueintraegen konvertiert werden muss.
      Besser waere, wenn direkt das Menu erzeugt werden koennte. */
   //std::vector<Str> levNamen;
@@ -1032,24 +1032,24 @@ void BlattStartAt::oeffnen(bool durchMaus, int) {
   CASSERT(wanz > 0);
   int gewaehlt = (ungeordnet ? 1 : wanz);
   /* MenuEintragAuswahl kann hier nicht verwendet werden: MenuEintragAuswahl()
-     setzt das Blatt nach Return-Drücken auf Obermenü zurück; hier muss das
+     setzt das Blatt nach Return-DrÃ¼cken auf ObermenÃ¼ zurÃ¼ck; hier muss das
      Blatt aber auf Spiel gesetzt werden.
-     (=> Im Moment kommt MenuEintragAuswahl nur noch an einer Stelle vor. Dafür
+     (=> Im Moment kommt MenuEintragAuswahl nur noch an einer Stelle vor. DafÃ¼r
      lohnt sich eigentlich keine eigene Klasse.) */
 
-  /* Darf erst jetzt aufgerufen werden; das Menü muss vorher schon aufgebaut
+  /* Darf erst jetzt aufgerufen werden; das MenÃ¼ muss vorher schon aufgebaut
      worden sein */
 
   int lnr = Cuyo::getLetzterLevel();
   if (lnr != 0 && lnr<=wanz) gewaehlt = lnr;
-  /* Wahl zählt bei 0 los, level bei 1 */
+  /* Wahl zÃ¤hlt bei 0 los, level bei 1 */
   BlattMenu::oeffnen(durchMaus, gewaehlt - 1);
 }
 
 
 void BlattStartAt::doReturn(bool) {
   Sound::playSample(sample_menuclick,so_fenster);
-  /* Wahl zählt bei 0 los, level bei 1 */
+  /* Wahl zÃ¤hlt bei 0 los, level bei 1 */
   UI::startSpiel(mWahl.mEintrag + 1);
 }
 

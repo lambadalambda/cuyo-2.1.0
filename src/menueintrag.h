@@ -36,8 +36,8 @@ Modified 2006-2008,2010,2011 by the cuyo developers
 
 
 
-/* Malt in der Zukunft einen Teil eines Menüeintrags.
-   Das Bezugssystem für Koordinaten ist AlignTop im Menüeintrag. */
+/* Malt in der Zukunft einen Teil eines MenÃ¼eintrags.
+   Das Bezugssystem fÃ¼r Koordinaten ist AlignTop im MenÃ¼eintrag. */
 
 struct DrawDing {
 private:
@@ -60,7 +60,7 @@ private:
 
 public:
   int mBinSubBereich;
-  int mX0,mX1; // mX1 ist wie immer um 1 zu groß
+  int mX0,mX1; // mX1 ist wie immer um 1 zu groÃŸ
   int mY0,mY1;
   int mXPos;
   bool mAbschneiden;
@@ -72,11 +72,11 @@ public:
 	   int hotkey, /* Die Position des Hotkeys in text.
                          Negative Spezialwerte siehe
                          oben in menueintrag.cpp */
-	   int binSubBereich, /* Subbereich, zu dem dieses Drawding gehört */
+	   int binSubBereich, /* Subbereich, zu dem dieses Drawding gehÃ¶rt */
 	   int x, int y,
 	   int align = AlignHCenter,   /* Akzeptiert nur waagerechtes Zeug,
 					  senkrecht ist immer zentriert. */
-           Font * font = NULL,  /* Default hängt von aktSubBereich ab */
+           Font * font = NULL,  /* Default hÃ¤ngt von aktSubBereich ab */
 	   int * xmin = NULL, int * xmax = NULL
 	     /* Wenn die !=0 sind, wird dort schon mal unsere Ausdehung
 		reingeschrieben. */);
@@ -105,9 +105,9 @@ class MenuEintrag {
     Art_deko
   };
   const int mHoehe;  /* Ganz viel wird einfacher, wenn das hier const ist,
-			also verlässt sich auch ganz viel drauf.
+			also verlÃ¤sst sich auch ganz viel drauf.
 			Im Moment scheinen wir auch nicht mehr zu brauchen.
-			Wenn sich das mal ändert, kann man sich immer noch
+			Wenn sich das mal Ã¤ndert, kann man sich immer noch
 			die Arbeit machen, BlattMenu::anzeigen() und so
 			anzupassen. */
   
@@ -117,8 +117,8 @@ class MenuEintrag {
   int mAccel;   /* Der Keycode des Hotkeys */
   int mAccIndex;
   void (*mDoReturn)();
-  bool (*mGetStrom)(); /* Ein Menüpunkt, der grad keinen Strom kriegt,
-                          kann auch nicht ausgewählt werden */
+  bool (*mGetStrom)(); /* Ein MenÃ¼punkt, der grad keinen Strom kriegt,
+                          kann auch nicht ausgewÃ¤hlt werden */
   Art mArt;
   int mX0, mX1;
   
@@ -139,7 +139,7 @@ class MenuEintrag {
   MenuEintrag * setGetStrom(bool(*getstrom)()) {mGetStrom = getstrom; return this;}
   void setNieStrom();
   void setSubBereich(int subBereich);
-  /* Aufrufen, wenn sich möglicherweise der Stromstatus geändert hat */
+  /* Aufrufen, wenn sich mÃ¶glicherweise der Stromstatus geÃ¤ndert hat */
   void updateStrom();
   void updateDrawDinge();
   void setUpdateFlag() { mUpdaten = true; }
@@ -150,7 +150,7 @@ class MenuEintrag {
   virtual void anzeigen(int x, int y, bool graue);
   virtual void zeitSchritt() {}
   virtual Str getInfo() {return "";}
-  /* y muss nicht überprüft werden; liegt auf jeden Fall zwischen 0 und hoehe */
+  /* y muss nicht Ã¼berprÃ¼ft werden; liegt auf jeden Fall zwischen 0 und hoehe */
   virtual int getMausPos(int x, int y);
 
   virtual void doReturn(bool durchMaus);
@@ -167,11 +167,11 @@ class MenuEintrag {
   }
 
  protected:
-  void doPapiEscape();  /* Damit auch die Erben das dürfen. */
+  void doPapiEscape();  /* Damit auch die Erben das dÃ¼rfen. */
   void doPapiNavigiere(int);     /* ebenso */
 
-  /* Das füllt DrawDinge auf, malt aber nicht selbst.
-     Wird auch aufgerufen, um die Breite des Menüpunkts zu bestimmen */
+  /* Das fÃ¼llt DrawDinge auf, malt aber nicht selbst.
+     Wird auch aufgerufen, um die Breite des MenÃ¼punkts zu bestimmen */
   virtual void updateDDIntern();
 
   inline DrawDing & neuDraw() {
@@ -214,7 +214,7 @@ public:
 
 
 
-/* Könnte man Schönfinkeln, wäre diese Klasse fast unnötig... */
+/* KÃ¶nnte man SchÃ¶nfinkeln, wÃ¤re diese Klasse fast unnÃ¶tig... */
 class MenuEintragAuswahl: public MenuEintrag {
 protected:
   int mArg;
@@ -233,7 +233,7 @@ class MenuEintragAuswahlmenu: public MenuEintragSubmenu {
   const std::vector<Str> *const mAuswahlen;
   int (*mGetAktuell) ();
   void (*mEintragDoReturn) (int);
-  int mVorlauf;  // Wie viele Einträge hat das Menü vor dem "ersten"?
+  int mVorlauf;  // Wie viele EintrÃ¤ge hat das MenÃ¼ vor dem "ersten"?
   int mPfeil1X0, mPfeil1X1, mPfeil2X0, mPfeil2X1;
   int mAnimation;
   int mAnimationDX;

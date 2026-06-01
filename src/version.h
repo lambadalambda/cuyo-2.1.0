@@ -29,12 +29,12 @@ Modified 2006,2008,2009,2011,2014 by the cuyo developers
 
 
 
-enum { /* Die nur-ausschließend-Dimensionen */
+enum { /* Die nur-ausschlieÃŸend-Dimensionen */
   dima_schwierig,
   anzahl_dima
 };
 
-enum { /* Die ausschöpfend- (und also auch ausschließend-) Dimensionen */
+enum { /* Die ausschÃ¶pfend- (und also auch ausschlieÃŸend-) Dimensionen */
   dimaa_numspieler = anzahl_dima,
   dimaa_levelpack,
   anzahl_dim
@@ -82,21 +82,21 @@ public:
 
   Str toString() const;
 
-  /* Liefert die Ausprägung der Dimension dimension,
+  /* Liefert die AusprÃ¤gung der Dimension dimension,
      oder def, wenn es keine gibt.
-     Prüft nach, daß es höchstens ein solches Merkmal gibt.
-     Das Merkmal wird dabei gelöscht.
-     Bei mehreren Ausprägungen gibt es eine exception vom Typ Str,
-     die nicht besonders aussagekräftig ist: Sie enthält nur diese
+     PrÃ¼ft nach, daÃŸ es hÃ¶chstens ein solches Merkmal gibt.
+     Das Merkmal wird dabei gelÃ¶scht.
+     Bei mehreren AusprÃ¤gungen gibt es eine exception vom Typ Str,
+     die nicht besonders aussagekrÃ¤ftig ist: Sie enthÃ¤lt nur diese
      Merkmale als string. Sie ist dazu da, gecatcht und mit einer
-     Erklärung versehen in einen Fehler oder iFehler verwandelt zu werden. */
+     ErklÃ¤rung versehen in einen Fehler oder iFehler verwandelt zu werden. */
   Str extractMerkmal(int dim, const Str & def);
   int extractMerkmal(const Dimension & dim, int def);
 
 
   /** Ab hier Objektmodul:
       ====================
-      (Das heißt, ab jetzt ist alles static und die Klasse Version daher
+      (Das heiÃŸt, ab jetzt ist alles static und die Klasse Version daher
       nicht mehr als ein namespace Version.)
   */
 
@@ -104,30 +104,30 @@ public:
       be called after init_NLS(). */
   static void init();
 
-  /** Liefert zu einer Dimension die zulässigen Merkmale.
-      Das sind immer ausschließend-Dimensionen. Ob es auch ausschöpfend-
+  /** Liefert zu einer Dimension die zulÃ¤ssigen Merkmale.
+      Das sind immer ausschlieÃŸend-Dimensionen. Ob es auch ausschÃ¶pfend-
       Dimensionen sind, braucht den Aufrufer nicht zu interessieren,
-      spiegelt sich aber darin wider, daß der leere String fehlt. */
+      spiegelt sich aber darin wider, daÃŸ der leere String fehlt. */
   static const std::set<Str> auspraegungen(int dim);
 
   static Dimension gLevelpack;
   static Dimension gSchwierig;
 
-  /** Beeinflussen die Wohlgeformtheitsüberprüfung.
+  /** Beeinflussen die WohlgeformtheitsÃ¼berprÃ¼fung.
 
       Eine (Merkmal-)Menge ist legal, wenn sie aus keiner Menge aus
-      gAusschliessend und gAusschoepfend mehr als ein Element enthält.
+      gAusschliessend und gAusschoepfend mehr als ein Element enthÃ¤lt.
       Sie ist superlegal, wenn sie weiterhin aus jeder Menge aus
-      gAusschoepfend genau ein Element enthält.
+      gAusschoepfend genau ein Element enthÃ¤lt.
 
       Superlegale Merkmalmengen entsprechen Versionen, in denen das
-      Spiel existieren kann. Versionen in Wertangaben dürfen auch
+      Spiel existieren kann. Versionen in Wertangaben dÃ¼rfen auch
       unterspezifiziert sein und ihre Merkmalmengen brauchen daher
       nur legal zu sein.
 
       Eine Versionenmenge ist wohlgeformt, wenn jede Version in ihr
       legal ist, und sie unter jeder superlegalen Version genau ein
-      maximales Element aufweist. Ein vorhandener Default zählt für
+      maximales Element aufweist. Ein vorhandener Default zÃ¤hlt fÃ¼r
       die allgemeinste Version, ohne selbst in der Menge vorzukommen. */
   static std::set<std::set<Str> > gAusschliessend;
   static std::set<std::set<Str> > gAusschoepfend;
@@ -138,12 +138,12 @@ public:
 
 class VersionMapIntern {
 
-  /** In mGeprueft stehen die Schlüssel, deren Versionen schon auf
-      Wohlgeformtheit geprüft wurden. Sobald das passiert ist,
-      werden keine weiteren Einträge mehr zugelassen (und es wird
-      nicht nochmals geprüft). Daher ist Bestapproximierende auch
+  /** In mGeprueft stehen die SchlÃ¼ssel, deren Versionen schon auf
+      Wohlgeformtheit geprÃ¼ft wurden. Sobald das passiert ist,
+      werden keine weiteren EintrÃ¤ge mehr zugelassen (und es wird
+      nicht nochmals geprÃ¼ft). Daher ist Bestapproximierende auch
       nicht const.
-      Die, die die Prüfung auch bestanden haben, stehen dann in mGut.
+      Die, die die PrÃ¼fung auch bestanden haben, stehen dann in mGut.
 
       Da diese Stempel vergeben werden von Funktionen, die eigentlich
       nur Daten auslesen, hab ich die Auslesefunktionen als "const"
@@ -155,8 +155,8 @@ class VersionMapIntern {
 
 public:
 
-  /** Der Index läuft über alle Daten, also alle Versionen aller Schlüssel.
-      Der constIndex natürlich auch. */
+  /** Der Index lÃ¤uft Ã¼ber alle Daten, also alle Versionen aller SchlÃ¼ssel.
+      Der constIndex natÃ¼rlich auch. */
 
   class IndexIntern {
     friend class VersionMapIntern;
@@ -201,9 +201,9 @@ public:
 
   VersionMapIntern();
 
-  /** Löscht den Eintrag.
+  /** LÃ¶scht den Eintrag.
       Es gibt keine leeren Versionsmengen: Ist es die letzte Version
-      seines Schlüssels, wird der Schlüssel ganz vergessen. */
+      seines SchlÃ¼ssels, wird der SchlÃ¼ssel ganz vergessen. */
   void loescheEintrag(IndexIntern &);
 
   bool enthaelt(const Str &) const;
@@ -214,9 +214,9 @@ protected:
   void neuerEintragIntern(const Str & schluessel, const Version & version,
 			  void* inhalt);
 
-  /** Liefert unter den Einträgen, die zu schluessel existieren, den,
-      dessen Version die größte Teilmenge von version ist.
-      Bei defaultVorhanden wird vielleicht ein Nullzeiger zurückgegeben.
+  /** Liefert unter den EintrÃ¤gen, die zu schluessel existieren, den,
+      dessen Version die grÃ¶ÃŸte Teilmenge von version ist.
+      Bei defaultVorhanden wird vielleicht ein Nullzeiger zurÃ¼ckgegeben.
       Ruft assertWohlgeformt auf. */
   void* BestapproximierendeIntern(const Str & schluessel,
 				  const Version & version,
@@ -227,7 +227,7 @@ private:
   bool geprueft(const Str & schluessel) const;
 
   /** Testet, ob Bestapproximierende eindeutig sind.
-      falls nicht defaultVorhanden wird auch auf Existenz geprüft.
+      falls nicht defaultVorhanden wird auch auf Existenz geprÃ¼ft.
       Bei nicht bestandenem Test gibts einen Fehler. */
   void assertWohlgeformt(const Str & schluessel, bool defaultVorhanden) const;
 
@@ -257,9 +257,9 @@ public:
     neuerEintragIntern(schluessel, version, (void*) inhalt);
   }
 
-  /** Liefert unter den Einträgen, die zu schluessel existieren, den,
-      dessen Version die größte Teilmenge von version ist.
-      Bei defaultVorhanden wird vielleicht ein Nullzeiger zurückgegeben.
+  /** Liefert unter den EintrÃ¤gen, die zu schluessel existieren, den,
+      dessen Version die grÃ¶ÃŸte Teilmenge von version ist.
+      Bei defaultVorhanden wird vielleicht ein Nullzeiger zurÃ¼ckgegeben.
       Ruft assertWohlgeformt auf. */
   inline Datum* Bestapproximierende(const Str & schluessel,
 				    const Version & version,

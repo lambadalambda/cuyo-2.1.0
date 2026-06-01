@@ -22,6 +22,9 @@ Modified 2009-2011 by the cuyo developers
 #include <cstdlib>
 #include <cstring>
 #include "cuyointl.h"
+#include "stringzeug.h"
+
+extern Str gCuyoPfad;
 
 
 char * copy(const char * s) {
@@ -43,6 +46,17 @@ char * copy(const char * s) {
   const char * font_charset = "ISO-8859-1";
   const char * stdout_charset;
 
+  const char * localeDir() {
+#if defined(MACOSX) || defined(__APPLE__)
+    static Str appLocaleDir;
+    if (strstr(gCuyoPfad.data(), ".app/Contents/MacOS/") != NULL) {
+      appLocaleDir = gCuyoPfad + "../Resources/locale";
+      return appLocaleDir.data();
+    }
+#endif
+    return LOCALEDIR;
+  }
+
   const char * our_gettext(const char * to_translate) {
     if (*to_translate)
       return gettext(to_translate);
@@ -57,7 +71,7 @@ char * copy(const char * s) {
 
     setlocale (LC_ALL, "");
     stdout_charset = nl_langinfo(CODESET);
-    bindtextdomain (PACKAGE, LOCALEDIR);
+    bindtextdomain (PACKAGE, localeDir());
     textdomain (PACKAGE);
     bind_textdomain_codeset (PACKAGE, font_charset);
   }
@@ -174,7 +188,5 @@ char * copy(const char * s) {
   char * convert_for_window_title(const char * s) {return copy(s);}
 
 #endif
-
-
 
 

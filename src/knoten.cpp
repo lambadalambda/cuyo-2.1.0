@@ -41,7 +41,7 @@ Maintenance modifications 2012 by the cuyo developers
 char spezvar_namen[spezvar_anz][22] = {
   "file", "pos", "kind", "version", "qu",
   "out1", "out2",
-  "", // kind_beim_letzten_draw_aufruf; ist nicht für den User gedacht.
+  "", // kind_beim_letzten_draw_aufruf; ist nicht fÃ¼r den User gedacht.
   "inhibit", "weight", "behaviour",
   "falling_speed", "falling_fast_speed",
   "" // am_platzen; kriegt der Cual-Code (im Moment) nur als Konstante
@@ -84,7 +84,7 @@ int spezconst_default[spezconst_anz] = {
 #define const_anz (21+5+2*9+6+nachbarschaft_letzte+1)
 //int const_anz = feste_konst_anz;
 char const_namen[const_anz][27] = {
-  /* Viertelstückchen */
+  /* ViertelstÃ¼ckchen */
   "Q_ALL",
   "Q_TL", "Q_TR", "Q_BL", "Q_BR",
   "Q_TL_TL", "Q_TR_TL", "Q_BL_TL", "Q_BR_TL",
@@ -110,9 +110,9 @@ char const_namen[const_anz][27] = {
 };
 
 /* Eigentlich sollten hier die Konstanten aus bilddatei.h verwendet werden;
-   das wäre aber so viel Tipparbeit... */
+   das wÃ¤re aber so viel Tipparbeit... */
 int const_werte[const_anz] = {
-  /* Viertelstückchen */
+  /* ViertelstÃ¼ckchen */
   viertel_alle,
   0, 5, 10, 15,
   0, 1, 2, 3,
@@ -123,11 +123,11 @@ int const_werte[const_anz] = {
   /* Sortennamen */
   blopart_keins, blopart_ausserhalb, blopart_global, blopart_semiglobal, blopart_info,
   
-  /* Richtungskonstanten für inhibit */
+  /* Richtungskonstanten fÃ¼r inhibit */
   0x00000001, 0x00000002, 0x00000004, 0x00000008, 0x00000010, 0x00000020, 0x00000040, 0x00000080, 0x00000100,
   0x00010000, 0x00020000, 0x00040000, 0x00080000, 0x00100000, 0x00200000, 0x00400000, 0x00800000, 0x01000000,
 
-  /* Bits fürs spezvar_verhalten */
+  /* Bits fÃ¼rs spezvar_verhalten */
   platzt_bei_gewicht, platzt_bei_platzen, platzt_bei_kettenreaktion,
   berechne_kettengroesse, verhindert_gewinnen, schwebt,
 
@@ -140,7 +140,7 @@ int const_werte[const_anz] = {
 
 
 
-/* Für den internen Gebrauch in Schleifen: Die pics-artigen keys. */
+/* FÃ¼r den internen Gebrauch in Schleifen: Die pics-artigen keys. */
 const char * gPicsetc[] = {
   "pics",
   "greypic",
@@ -155,8 +155,8 @@ const char * gPicsetc[] = {
 /* Knoten */
 
 
-/** Liefert einen String zurück, der angibt, wo dieser Code
-    definiert wurde (für Fehlermeldungen) */
+/** Liefert einen String zurÃ¼ck, der angibt, wo dieser Code
+    definiert wurde (fÃ¼r Fehlermeldungen) */
 Str Knoten::getDefString() const {
   return _sprintf("%s:%d", mDateiName.data(), mZeilenNr);
 }
@@ -179,7 +179,7 @@ DefKnoten::DefKnoten():
   mDefaultArten(std::vector<int>()),
   mSortenAnfaenge()
 {
-  /* Die vordefinierten Namespace-Dinge einfügen. */
+  /* Die vordefinierten Namespace-Dinge einfÃ¼gen. */
   speicherGlobaleVordefinierte();
 }
 
@@ -189,7 +189,7 @@ DefKnoten::DefKnoten(Str datna, int znr, DefKnoten * vater):
   Knoten(datna, znr),
   mVater(vater), mTiefe(vater->mTiefe + 1),
   mErstLevelDannCual(0),
-  /* Das ganze Variablen-Zeug vom Vater übernehmen...: */
+  /* Das ganze Variablen-Zeug vom Vater Ã¼bernehmen...: */
   mVarNrBei(vater->mVarNrBei),
   mBoolNrBei(vater->mBoolNrBei),
   mDefaultWerte(vater->mDefaultWerte),
@@ -233,13 +233,13 @@ void DefKnoten::fuegeEin(const Str & na, const Version & version,
     
     /* Und bei der Gelegenheit merken wir uns gleich noch, dass schon
        ein Level in diesem Knoten ist. Wenn jetzt noch Cual-Code kommt,
-       ist das gefährlich, und es soll eine Warnung ausgegeben werden. */
+       ist das gefÃ¤hrlich, und es soll eine Warnung ausgegeben werden. */
     mErstLevelDannCual |= 1;
   }
   
-  /* Auf Level-Ebene evtl. noch ein paar Konstanten einfügen... */
+  /* Auf Level-Ebene evtl. noch ein paar Konstanten einfÃ¼gen... */
   if (mTiefe == tiefe_level) {
-    /* pics-Eintrag? Dann können ja jetzt die pics-Konstanten erzeugt
+    /* pics-Eintrag? Dann kÃ¶nnen ja jetzt die pics-Konstanten erzeugt
        werden. */
 
     /* Achtung, verwirrend: wert ist nicht der Wert der Konstante,
@@ -276,8 +276,8 @@ void DefKnoten::fuegeEin(const Str & na, const Version & version,
 }
 
 
-/** Löscht alle Kinder raus, die DefKnoten sind und nicht
-    "Title" heißen.
+/** LÃ¶scht alle Kinder raus, die DefKnoten sind und nicht
+    "Title" heiÃŸen.
     Wird von LevelDaten::ladLevelSummary() gebraucht. */
 void DefKnoten::loeschAlleLevel() {
   tKnotenMap::Index it(mKinder);
@@ -293,12 +293,12 @@ void DefKnoten::loeschAlleLevel() {
 }
 
 
-/***** Methoden für den Codespeicher *****/
+/***** Methoden fÃ¼r den Codespeicher *****/
 
 
 
 /** Speichert alle vordefinierten Variablen in den
-    Namespace, außer die pics-Konstanten. Wird vom Constructor
+    Namespace, auÃŸer die pics-Konstanten. Wird vom Constructor
     des WurzelKnotens aufgerufen. */
 void DefKnoten::speicherGlobaleVordefinierte() {
 
@@ -317,7 +317,7 @@ void DefKnoten::speicherGlobaleVordefinierte() {
   }
   
   /* Spezial-Konstanten (d. h. Variablen, die nur gelesen werden
-     werden können), z. B. verbindung; Nummern < 0 */
+     werden kÃ¶nnen), z. B. verbindung; Nummern < 0 */
   for (int i = 0; i < spezconst_anz; i++)
     speicherDefinition(namespace_variable, spezconst_namen[i], vallg,
         new VarDefinition(spezconst_namen[i], spezconst_default[i],
@@ -325,7 +325,7 @@ void DefKnoten::speicherGlobaleVordefinierte() {
       );
 
   /* Ganz normale feste Konstanten (z. B. nochange) werden so abgespeichert,
-     daß auch außerhalb von cual darauf zugegriffen werden kann. */
+     daÃŸ auch auÃŸerhalb von cual darauf zugegriffen werden kann. */
   for (int i = 0; i < const_anz; i++)
     fuegeEin(const_namen[i], vallg, new ZahlKnoten("",0,const_werte[i]));
 
@@ -339,19 +339,19 @@ void DefKnoten::speicherGlobaleVordefinierte() {
     Welches davon steht in schluessel */
 void DefKnoten::speicherPicsConst(const Version& version, Knoten * picsliste,
 				  const char* schluessel) {
-  /* Eigentlich könnten wir gleich eine Fehlermeldung
+  /* Eigentlich kÃ¶nnten wir gleich eine Fehlermeldung
      ausspucken, wenn der Typ von picsliste falsch ist, aber die anderen
      entsprechenden Typ-Fehlermeldungen kommen auch erst beim Starten des
      Levels. Also hier erst mal ruhig sein. */
   if (picsliste->type() == type_ListenKnoten) {
 
     /* Erstmal den Anfang ermitteln (wenn wir das noch nicht getan haben).
-       Das ist die Summe der impliziten Listenlängen zu den anderen
-       Schlüsseln, die schon vorkamen.
-       Und zwar in der korrekten, das heißt globalen Version.
-       Daß wir die schon jetzt kennen, stellt VersionMap automatisch sicher,
-       indem ein Aufruf von Bestapproximierende die VersionMap für spätere
-       Einträge sperrt. */
+       Das ist die Summe der impliziten ListenlÃ¤ngen zu den anderen
+       SchlÃ¼sseln, die schon vorkamen.
+       Und zwar in der korrekten, das heiÃŸt globalen Version.
+       DaÃŸ wir die schon jetzt kennen, stellt VersionMap automatisch sicher,
+       indem ein Aufruf von Bestapproximierende die VersionMap fÃ¼r spÃ¤tere
+       EintrÃ¤ge sperrt. */
     int anfang;
     std::map<Str,int>::const_iterator i = mSortenAnfaenge.find(schluessel),
                                       e = mSortenAnfaenge.end();
@@ -407,7 +407,7 @@ void DefKnoten::neueVarDefinition(const Str & na, const Version & version,
   //print_to_stderr(_sprintf("Define %s\n", na.data()));
   if (na == "") {
     /* Wenn kein Name angegeben wurde, handelt es sich wohl um eine
-       Spez-Var, die für den User unsichtbar sein soll. Dann nur
+       Spez-Var, die fÃ¼r den User unsichtbar sein soll. Dann nur
        die Variable erzeugen, aber keine Definition abspeichern. */
     neueVariable(def,defart);
   } else {
@@ -418,8 +418,8 @@ void DefKnoten::neueVarDefinition(const Str & na, const Version & version,
 }
 
 
-/* Speichert eine neue Definition - Code oder Variable. Noch unschön:
-   Sollte von außen nur für Code aufgerufen werden. Bei Variablen immer
+/* Speichert eine neue Definition - Code oder Variable. Noch unschÃ¶n:
+   Sollte von auÃŸen nur fÃ¼r Code aufgerufen werden. Bei Variablen immer
    neueVarDefinition verwenden! */
 void DefKnoten::speicherDefinition(int ns, const Str & na,
 				   const Version & version, Definition * f) {
@@ -429,7 +429,7 @@ void DefKnoten::speicherDefinition(int ns, const Str & na,
     throw Fehler("\"%s\" already defined.", na.data());
 
   /* (Vielleicht kennt Papi den Code schon, aber das kann man
-     überschreiben.) */
+     Ã¼berschreiben.) */
      
   mCodeSpeicher[ns].neuerEintrag(na,version,f);
   
@@ -448,7 +448,7 @@ void DefKnoten::speicherDefinition(int ns, const Str & na,
 
 /** Liefert eine Code-Definition aus diesem Speicher oder von
     weiter oben. Throwt bei Nichtexistenz.
-    Achtung: Behält den Besitz an der Defintion. */
+    Achtung: BehÃ¤lt den Besitz an der Defintion. */
 Definition * DefKnoten::getDefinition(int ns, const Str & na,
 				      const Version & version,
 				      bool defaultVorhanden) {
@@ -506,7 +506,7 @@ Knoten * DefKnoten::getVerwandten(const Str & na, const Version & version,
 
 
 /** Erzeugt eine unbenannte Variable
-    und liefert die Nummer zurück. */
+    und liefert die Nummer zurÃ¼ck. */
 int DefKnoten::neueVariable(int def, int defart) {
   /* Sorten-Variablen gibt's nicht (wirklich). Die kommen in den
      Level-Knoten */
@@ -537,7 +537,7 @@ void DefKnoten::neuerDefault(int var, int def, int defart) {
 
 
 /** Erzeugt eine unbenannte Bool-Variable und liefert
-    die Nummer zurück. */
+    die Nummer zurÃ¼ck. */
 int DefKnoten::neueBoolVariable() {
   /* Sorten-Variablen gibt's nicht (wirklich). Die kommen in den
      Level-Knoten */
@@ -545,7 +545,7 @@ int DefKnoten::neueBoolVariable() {
     return mVater->neueBoolVariable();
 
   if (mBoolNrBei == -1) {
-    /* Grad kein Platz mehr für Bools. Also neuen
+    /* Grad kein Platz mehr fÃ¼r Bools. Also neuen
        Platz erzeugen. */
     mBoolNrBei = bits_pro_int * neueVariable(0,da_init);
   }
@@ -573,7 +573,7 @@ int DefKnoten::getDatenLaenge() const {
 /** Liefert den Default-Wert der Variable mit Nummer nr. Es
     muss aber eine richtige Variable sein, die echten Blop-
     Speicherplatz verbraucht. (Sonst soll man sich den Default-
-    Wert aus der VarDefinition holen. Das hier ist nur für
+    Wert aus der VarDefinition holen. Das hier ist nur fÃ¼r
     Variablen-Anfangs-Initialisierung.) */
 int DefKnoten::getDefaultWert(int nr) const {
   if (mVarNrBei<=nr) {
@@ -607,12 +607,12 @@ int DefKnoten::getSortenAnfang(const Str & schluessel) const {
 int DefKnoten::getSortenAnzahl() const {
   std::map<Str,int>::const_iterator i;
     /* Anzahl der Sorten ermitteln
-       Das ist die Summe der impliziten Listenlängen zu den anderen
-       Schlüsseln, die schon vorkamen.
-       Und zwar in der korrekten, das heißt globalen Version.
-       Daß wir die schon jetzt kennen, stellt VersionMap automatisch sicher,
-       indem ein Aufruf von Bestapproximierende die VersionMap für spätere
-       Einträge sperrt. */
+       Das ist die Summe der impliziten ListenlÃ¤ngen zu den anderen
+       SchlÃ¼sseln, die schon vorkamen.
+       Und zwar in der korrekten, das heiÃŸt globalen Version.
+       DaÃŸ wir die schon jetzt kennen, stellt VersionMap automatisch sicher,
+       indem ein Aufruf von Bestapproximierende die VersionMap fÃ¼r spÃ¤tere
+       EintrÃ¤ge sperrt. */
 
   /* Zu refaktorisieren:
      Eigentlich sollte man den Wert irgendwo zwischenspeichern statt
@@ -720,7 +720,7 @@ const DatenKnoten * ListenKnoten::getImplizitesDatum(int nr,
 }
 
 
-/** Setzt voraus, daß es nur einen Eintrag gibt. Gibt diesen Eintrag. */
+/** Setzt voraus, daÃŸ es nur einen Eintrag gibt. Gibt diesen Eintrag. */
 const DatenKnoten * ListenKnoten::getEinzigesDatum(int solltyp
                                              /*= type_EgalDatum*/) {
   if (getImpliziteLaenge()!=1)

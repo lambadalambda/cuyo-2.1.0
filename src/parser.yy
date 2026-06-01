@@ -41,24 +41,24 @@ Modified 2002,2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 /***********************************************************************/
 /* Globale Parse-Variablen */
 
-/** Für Fehlerausgabe: Aktueller Dateiname */
+/** FÃ¼r Fehlerausgabe: Aktueller Dateiname */
 Str gDateiName;
-/** Für Fehlerausgabe: Aktuelle Zeilen-Nummer */
+/** FÃ¼r Fehlerausgabe: Aktuelle Zeilen-Nummer */
 int gZeilenNr;
 
-/** True, wenn es während des Parsens (mindestens) einen Fehler gab. */
+/** True, wenn es wÃ¤hrend des Parsens (mindestens) einen Fehler gab. */
 bool gGabFehler;
 
 
 /** Wenn der Parser aufgerufen wird, muss in DefKnoten schon ein DefKnoten
-    stehen, an den alles geparste angefügt wird. Normalerweise erzeugt man
+    stehen, an den alles geparste angefÃ¼gt wird. Normalerweise erzeugt man
     einen neuen Defknoten. Beim Includen will man da aber schon was drin
     haben.
     Siehe auch %type <defknoten> alles */
 static DefKnoten * gAktDefKnoten;
 
 //#define MAX_INCLUDE_TIEFE 16
-/** YY_BUFFER_STATE ist ein flex-Datentyp für eine Datei, an der grade
+/** YY_BUFFER_STATE ist ein flex-Datentyp fÃ¼r eine Datei, an der grade
     geparst wird. */
 //static YY_BUFFER_STATE gIncludeStack[MAX_INCLUDE_TIEFE];
 /** Aktuelle Include-Tiefe. (0 bei Hauptdatei) */
@@ -67,11 +67,11 @@ static DefKnoten * gAktDefKnoten;
 //static DefKnoten * gIncludeMerk;
 
 
-/* Beim Erzeugen eines Codes müssen einige Variablen jedes Mal übergeben
+/* Beim Erzeugen eines Codes mÃ¼ssen einige Variablen jedes Mal Ã¼bergeben
    werden:
-   - der zugehörige DefKnoten, damit ggf. noch Variablen reserviert werden
-     können (genauer: die Busy-Variable).
-   - Dateiname und Zeilennummer, damit der Code schönere Fehlermeldungen
+   - der zugehÃ¶rige DefKnoten, damit ggf. noch Variablen reserviert werden
+     kÃ¶nnen (genauer: die Busy-Variable).
+   - Dateiname und Zeilennummer, damit der Code schÃ¶nere Fehlermeldungen
      ausgeben kann.
    Damit ich das aber nicht jedes Mal eintippen muss, hier ein paar Macros:
  */
@@ -96,16 +96,16 @@ static DefKnoten * gAktDefKnoten;
 
 /* PBEGIN_TRY und PEND_TRY() fangen Fehler ab und geben sie aus, damit
    weitergeparst werden kann und mehrere Fehler gleichzeitig ausgegeben
-   werden können. Sie werden in fehler.h definiert. */
+   werden kÃ¶nnen. Sie werden in fehler.h definiert. */
 
 
 #define YYDEBUG 1
 
 
-/* Bug in Bison? Er scheint den Stack nicht automatisch vergrößern zu wollen,
-   wenn er voll ist. Es sieht so aus, als hätte er angst, dass da c++-Variablen
+/* Bug in Bison? Er scheint den Stack nicht automatisch vergrÃ¶ÃŸern zu wollen,
+   wenn er voll ist. Es sieht so aus, als hÃ¤tte er angst, dass da c++-Variablen
    vorkommen, wo er (wegen constructor und so) nicht einfach so rumalloziieren
-   kann. (Ich weiß nicht, was der LTYPE ist, von dem er nicht festgestellt hat,
+   kann. (Ich weiÃŸ nicht, was der LTYPE ist, von dem er nicht festgestellt hat,
    das er trivial ist.) */
 #define YYLTYPE_IS_TRIVIAL 1
 
@@ -144,8 +144,8 @@ static DefKnoten * gAktDefKnoten;
 %left EQ_TOK NE_TOK '<' '>' GE_TOK LE_TOK
 %nonassoc BIS_TOK
   // x==-3..-2 bedeutet *nicht* (x==-3..)-2
-  // und x==y==2..3 bedeutet nicht (x==y)==2..3, weil das konstant 0 wäre
-  // und willkürlicher auch nicht x==(y==2)..3
+  // und x==y==2..3 bedeutet nicht (x==y)==2..3, weil das konstant 0 wÃ¤re
+  // und willkÃ¼rlicher auch nicht x==(y==2)..3
 %nonassoc '!'
 %left '+' '-'
 %nonassoc ':'
@@ -183,15 +183,15 @@ static DefKnoten * gAktDefKnoten;
 
 %type <version> version versionierung
 
-/* Eigentlich wäre es naheliegend und schön, wenn alles einen DefKnoten
-   zurückliefern würde. Statt dessen wird das über die globale Variable
-   gAktDefKnoten gemanaget. Das hat mehrere Gründe:
+/* Eigentlich wÃ¤re es naheliegend und schÃ¶n, wenn alles einen DefKnoten
+   zurÃ¼ckliefern wÃ¼rde. Statt dessen wird das Ã¼ber die globale Variable
+   gAktDefKnoten gemanaget. Das hat mehrere GrÃ¼nde:
    - Am Ende muss sowieso das Parse-Ergebnis irgendwo weggepeichert werden,
      damit man es bekommt.
-   - <<>>-Definitionen müssen auf den aktuellen DefKnoten zugreifen können.
-     Dazu müsste er sowieso in einer globalen Variable stehen.
+   - <<>>-Definitionen mÃ¼ssen auf den aktuellen DefKnoten zugreifen kÃ¶nnen.
+     Dazu mÃ¼sste er sowieso in einer globalen Variable stehen.
    - Beim Includen soll das neu geparste an einen schon vorhandenen DefKnoten
-     angehängt werden. Das ginge anders auch nicht. */
+     angehÃ¤ngt werden. Das ginge anders auch nicht. */
 /*%type <defknoten> alles*/
 
 %type <variable> variable lokale_variable
@@ -212,10 +212,10 @@ haben gleiche Prioritaet; wegen right wird "(" geshiftet.
 int yyerror(const char * s);
 int yylex(YYSTYPE * lvalPtr);
 
-/** Wechselt die Lex-Datei temporär. Liefert was zurück, was an popLex
-    übergeben werden muss, um wieder zurückzuschalten. Throwt evtl.
-    setzdefault wird an den Pfaditerator übergeben.
-    Wird in lex.ll definiert, weil da die nötigen Lex-Dinge definiert sind. */
+/** Wechselt die Lex-Datei temporÃ¤r. Liefert was zurÃ¼ck, was an popLex
+    Ã¼bergeben werden muss, um wieder zurÃ¼ckzuschalten. Throwt evtl.
+    setzdefault wird an den Pfaditerator Ã¼bergeben.
+    Wird in lex.ll definiert, weil da die nÃ¶tigen Lex-Dinge definiert sind. */
 void * pushLex(const char * na, bool setzdefault = false);
 void popLex(void * merkBuf);
 %}
@@ -243,7 +243,7 @@ alles:                 { /* Nix zu tun. */ }
       /* Nix zu tun; die Codes speichern sich von alleine nach
          gAktDefKnoten */
     }
-/* Wenn man nach Fehlern sinnvoll weitermachen zu können glaubt,
+/* Wenn man nach Fehlern sinnvoll weitermachen zu kÃ¶nnen glaubt,
    kann man das hier wieder dekommentieren. Aber wenn man recht hat,
    ist vielleicht die Produktion "code_zeile: error" ein besserer
    Kandidat.
@@ -256,7 +256,7 @@ alles:                 { /* Nix zu tun. */ }
 	void * merkBuf = pushLex($3->data());
 
 
-        /***** Bison-Aufruf für include-Datei *****/
+        /***** Bison-Aufruf fÃ¼r include-Datei *****/
         /* Hier muss man aufpassen, dass mit allen globalen Variablen
 	   das richtige passiert. Nichts zu tun ist bei:
 	   - gGabFehler (Fehler in include-Datei ist halt auch Fehler)
@@ -272,7 +272,7 @@ alles:                 { /* Nix zu tun. */ }
 	gZeilenNr = 1;
 	
 	/* Der rekursive Aufruf! Hier! Live! (Die Ergebnisse werden in
-	   gAktDefKnoten eingefügt.) */
+	   gAktDefKnoten eingefÃ¼gt.) */
 	if ((yyparse()) && !gGabFehler) {
 	  print_to_stderr("Unknown error during file inclusion!\n");
 	  gGabFehler = true;
@@ -281,7 +281,7 @@ alles:                 { /* Nix zu tun. */ }
 	gDateiName = merkDat;
 	gZeilenNr = merkZNr;
 		
-	/* Lex auf alte Datei zurückschalten */
+	/* Lex auf alte Datei zurÃ¼ckschalten */
 	popLex(merkBuf);
 	
       PEND_TRY(;);
@@ -293,8 +293,8 @@ alles:                 { /* Nix zu tun. */ }
 
 versionsmerkmal:
     wort { $$ = $1; }
-  | zahl { $$ = new Str(_sprintf("%d",$1)); }   /* Etwas häßlich, aber wir
-                                                        brauchen's für die
+  | zahl { $$ = new Str(_sprintf("%d",$1)); }   /* Etwas hÃ¤ÃŸlich, aber wir
+                                                        brauchen's fÃ¼r die
                                                         Versionen 1 und 2. */
   ;
 
@@ -322,7 +322,7 @@ ld_konstante:
 ;
 
 rechts_von_def: '{' {
-      /* OK, hier wird ein neuer Defknoten eröffnet. Der alte wird
+      /* OK, hier wird ein neuer Defknoten erÃ¶ffnet. Der alte wird
          auf dem Bison-Stack zwischengespeichert... */
       DefKnoten * merk = gAktDefKnoten;
       /* Neuen Defknoten erzeugen, mit dem alten als Vater */
@@ -331,8 +331,8 @@ rechts_von_def: '{' {
 
                     } alles '}'  {
 		    
-      /* Jetzt wurde gAktDefKnoten mit Inhalt gefüllt, den wir
-         zurückliefern */
+      /* Jetzt wurde gAktDefKnoten mit Inhalt gefÃ¼llt, den wir
+         zurÃ¼ckliefern */
       $$ = gAktDefKnoten;
       /* POP DefKnoten */
       gAktDefKnoten = $<defknoten>2;
@@ -404,7 +404,7 @@ code_zeile: proc_def_wort version '=' code_1 ';'    {
     }
   | VAR_TOK var_liste ';'
   | DEFAULT_TOK default_liste ';'
-/* Wenn man nach Fehlern sinnvoll weitermachen zu können glaubt,
+/* Wenn man nach Fehlern sinnvoll weitermachen zu kÃ¶nnen glaubt,
    kann man das hier wieder dekommentieren.
   | error ';'
 */
@@ -415,7 +415,7 @@ code_zeile: proc_def_wort version '=' code_1 ';'    {
    zu verbessern. */
 proc_def_wort: punktwort    { $$ = $1; }
     | BUCHSTABE_TOK {
-      /* Wie gibt man einen Fehler möglichst umständlich aus?
+      /* Wie gibt man einen Fehler mÃ¶glichst umstÃ¤ndlich aus?
          (Aber so, dass er genauso aussieht wie die anderen Fehler. */
       PBEGIN_TRY
         throw Fehler("%s","Procedure names can't be single letters.");
@@ -451,7 +451,7 @@ var_def:
    zu verbessern. */
 var_def_wort: wort    { $$ = $1; }
     | BUCHSTABE_TOK {
-      /* Wie gibt man einen Fehler möglichst umständlich aus?
+      /* Wie gibt man einen Fehler mÃ¶glichst umstÃ¤ndlich aus?
          (Aber so, dass er genauso aussieht wie die anderen Fehler. */
       PBEGIN_TRY
         throw Fehler("%s","Variable names can't be single letters.");
@@ -481,8 +481,8 @@ default_def:
 
 
 /***** Code *****/
-/* Bemerkung: newCode*() (siehe oben) ruft new Code auf und übergibt
-   noch ein paar Parameter, die jedes Mal übergeben werden müssen
+/* Bemerkung: newCode*() (siehe oben) ruft new Code auf und Ã¼bergibt
+   noch ein paar Parameter, die jedes Mal Ã¼bergeben werden mÃ¼ssen
    (gAktDefKnoten, gDateiName, gZeilenNr) */
 
 code: code_1              { $$ = $1; }
@@ -508,7 +508,7 @@ code_1: SWITCH_TOK '{' auswahl_liste '}' { $$ = $3; }
   | IF_TOK ausdruck PFEIL_TOK code_1 ELSE_TOK PFEIL_TOK code_1  %prec IF_PREC {
       /* Nach else kann, muss aber kein Pfeil stehen.
          (Kein Pfeil will man vermutlich, wenn dann gleich das
-	 nächste if kommt.) */
+	 nÃ¤chste if kommt.) */
       $$ = newCode4(bedingung_code, $2, $4,
                      $7,
                      $3 + 2 * $6);
@@ -647,7 +647,7 @@ wort: WORT_TOK     { $$ = $1; }
 
 
 
-/***** Ausdrücke *****/
+/***** AusdrÃ¼cke *****/
 
 ausdruck: variable            {
       if ($1->istKonstante()) {
@@ -722,7 +722,7 @@ lokale_variable:  wort       {
       delete $1;
     }
     | BUCHSTABE_TOK {
-      /* Wie gibt man einen Fehler möglichst umständlich aus?
+      /* Wie gibt man einen Fehler mÃ¶glichst umstÃ¤ndlich aus?
          (Aber so, dass er genauso aussieht wie die anderen Fehler. */
       PBEGIN_TRY
         throw Fehler("%s","Variable names can't be single letters.");
@@ -809,8 +809,8 @@ zahl: ZAHL_TOK      { $$ = $1; }
    | NULLEINS_TOK   { $$ = $1; }
 ;
 
-/* Bei relativen Koordinaten für Variablenangaben dürfen in Y-Richtung
-   auch Halbganze Zahlen angegeben werden... (für Hex-Level) */
+/* Bei relativen Koordinaten fÃ¼r Variablenangaben dÃ¼rfen in Y-Richtung
+   auch Halbganze Zahlen angegeben werden... (fÃ¼r Hex-Level) */
 halbzahl:
      HALBZAHL_TOK                      {
        /* Halbzahlen sollen intern aufgerundet gespeichert werden... */
@@ -847,17 +847,17 @@ int yyerror (const char * s)  /* Called by yyparse on error */
 }
 
 
-/* Öffnet die Datei mit dem angegebenen Namen und parst sie. Das
+/* Ã–ffnet die Datei mit dem angegebenen Namen und parst sie. Das
    Ergebnis wird in den Defknoten erg geschrieben. */
 /** Komplettbeschreibung vom Parse-Vorgang siehe leveldaten.h */
 void parse(const Str & name, DefKnoten * erg) {
 
-  /* Datei öffnen, Lex initialisieren. Eigentlich bräuchte man
-     kein pushLex und popLex ganz außen; aber es ist irgendwie
+  /* Datei Ã¶ffnen, Lex initialisieren. Eigentlich brÃ¤uchte man
+     kein pushLex und popLex ganz auÃŸen; aber es ist irgendwie
      sauberer. Vor allem ist dann sicher, dass ein Fehler in einem
-     früheren Parsen keine Auswirkungen auf ein späteres Parsen
+     frÃ¼heren Parsen keine Auswirkungen auf ein spÃ¤teres Parsen
      hat.
-     true = Default-Pfad merken für die Includes. (wird an den
+     true = Default-Pfad merken fÃ¼r die Includes. (wird an den
             Pfaditerator weitergegeben.) */
   void * merkBuf = pushLex(name.data(), true);
 
@@ -871,15 +871,15 @@ void parse(const Str & name, DefKnoten * erg) {
   
   /* Hier findet das Parsen statt. Man beachte: Um Flex und Bison nicht
      zu verwirren, kann yyparse() nicht mit throw verlassen werden.
-     Deshalb brauchen wir nix zu catchen, um alles wieder aufräumen zu
-     können. */
+     Deshalb brauchen wir nix zu catchen, um alles wieder aufrÃ¤umen zu
+     kÃ¶nnen. */
   int perg = yyparse();
   
-  /* Datei schließen, lex zurücksetzen. */
+  /* Datei schlieÃŸen, lex zurÃ¼cksetzen. */
   popLex(merkBuf);
   
   
-  /* Hier werden vermutlich mehr Bedingungen getestet als nötig. */
+  /* Hier werden vermutlich mehr Bedingungen getestet als nÃ¶tig. */
   if (perg || gGabFehler)
     throw Fehler("%s","There have been errors parsing the level description files.");
   

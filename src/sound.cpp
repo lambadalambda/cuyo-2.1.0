@@ -36,7 +36,7 @@ Modified 2003-2006,2008,2010,2011,2014 by the cuyo developers
 #include "pfaditerator.h"
 #include "fehler.h"
 
-/* Um rauszufinden, ob's ein oder zwei Spieler gibt, f�r Stereo */
+/* Um rauszufinden, ob's ein oder zwei Spieler gibt, für Stereo */
 #include "cuyo.h"
 
 #include "prefsdaten.h"
@@ -85,7 +85,7 @@ void init() {
 
   /* Sound wird nur dann jetzt schon initialisiert, wenn
      Sound in den Prefs angeschaltet ist. Auf Computern,
-     auf denen Sound nicht geht, braucht SDL n�mlich manchmal
+     auf denen Sound nicht geht, braucht SDL nämlich manchmal
      ziemlich lang um zu merken, dass es nicht geht. */  
   checkePrefsStatus();
 }
@@ -105,15 +105,15 @@ void destroy() {
 
 
 /** Sollte aufgerufen werden, wenn sich Pref->sound
-    m�glicherweise ge�ndert hat */
+    möglicherweise geändert hat */
 void checkePrefsStatus() {
 
-  /* M�glicherweise muss die Musik gestoppt werden */
+  /* Möglicherweise muss die Musik gestoppt werden */
   if (mSoundGeht && !PrefsDaten::getSound())
     setMusic("");
     
 
-  /* M�glicherweise sound-Initialisierung nachholen */
+  /* Möglicherweise sound-Initialisierung nachholen */
   if (mSoundInitialisiert)
     return;
   if (!PrefsDaten::getSound())
@@ -179,7 +179,7 @@ void setMusic(Str na) {
 
 
 
-/** L�dt den angegebenen Sample und liefert eine Nummer zur�ck,
+/** Lädt den angegebenen Sample und liefert eine Nummer zurück,
     mit dem man ihn abspielen kann. */
 int ladSample(Str na) {
 
@@ -204,7 +204,7 @@ int ladSample(Str na) {
   
   
 /** Gibt alle Samples wieder frei, die mit ladSample geladen worden
-    sind, au�er die, die init() geladen hat. Sollte nach Levelende
+    sind, außer die, die init() geladen hat. Sollte nach Levelende
     aufgerufen werden, wenn die Levelsounds nicht mehr gebraucht werden.
     (Aber erst, wenn die ld-Dateien einzeln geladen werden.) */
 void loescheUserSamples() {
@@ -222,9 +222,9 @@ void loescheUserSamples() {
 
 
 /** Spielt das Sample mit der angegebenen Nummer (die entweder eine
-    der obigen Konstanten ist oder von ladSample zur�ckgeliefert wurde).
-    so,xz,xn bestimmen die x-Position f�r Stereo-Effekte.
-    Dabei ist xz/xn ein Bruch, 0 f�r den linken und 1 f�r den rechten
+    der obigen Konstanten ist oder von ladSample zurückgeliefert wurde).
+    so,xz,xn bestimmen die x-Position für Stereo-Effekte.
+    Dabei ist xz/xn ein Bruch, 0 für den linken und 1 für den rechten
     Rand von so. Bei so=so_global werden xz und xn ignoriert. */
 void playSample(int nr, SoundOrt so, int xz /*=1*/, int xn /*=2*/) {
   if (!mSoundGeht || !PrefsDaten::getSound())

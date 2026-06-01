@@ -40,19 +40,19 @@ Modified 2008,2014 by the cuyo developers
 
 
 
-/* Größe des Levels */
+/* GrÃ¶ÃŸe des Levels */
 #define grx 10
 #define gry 20
 
-#define gric 32 // Größe der Bildchen
+#define gric 32 // GrÃ¶ÃŸe der Bildchen
 
 
 // Defined in font.h:
 //#define L_font_width 24  // (Abstand der Buchstaben in der Font-Grafik)
 //#define L_font_height 24
 
-/*** Defines für Fenster-Layout ***/
-/* Höhe der Punkteanzeige */
+/*** Defines fÃ¼r Fenster-Layout ***/
+/* HÃ¶he der Punkteanzeige */
 #define L_punkte_hoehe 32
 /* Rand zwischen den verschiedenen Objekten */
 #define L_rand 8
@@ -110,25 +110,25 @@ Modified 2008,2014 by the cuyo developers
 
 
 
-/* Ab hier: Layout von Menüs und so */
+/* Ab hier: Layout von MenÃ¼s und so */
 
-/* Brauchen die Menüs die ganze 4/3-mal-Fensterhöhe als Breite?
-   Ich denke nicht; dann können wir an den Seiten etwas weniger Platz
-   beanspruchen und so bei anderen Fensterformen die Menüs
-   etwas größer darstellen.
+/* Brauchen die MenÃ¼s die ganze 4/3-mal-FensterhÃ¶he als Breite?
+   Ich denke nicht; dann kÃ¶nnen wir an den Seiten etwas weniger Platz
+   beanspruchen und so bei anderen Fensterformen die MenÃ¼s
+   etwas grÃ¶ÃŸer darstellen.
    
-   Falls die Menüs doch gerne breiter würden, dann einfach diese
-   Konstante wieder ändern (aber nicht auf mehr als
+   Falls die MenÃ¼s doch gerne breiter wÃ¼rden, dann einfach diese
+   Konstante wieder Ã¤ndern (aber nicht auf mehr als
    L_fenster_breite_2sp.)
 */
 #define L_fenster_breite_menus L_fenster_hoehe
 
 
 #define L_menueintrag_defaulthoehe 32
-#define L_menueintrag_highlight_rad 16 /* Änderungen auch nach
+#define L_menueintrag_highlight_rad 16 /* Ã„nderungen auch nach
 					  some_pic_sources/highlight.pov
 					  propagieren */
-/* Um wie viele Pixel soll der Hintergrund größer sein als die Schrift? */
+/* Um wie viele Pixel soll der Hintergrund grÃ¶ÃŸer sein als die Schrift? */
 #define L_menu_rand_lr 8
 #define L_menu_rand_ou 4
 

@@ -22,7 +22,7 @@
 
 man_MANS = cuyo.6 cual.6
 
-## Man-Pages werden üblicherweise automatisch generiert und kommen daher
+## Man-Pages werden Ã¼blicherweise automatisch generiert und kommen daher
 ## nicht automatisch in die Distribution...
 EXTRA_DIST = $(man_MANS)
 

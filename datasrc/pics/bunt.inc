@@ -124,7 +124,7 @@ global_settings {
       // beziehungsweise C3*|y|^3+C2*|y|^2+C1*|y|+C0
       // Dabei ist Alpha,Beta>=0 und 0<=Gamma<Delta,
       // also sind Gamma und Delta die einzigen Nullstellen >0
-      // Das ganze wird dann so skaliert, daß das Volumen des Körpers stimmt
+      // Das ganze wird dann so skaliert, daÃŸ das Volumen des KÃ¶rpers stimmt
       #local T=2-D;
       #local TT=1-T;
       #local Alpha=T;
@@ -159,7 +159,7 @@ global_settings {
       #local C2=Beta-Alpha*Gamma*Gamma;
       #local C0=-Beta*Gamma*Gamma;
       #local Volumen = C4/5*pow(Gamma,5)+C2/3*pow(Gamma,3)+C0*Gamma;
-      // Dies ist nur das Volumen für die obere Hälfte,
+      // Dies ist nur das Volumen fÃ¼r die obere HÃ¤lfte,
       // also wird es nur mit Rad_klein verglichen
       #local Skalierung = 4/3*pow(Rad_klein,3)/Volumen;
 

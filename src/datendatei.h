@@ -29,20 +29,20 @@ class Code;
 class VarDefinition;
 
 /** Parst die level.descr Datei und alle Dateien, die davon included
-    werden. Bietet danach Möglichkeiten, darauf zuzugreifen.
+    werden. Bietet danach MÃ¶glichkeiten, darauf zuzugreifen.
     
     Noch ein Hinweis: Auf dem geparsten Baum befindet sich ein
-    Eichhörnchen (= Squirrel; ist schneller zu tippen), dass sich um
-    das Auslesen der Daten kümmert. Es liest natürlich die Daten von
+    EichhÃ¶rnchen (= Squirrel; ist schneller zu tippen), dass sich um
+    das Auslesen der Daten kÃ¼mmert. Es liest natÃ¼rlich die Daten von
     dort, wo es sich befindet. (Und es gibt Methoden, die ihm sagen,
     wo es hingehen soll.)
     
     (Oje, ist die Wurzel des Baums jetzt oben oder unten?)
 
-    Ausführliche Beschreibung des Parse-Vorgangs siehe leveldaten.h.
+    AusfÃ¼hrliche Beschreibung des Parse-Vorgangs siehe leveldaten.h.
     
     Nicht zu verwechseln mit ConfigDatei, was die alte Version von
-    level.descr geparst hat und jetzt nur noch für die .cuyo-Datei
+    level.descr geparst hat und jetzt nur noch fÃ¼r die .cuyo-Datei
     verwendet wird.
     @author Immi
   */
@@ -59,10 +59,10 @@ class DatenDatei {
   ~DatenDatei();
 
   /** Entfernt alles, was bisher geladen wurde. Aufrufen, wenn man alles
-      neu laden möchte. */
+      neu laden mÃ¶chte. */
   void leeren();  
 
-  /** Lädt die angegebene Datei. (Kann mehrmals aufgerufen werden, um
+  /** LÃ¤dt die angegebene Datei. (Kann mehrmals aufgerufen werden, um
       mehrere Dateien gleichzeitig zu laden.) */
   void laden(const Str & name);
 
@@ -79,13 +79,13 @@ class DatenDatei {
   /** Liefert die Position des Squirrels als String. */
   Str getSquirrelPosString() const;
   
-  /** Liefert die Squirrel-Position zurück (und zwar
+  /** Liefert die Squirrel-Position zurÃ¼ck (und zwar
       mSquirrelCodeKnoten; siehe dort). */
   DefKnoten * getSquirrelPos() const;
 
 
 protected:
-  /** Das Eichhörnchen klettert weiter weg von der Wurzel. Wird von
+  /** Das EichhÃ¶rnchen klettert weiter weg von der Wurzel. Wird von
       DatenDateiPush benutzt. */
   void kletterWeiter(const Str & na, const Version & version);
   
@@ -101,7 +101,7 @@ public:
 				 const Version & version,
 				 bool defaultVorhanden,
 				 int typ = type_EgalDatum) const;
-  /** Dito für Wörter. Default für def ist "". */
+  /** Dito fÃ¼r WÃ¶rter. Default fÃ¼r def ist "". */
   Str getWortEintragOhneDefault(const Str & schluessel,
 			  const Version & version) const;
   Str getWortEintragMitDefault(const Str & schluessel,
@@ -132,8 +132,8 @@ public:
 				  const Version & version,
 				  bool defaultVorhanden) const;
 
-  /** Sucht einen Code beim Squirrel oder näher an der Wurzel.
-      Behält den Besitz am Code/an der VarDefinition.
+  /** Sucht einen Code beim Squirrel oder nÃ¤her an der Wurzel.
+      BehÃ¤lt den Besitz am Code/an der VarDefinition.
       Throwt bei nicht-existenz. */
   Code * getCode(const Str & name, const Version & version,
 		 bool defaultVorhanden);
@@ -148,7 +148,7 @@ public:
    /** Der oberste Knoten der (geparsten) Datei */
    DefKnoten * mDaten;
   
-  /* Ort des Eichhörnchens als String. */
+  /* Ort des EichhÃ¶rnchens als String. */
   Str mSquirrelPosString;
   /* Der Knoten, an dem sich das Squirrel befindet. Ist 0, wenn es sich
      an einem Knoten befindet, den es gar nicht gibt. */
@@ -160,7 +160,7 @@ public:
 
 
   /** Liefert den angegebenen Eintrag beim Squirrel.
-      Prüft, ob der Typ der gewünschte ist.
+      PrÃ¼ft, ob der Typ der gewÃ¼nschte ist.
       Liefert 0, wenn's den Eintrag nicht gibt, aber defaultVorhanden.
       Throwt bei sonstigem Fehler. */
   Knoten * getEintragKnoten(const Str & schluessel,

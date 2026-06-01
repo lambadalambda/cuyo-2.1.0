@@ -62,7 +62,7 @@ namespace Cuyo {
 /* (stehen nicht in der .h-Datei) */
 
 /***** Debug-Variablen *****/
-/* Es gibt auﬂerdem noch die globale Variable gDebug; */
+/* Es gibt au√üerdem noch die globale Variable gDebug; */
 bool mEinzelschritt;
 bool mZeitlupe;
 int mZaehlerZeitlupe;
@@ -72,7 +72,7 @@ bool mSchnellvorlauf;
 
 
 
-/** Das Bild, das angezeigt wird, w‰hrend das Spiel auf Pause steht. */
+/** Das Bild, das angezeigt wird, w√§hrend das Spiel auf Pause steht. */
 Bilddatei * mPauseBild;
 
 
@@ -86,10 +86,10 @@ KIPlayer * mKI;
 
 /***** Zustandsvariablen *****/
 
-/** global-Modus (Spieler¸bergreifend). */
+/** global-Modus (Spieler√ºbergreifend). */
 enum global_modus {
   gmodus_kein_spiel,
-  gmodus_spiel_start, // wie gmodus_spiel, aber Text muss noch gelˆscht werden
+  gmodus_spiel_start, // wie gmodus_spiel, aber Text muss noch gel√∂scht werden
   gmodus_spiel,
   /* die folgenden beiden Modi bedeuten beide, dass das 
      Spiel (der Level) zu Ende geht, aber dass wir noch warten, bis
@@ -111,16 +111,16 @@ bool mPause;
 /** true, wenn das Spiel grad nicht weitergehen soll, sondern auf einen
     Tastendruck gewartet wird. */
 bool mWarteAufTaste;
-/* Wenn > 0, wird hˆchstens so lange auf Taste gewartet */
+/* Wenn > 0, wird h√∂chstens so lange auf Taste gewartet */
 int mWarteTimeout;
 
 /** Hier wird reingespeichert,
     welche Version (zuletzt) auf der Kommandozeile stand.
     Achtung! Das passiert schon vor Cuyo::init(), also vor der
-    Lebenszeit von Cuyo, wenn Cuyo eine h‰tte. */
+    Lebenszeit von Cuyo, wenn Cuyo eine h√§tte. */
 Version mKommandoZeilenVersion;
 
-/** Die Versionen, die ¸ber die Kommandozeile ¸bergeben wurden,
+/** Die Versionen, die √ºber die Kommandozeile √ºbergeben wurden,
     und die wir nicht anders verwalten. */
 Version mZusatzVersionen;
 int mSchwierig;
@@ -131,14 +131,14 @@ int mSpielerZahl;
 /** Falls zwei Spieler: Gegen Computer? */
 bool mGegenKI;
 
-/** Aktuelle Level-Nummer, wenn ein Spiel l‰uft. Sonst undefiniert. */
+/** Aktuelle Level-Nummer, wenn ein Spiel l√§uft. Sonst undefiniert. */
 int mLevelNr;
-/** (Interner) Name des aktuellen Levels. Enth‰lt, wenn grade kein Spiel
-    l‰uft, den Namen vom Level zum weiterspielen. Ist (wenn kein Spiel
-    l‰uft) "", wenn es keinen gibt. */
+/** (Interner) Name des aktuellen Levels. Enth√§lt, wenn grade kein Spiel
+    l√§uft, den Namen vom Level zum weiterspielen. Ist (wenn kein Spiel
+    l√§uft) "", wenn es keinen gibt. */
 Str mIntLevelName;
 int mPunkte[max_spielerzahl];
-/** Wird nur w‰hrend der Zeitbonus-Animation gebraucht... */
+/** Wird nur w√§hrend der Zeitbonus-Animation gebraucht... */
 int mZeitBonus;
 
 
@@ -156,7 +156,7 @@ bool startLevel();
     getan werden muss (ohne Animation, d. h. entweder
     ist die Animation schon vorbei oder es gibt halt keine). */
 void stopLevel();
-/** Setzt die Punktzahl f¸r Spieler sp */
+/** Setzt die Punktzahl f√ºr Spieler sp */
 void setPunkte(int sp, int pu);
 /** Gibt die Fehlermeldung bestehend aus t und fe aus:
     Sowohl als Text im Cuyo-Fenster
@@ -173,28 +173,28 @@ void bonusAnimationSchritt();
     Hier passiert die eigentliche Arbeit. */
 void zeitSchrittIntern();
 
-/** stoppt das Spiel sofort (egal, ob grad ein Level l‰uft oder nicht) */
+/** stoppt das Spiel sofort (egal, ob grad ein Level l√§uft oder nicht) */
 void stopSpiel(bool noch_anzeigen = false);
-/** Die Haupt-Spielschritt-Routine, w‰hrend das Spiel l‰uft.
+/** Die Haupt-Spielschritt-Routine, w√§hrend das Spiel l√§uft.
     Ruft alle anderen spielschritt()-Routinen auf. */
 void spielSchritt();
-/** Wird von startLevel() und von spielSchritt() aufgerufen. L‰sst
-    s‰mtliche Blops animieren. */
+/** Wird von startLevel() und von spielSchritt() aufgerufen. L√§sst
+    s√§mtliche Blops animieren. */
 void animiere();
 
 Version berechneVersion();
 
-/* ‹bernimmt die Dinge, die durch version spezifiziert werden.
+/* √úbernimmt die Dinge, die durch version spezifiziert werden.
    Alles andere bleibt beim alten,
-   bis auf daﬂ der alte Wert von mZusatzVersionen verlorengeht.  */
+   bis auf da√ü der alte Wert von mZusatzVersionen verlorengeht.  */
 void setzeVersion(const Version & version);
 
 
 
-/** Liefert den Namen und Pfad der Prefs-Datei zur¸ck
+/** Liefert den Namen und Pfad der Prefs-Datei zur√ºck
     ($HOME/.cuyo) */
 Str getPrefsName();
-/** Liefert den Namen und Pfad der Log-Datei zur¸ck
+/** Liefert den Namen und Pfad der Log-Datei zur√ºck
     ($HOME/cuyo.log) */
 Str getLogName();
 
@@ -204,7 +204,7 @@ void signaleAus();
 
 
 
-/** Startet das Spiel f¸r die eingestellte Spielerzahl und mit dem
+/** Startet das Spiel f√ºr die eingestellte Spielerzahl und mit dem
     angegebenen Level */
 void startSpiel(int level) {
   CASSERT(mGModus == gmodus_kein_spiel);
@@ -217,7 +217,7 @@ void startSpiel(int level) {
   PrefsDaten::setLastLevel(mIntLevelName);
 
   /* Damit der Level nicht schon beim Start angehalten ist oder schnell
-     l‰uft */
+     l√§uft */
   mEinzelschritt = false;
   mSchnellvorlauf = false;
 
@@ -260,12 +260,12 @@ bool startLevel() {
      im Speicher? */
   if (!ld->mLevelGeladen || ld->mLevelNummer != mLevelNr) {
   
-    /* Ok, neu laden. Erst mal alten Level entladen, damit w‰hrend
+    /* Ok, neu laden. Erst mal alten Level entladen, damit w√§hrend
        der "loading level"-Anzeige nicht noch falsche Informationen
-       ¸ber den alten Level angezeigt werden. */
+       √ºber den alten Level angezeigt werden. */
     ld->entladLevel();
 
-    /* F¸r "Loading level" */
+    /* F√ºr "Loading level" */
     ld->setSchriftFarbe(Color(80, 80, 80));
 
     /* Level-Daten laden */
@@ -274,9 +274,9 @@ bool startLevel() {
       mSpielfeld[i]->setText(_sprintf(_("Score: %d\n\nLoading Level %d...\n\n"),
 	        mPunkte[i], mLevelNr));
     }
-    /* "Loading Level" gleich anzeigen. Auﬂerdem den Rand neu malen, da
-       wir die Schriftfarbe ge‰ndert haben und das Numexplode vom alten
-       level ung¸ltig ist und so. */
+    /* "Loading Level" gleich anzeigen. Au√üerdem den Rand neu malen, da
+       wir die Schriftfarbe ge√§ndert haben und das Numexplode vom alten
+       level ung√ºltig ist und so. */
     UI::randNeuMalen();
     UI::sofortAllesAnzeigen();
 
@@ -291,22 +291,22 @@ bool startLevel() {
   //     (Etwas gepfuscht) */
   //  setPunkte(i, mPunkte[i]);
   //}
-  /* Einige Farben haben sich durch das level-laden ge‰ndert. Also
+  /* Einige Farben haben sich durch das level-laden ge√§ndert. Also
      nach dem Level alles neu malen. Und da die mal-Routine nicht auf
-     die Idee kommt, dass die R‰nder um den Level neu an den X-Server
-     geschickt werden m¸ssen, selbst Area::updateAll() aufrufen. */
+     die Idee kommt, dass die R√§nder um den Level neu an den X-Server
+     geschickt werden m√ºssen, selbst Area::updateAll() aufrufen. */
   UI::randNeuMalen();
 	
   /* Aufnehmen / Abspielen starten */
   Aufnahme::init(mAbspielen, getSpielerModus());
 
-  /***** Allen Leuten erz‰hlen, dass jetzt ein Level anf‰ngt. *****/
+  /***** Allen Leuten erz√§hlen, dass jetzt ein Level anf√§ngt. *****/
   
-  /* F¸r den Global-Blop... */
+  /* F√ºr den Global-Blop... */
   ld->startLevel();
 
   /* Hier ist die Stelle, wo wir darauf gucken, wie viele Spieler mitspielen;
-     nur f¸r so viele Spieler wird das Spiel wirklich gestartet */
+     nur f√ºr so viele Spieler wird das Spiel wirklich gestartet */
   for (int i = 0; i < mSpielerZahl; i++) {
 
     mSpielfeld[i]->startLevel();
@@ -343,7 +343,7 @@ bool startLevel() {
      Dabei werden auch die ganzen Init-Events verschickt. */
   animiere();
 
-  /* Auch die KI mˆchte wissen, wenn ein neuer Level anf‰ngt. */
+  /* Auch die KI m√∂chte wissen, wenn ein neuer Level anf√§ngt. */
   if (mGegenKI)
     mKI->startLevel();
 
@@ -372,7 +372,7 @@ void stopLevel() {
 
 
 
-/** Setzt die Punktzahl f¸r Spieler sp */
+/** Setzt die Punktzahl f√ºr Spieler sp */
 void setPunkte(int sp, int pu){
   mPunkte[sp] = pu;
   UI::setPunkte(sp, pu);
@@ -389,7 +389,7 @@ void setPunkte(int sp, int pu){
 
 
 
-/** stoppt das Spiel sofort (egal, ob grad ein Level l‰uft oder nicht) */
+/** stoppt das Spiel sofort (egal, ob grad ein Level l√§uft oder nicht) */
 void stopSpiel(bool noch_anzeigen/* = false*/) {
   /* Evtl. wird stopSpiel() aufgerufen, wenn das Spiel noch gar nicht
      richtig fertig gestartet wurde; dann wurde mGModus vielleicht noch
@@ -417,20 +417,20 @@ void stopSpiel(bool noch_anzeigen/* = false*/) {
 
 
 
-/** Die Haupt-Spielschritt-Routine, w‰hrend das Spiel l‰uft.
+/** Die Haupt-Spielschritt-Routine, w√§hrend das Spiel l√§uft.
     Ruft alle anderen spielschritt()-Routinen auf. */
 void spielSchritt() {
 
   /* Den Schritt aufnehmen bzw. abspielen. Beim Abspielen werden
-     hier auch ggf. Tastendr¸cke abgespielt. */
+     hier auch ggf. Tastendr√ºcke abgespielt. */
   Aufnahme::recSchritt(mSpielfeld);
 
-  /* Ggf. einen Spielschritt f¸r die KI */
+  /* Ggf. einen Spielschritt f√ºr die KI */
   if (mGegenKI)
     mKI->spielSchritt();
 
   
-  /*** Die einzelnen Teile eines Spielschritts ausf¸hren: ***/
+  /*** Die einzelnen Teile eines Spielschritts ausf√ºhren: ***/
 
   /* Who will be the one killing me for this #define? */
   /* Answer: The first one to try
@@ -445,7 +445,7 @@ void spielSchritt() {
   /* Hetzrand runterbewegen; evtl. sterben */
   ALLE_SPIELER->bewegeHetzrand();
 
-  /* Evtl. zuf‰llige Graue an die Spieler senden. (Blops werden nicht
+  /* Evtl. zuf√§llige Graue an die Spieler senden. (Blops werden nicht
      erzeugt; es wird nur gespeichert, dass das noch Graue auf das
      ankommen warten. */
   ALLE_SPIELER->zufallsGraue();
@@ -457,8 +457,8 @@ void spielSchritt() {
   ALLE_SPIELER->rueberReihenSchritt();
   Blop::sendeGeschedulteEvents();
 
-  /* Neue Explosionen testen. Da dabei keine Blops manipuliert werden, kˆnnen
-     wir um alles eine groﬂe gleichzeit machen. */
+  /* Neue Explosionen testen. Da dabei keine Blops manipuliert werden, k√∂nnen
+     wir um alles eine gro√üe gleichzeit machen. */
   Blop::beginGleichzeitig();
   ALLE_SPIELER->testeFlopp();
   Blop::endGleichzeitig();
@@ -476,8 +476,8 @@ void spielSchritt() {
 
 
   if (mGModus == gmodus_spiel) {
-    /* Nur wenn das Spiel wirklich noch l‰uft (und nicht nur darauf gewartet
-       wird, das wir beenden kˆnnen: Testen, ob wir gewonnen haben */
+    /* Nur wenn das Spiel wirklich noch l√§uft (und nicht nur darauf gewartet
+       wird, das wir beenden k√∂nnen: Testen, ob wir gewonnen haben */
 
     /* Wurde grade das restliche Gras vernichtet? */
     for (int i = 0; i < mSpielerZahl; i++)
@@ -536,7 +536,7 @@ noch_gras_da:;
       }
 					
     }	// Ende: if bereit
-  } // Ende: if warten, bis alle f¸r's Spielende bereit sind
+  } // Ende: if warten, bis alle f√ºr's Spielende bereit sind
 
 
 }  // spielSchritt()
@@ -577,7 +577,7 @@ void bonusAnimationSchritt() {
     }
 
     mWarteAufTaste = true;
-    /* Kein Warte-Timeout mehr. Einfach Leertaste dr¸cken */
+    /* Kein Warte-Timeout mehr. Einfach Leertaste dr√ºcken */
     //mWarteTimeout = nachbonus_wartezeit;
   } // Ende: if Bonus-Animation fertig
 
@@ -590,11 +590,11 @@ void bonusAnimationSchritt() {
     Hier passiert die eigentliche Arbeit. */
 void zeitSchrittIntern() {
 
-  /* W‰hrend Pause l‰uft das Spiel nicht weiter */
+  /* W√§hrend Pause l√§uft das Spiel nicht weiter */
   if (mPause)
     return;
   
-  /* Warten wir grad drauf, dass der Benutzer eine Taste dr¸ckt? */
+  /* Warten wir grad drauf, dass der Benutzer eine Taste dr√ºckt? */
   if (mWarteAufTaste) {
 
     if (mWarteTimeout) {
@@ -626,10 +626,10 @@ void zeitSchrittIntern() {
 
   if (mGModus == gmodus_bonus_warte) {
     /* Wir haben grade ein bisschen gewartet, damit der Benutzer seine
-       Level-Endpunkte bewundern kann. Jetzt geht's weiter mit dem n‰chsten
+       Level-Endpunkte bewundern kann. Jetzt geht's weiter mit dem n√§chsten
        Level... */
 			
-    /* Alten Level stoppen (ist vermutlich nicht wirklich nˆtig) */
+    /* Alten Level stoppen (ist vermutlich nicht wirklich n√∂tig) */
     stopLevel();
  		
     /* neuer Level */
@@ -659,7 +659,7 @@ void zeitSchrittIntern() {
     return;
   } 	
 	
-  /* Spiel grade erst gestartet? Dann Texte lˆschen */
+  /* Spiel grade erst gestartet? Dann Texte l√∂schen */
   if (mGModus == gmodus_spiel_start) {
     for (int i = 0; i < mSpielerZahl; i++)
       mSpielfeld[i]->setText("");
@@ -679,7 +679,7 @@ void zeitSchrittIntern() {
     /* ... normaler Spielschritt */
     
 
-    /* Evtl. Signale abfangen, um die Logdatei abspeichern zu kˆnnen. */
+    /* Evtl. Signale abfangen, um die Logdatei abspeichern zu k√∂nnen. */
     signaleAn();
     
     try {
@@ -696,7 +696,7 @@ void zeitSchrittIntern() {
       } catch (Fehler) {}
 
       /* Im Debug-Modus soll das Spielfeld weiter angezeigt werden,
-         wenn ein Fehler w‰hrend des Spiels passiert. */
+         wenn ein Fehler w√§hrend des Spiels passiert. */
       stopSpiel(gDebug);
       
       /* Wenn das Speichern der log-Datei geklappt hat, soll ggf.
@@ -714,16 +714,16 @@ void zeitSchrittIntern() {
 }
 
 
-/** Wird von startLevel() und von zeitSchritt() aufgerufen. L‰sst
-    s‰mtliche Blops animieren. */
+/** Wird von startLevel() und von zeitSchritt() aufgerufen. L√§sst
+    s√§mtliche Blops animieren. */
 void animiere() {
   
   Blop::beginGleichzeitig();
   
-  /* Alle Grafiken lˆschen */
+  /* Alle Grafiken l√∂schen */
   Blop::lazyLeereStapel();
 
-  /* Erst mal das globale Blop ausf¸hren. */
+  /* Erst mal das globale Blop ausf√ºhren. */
   ld->spielSchritt();
   
   /* Die eigentliche Animation */
@@ -761,13 +761,13 @@ void sendeGraue(bool reSp, int g) {
 
 
 /** reSp bittet den anderen Spieler um eine Reihe. Er selbst
-    hat Hˆhe h. Antwort ist eine der Konstanten bewege_reihe_xxx */
+    hat H√∂he h. Antwort ist eine der Konstanten bewege_reihe_xxx */
 int bitteUmReihe(bool reSp, int h) {
   return mSpielfeld[!reSp]->bitteUmReihe(h);
 }
 
 
-/** reSp will einen Stein vom anderen Spieler (r¸berreihe) */
+/** reSp will einen Stein vom anderen Spieler (r√ºberreihe) */
 void willStein(bool reSp, Blop & s) {
   mSpielfeld[!reSp]->gebStein(s);
 }
@@ -776,7 +776,7 @@ void willStein(bool reSp, Blop & s) {
 
 
 
-/** Liefert den Namen und Pfad der Log-Datei zur¸ck
+/** Liefert den Namen und Pfad der Log-Datei zur√ºck
     ($HOME/cuyo.log) */
 Str getLogName() {
   char * ho = getenv("HOME");
@@ -856,7 +856,7 @@ void signaleAus() {
 
 
 
-/********************** public Methoden (f¸r das Spiel) **********************/
+/********************** public Methoden (f√ºr das Spiel) **********************/
 /* (stehen in cuyo.h) */
 
 
@@ -867,7 +867,7 @@ void signaleAus() {
 
 
 
-/** liefert true, wenn das Spiel normal l‰uft, false
+/** liefert true, wenn das Spiel normal l√§uft, false
 		wenn das Spiel am zuende gehen ist */
 bool getSpielLaeuft() {
   CASSERT(mGModus != gmodus_kein_spiel);
@@ -880,25 +880,25 @@ bool getSpielPause() {
   return mPause;
 }
 
-/** Liefert die Anzahl der Mitspieler zur¸ck. */
+/** Liefert die Anzahl der Mitspieler zur√ºck. */
 int getSpielerZahl() {
   return mSpielerZahl;
 }
 
 
-/** Liefert das Pause-Bildchen zur¸ck */
+/** Liefert das Pause-Bildchen zur√ºck */
 Bilddatei * getPauseBild() {
   return mPauseBild;
 }
 
 
-/** Liefert true, wenn debug-R¸berreihen-Test aktiv ist */
+/** Liefert true, wenn debug-R√ºberreihen-Test aktiv ist */
 bool getRueberReihenTest() {
   return mRueberReihenTest;
 }
 
 
-/** Liefert ein Spielfeld zur¸ck. */
+/** Liefert ein Spielfeld zur√ºck. */
 Spielfeld * getSpielfeld(bool reSp) {
   return mSpielfeld[reSp];
 }
@@ -906,7 +906,7 @@ Spielfeld * getSpielfeld(bool reSp) {
 
 
 
-/*********************** public Methoden f¸rs ui **************************/
+/*********************** public Methoden f√ºrs ui **************************/
 /* (stehen in ui2cuyo.h) */
 
 
@@ -950,7 +950,7 @@ void init() {
   mKI = new KIPlayer(mSpielfeld[1]);
 
   setSpielerModus(spielermodus);
-    // Sollte erst nach Erzeugen der Men¸s aufgerufen werden...
+    // Sollte erst nach Erzeugen der Men√ºs aufgerufen werden...
 
   mIntLevelName = PrefsDaten::getLastLevel();
   mLevelNr = ld->getLevelNr(mIntLevelName);
@@ -975,8 +975,8 @@ void setPause(bool pause) {
 }
 
 
-/** Ein key-Event halt... (K¸mmert sich um alle Tasten,
-    die w‰hrend des Spiels so gedr¸ckt werden...). */
+/** Ein key-Event halt... (K√ºmmert sich um alle Tasten,
+    die w√§hrend des Spiels so gedr√ºckt werden...). */
 void keyEvent(const SDL_keysym & taste) {
 
   if (mPause) {
@@ -1014,7 +1014,7 @@ void keyEvent(const SDL_keysym & taste) {
   } else if (mGModus == gmodus_spiel) {
     int sp, t;
     if (PrefsDaten::getTaste(taste.sym, sp, t)) {
-      /* Im 1-Spieler-Modus und im KI-Modus alle Tastendr¸cke an
+      /* Im 1-Spieler-Modus und im KI-Modus alle Tastendr√ºcke an
 	 Spieler 1 senden: */
       if (mSpielerZahl == 1 || mGegenKI) sp = 0;
 
@@ -1022,7 +1022,7 @@ void keyEvent(const SDL_keysym & taste) {
       mSpielfeld[sp]->taste(t);
       return;
     }
-  } // if spiel l‰uft
+  } // if spiel l√§uft
   
   
   /* Event noch nicht verarbeitet. Dann vielleicht debug? */
@@ -1031,7 +1031,7 @@ void keyEvent(const SDL_keysym & taste) {
   
 /** Eine Taste wurde gedrueckt, von der das ui befunden hat, dass
     es sich um eine debug-Taste handeln koennte.
-    Liefert zurueck, ob die Taste tats‰chlich erkannt werden konnte. */
+    Liefert zurueck, ob die Taste tats√§chlich erkannt werden konnte. */
 bool debugKeyEvent(const SDL_keysym & taste) {
 
   char buch = taste.sym;
@@ -1092,7 +1092,7 @@ bool debugKeyEvent(const SDL_keysym & taste) {
     print_to_stderr(_sprintf("Debug: Replay log file = %d\n", mAbspielen));
     
   } else if (buch == 'g') {
-    /* Hoffentlich darf man gModus einfach so ‰ndern... */
+    /* Hoffentlich darf man gModus einfach so √§ndern... */
 
     if (mGModus == gmodus_spiel) {
       mGModus = gmodus_warte_gewonnen;
@@ -1147,7 +1147,7 @@ bool debugKeyEvent(const SDL_keysym & taste) {
 
 
 /*
-f¸r xtrace:
+f√ºr xtrace:
 extern "C" {
 int XInternAtom(Display *display, char *atom_name, int only_if_exists);
 }
@@ -1156,12 +1156,12 @@ int XInternAtom(Display *display, char *atom_name, int only_if_exists);
 
 
 /** Die Haupt-Zeitschritt-Routine. Wird direkt
-    vom ui aufgerufen. Ruft alle spielschritt()-Routinen u.‰. auf. */
+    vom ui aufgerufen. Ruft alle spielschritt()-Routinen u.√§. auf. */
 void zeitSchritt() {
   CASSERT(mGModus != gmodus_kein_spiel);
 
 /*
-f¸r xtrace:
+f√ºr xtrace:
  XInternAtom(qt_xdisplay(),"zeitschritt A",1);
 */
 
@@ -1213,7 +1213,7 @@ int getSpielerModus() {
 }
 
 /** Setzt #Spieler, KI-Modus; gemerkte Level-Nummer wird auf 0
-    zurueckgesetzt. Vorbedingung: Es l‰uft grad kein Spiel. */
+    zurueckgesetzt. Vorbedingung: Es l√§uft grad kein Spiel. */
 void setSpielerModus(int spm) {
   CASSERT(mGModus==gmodus_kein_spiel);
   if (spm == spielermodus_computer) {
@@ -1260,14 +1260,14 @@ Version berechneVersion() {
 }
 
 
-/* ‹bernimmt die Dinge, die durch version spezifiziert werden.
+/* √úbernimmt die Dinge, die durch version spezifiziert werden.
    Alles andere bleibt beim alten,
-   bis auf daﬂ der alte Wert von mZusatzVersionen verlorengeht.  */
+   bis auf da√ü der alte Wert von mZusatzVersionen verlorengeht.  */
 void setzeVersion(const Version & version) {
   mZusatzVersionen = version;
 
-  /* Achtung! Jetzt enth‰lt mZusatzVersionen erstmal zu viel.
-     Aber der ‹berschuﬂ wird gleich rausgelˆscht. */
+  /* Achtung! Jetzt enth√§lt mZusatzVersionen erstmal zu viel.
+     Aber der √úberschu√ü wird gleich rausgel√∂scht. */
 
   try {
     mSpielerZahl = (

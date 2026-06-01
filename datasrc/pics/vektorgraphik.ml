@@ -17,12 +17,12 @@
 *)
 
 let eps = 0.000001
-  (* Diese Nähe (in der Parametrisierung von 0 bis 1) zum Endpunkt einer
-     Strecke reicht für Gleichheit. *)
+  (* Diese NÃ¤he (in der Parametrisierung von 0 bis 1) zum Endpunkt einer
+     Strecke reicht fÃ¼r Gleichheit. *)
 
 let laengen_fehler = 1.0001
-  (* Sobald die Dreiecksungleichung höchstens um diesen Faktor unscharf ist,
-     wird bei der Längenberechnung nicht noch weiter aufgeteilt. *)
+  (* Sobald die Dreiecksungleichung hÃ¶chstens um diesen Faktor unscharf ist,
+     wird bei der LÃ¤ngenberechnung nicht noch weiter aufgeteilt. *)
 
 open Farbe
 open Graphik
@@ -56,7 +56,7 @@ let list_sum f = List.fold_left
 let skalar (x0,y0) (x,y) (x',y') = (x-.x0)*.(x'-.x0) +. (y-.y0)*.(y'-.y0)
 let abstand p1 p2 = sqrt (skalar p1 p2 p2)
 let richtung (x1,y1) (x2,y2) = atan2 (y2-.y1) (x2-.x1)
-  (* Achtung: Die Punkte müssen verschieden sein! *)
+  (* Achtung: Die Punkte mÃ¼ssen verschieden sein! *)
 let rec bereinige_winkel w = if w<0.0
   then bereinige_winkel (w+.2.0*.pi)
   else if w>=2.0*.pi
@@ -108,7 +108,7 @@ let winkel_interval w1 w2 w vorwaerts =
 
 
 (*
-   Der wichtige Typ fürs Interface
+   Der wichtige Typ fÃ¼rs Interface
 *)
 
 type linie =
@@ -198,7 +198,7 @@ let schneidet_strecke p1 p2 p3 p4 =
     else
       let (x1,y1),(x2,y2),(x3,y3),(x4,y4) = p1,p2,p3,p4  in
       (*
-         Wir lösen das System t*p1+(1-t)*p2 = u*p3+(1-u)*p4,
+         Wir lÃ¶sen das System t*p1+(1-t)*p2 = u*p3+(1-u)*p4,
          also t*(p1-p2)+u*(p4-p3) = p4-p2
       *)
       let a11,a12,a21,a22 = x1-.x2, x4-.x3, y1-.y2, y4-.y3  in
@@ -227,10 +227,10 @@ let schneidet_strecke p1 p2 p3 p4 =
             else false
 
 let schnitte_spline p1 p2 p3 p3' p4' p4 =
-    (* Zählt die Schnitte des Splines (p3,p3',p4',p4) mit der Strecke (p1,p2).
-       Die Anzahl berücksichtigt Vielfachheiten.
+    (* ZÃ¤hlt die Schnitte des Splines (p3,p3',p4',p4) mit der Strecke (p1,p2).
+       Die Anzahl berÃ¼cksichtigt Vielfachheiten.
        Voraussetzung: p1 verschieden von p2 *)
-  (* Wir wollen lösen:
+  (* Wir wollen lÃ¶sen:
      (1-t)^3p3 + 3t(1-t)^2p3' + 3t^2(1-t)p4' + t^3p4 = (1-u)p1 + up2
      Das ist:
      t^3(p4-3p4'+3p3'-p3) + 3t^2(p4'-2p3'+p3) + 3t(p3'-p3) + p3 = u(p2-p1) + p1
@@ -238,19 +238,19 @@ let schnitte_spline p1 p2 p3 p3' p4' p4 =
   let (x1,y1),(x2,y2),(x3,y3),(x3',y3'),(x4',y4'),(x4,y4)
     = p1,p2,p3,p3',p4',p4  in
   let dx,dy = x2-.x1, y2-.y1  in
-  (* Wir wollen durch dx teilen dürfen,
+  (* Wir wollen durch dx teilen dÃ¼rfen,
      also notfalls alles an der Diagonale spiegeln. *)
   let x1,y1,x2,y2,x3,y3,x3',y3',x4',y4',x4,y4,dx,dy =
     if abs_float dx > abs_float dy
     then x1,y1,x2,y2,x3,y3,x3',y3',x4',y4',x4,y4,dx,dy
     else y1,x1,y2,x2,y3,x3,y3',x3',y4',x4',y4,x4,dy,dx  in
-  (* Wir haben schon d=p2-p1. Mit d3=p3'-p3 und d'=p4'-p3' wollen wir lösen:
+  (* Wir haben schon d=p2-p1. Mit d3=p3'-p3 und d'=p4'-p3' wollen wir lÃ¶sen:
      t^3(p4-3d'-p3) + 3t^2(d'-d3) + 3td3 + p3 = ud + p1 *)
   let dx3,dy3,dx',dy' = x3'-.x3, y3'-.y3, x4'-.x3', y4'-.y3'  in
   let uf = dy/.dx  in
   let c3x,c2x,c1x,c0x = x4-.3.0*.dx'-.x3, 3.0*.(dx'-.dx3), 3.0*.dx3, x3-.x1  in
   (* Es folgt u=(c3xt^3 + c2xt^2 + c1xt + c0x)/dx.
-     Also bleibt zu lösen:
+     Also bleibt zu lÃ¶sen:
      t^3(y4-3dy'-y3 - ufc3x)
      + t^2(3(dy'-dy3) - ufc2x)
      + t(3dy3 - ufc1x)
@@ -275,8 +275,8 @@ let schnitte_spline p1 p2 p3 p3' p4' p4 =
       0  ts
   with
   | Polynome.Nullpolynom ->
-    (* Alle sechs Punkte kolinear. Wir können auf die x-Achse projizieren.
-       Als nächstes brauchen wir die Ausdehnung des Splines. *)
+    (* Alle sechs Punkte kolinear. Wir kÃ¶nnen auf die x-Achse projizieren.
+       Als nÃ¤chstes brauchen wir die Ausdehnung des Splines. *)
     let xmin,xmax = try
       let extremstellen = Polynome.loese_2
         (x4-.3.0*.dx'-.x3)
@@ -300,11 +300,11 @@ let schneidet_linie linie p1 p2 = if p1=p2
   (*
      Gibt es eine ungerade Anzahl an Schnittpunkten der Linie linie
      mit der Strecke (p1,p2)?
-     Sonderfälle:
+     SonderfÃ¤lle:
        Wenn die Linie oder die Strecke zu einem Punkt entartet ist,
          darf die Antwort immer auch false sein.
        Wenn sonst einer der Schnittpunkte ein Endpunkt der Linie oder
-       der Strecke ist, muß Endpunkt geraist werden.
+       der Strecke ist, muÃŸ Endpunkt geraist werden.
   *)
   then false
   else match linie  with
@@ -364,7 +364,7 @@ let windung_strecke p p1 p2 =
   windung_strecke' ((richtung p p2)-.(richtung p p1))
 
 let windung_spline p p1 p1' p2' p2 p3 =
-  (* p3 ist so, daß p nicht auf dem Zug p1p3p2 liegt, außer p=p1 oder p=p2. *)
+  (* p3 ist so, daÃŸ p nicht auf dem Zug p1p3p2 liegt, auÃŸer p=p1 oder p=p2. *)
   let zugwindung = windung_strecke p p1 p3 +. windung_strecke p p3 p2  in
   let schnitte p' =
     (* Anzahl der Schnitte der Geraden p'p mit dem Rundweg Spline+p2p3p1. *)
@@ -376,7 +376,7 @@ let windung_spline p p1 p1' p2' p2 p3 =
     p  [p1;p1';p2';p2;p3]  in
   let schnitte =
     (* Wir probieren bei exception Endpunkt mehrere p' aus, bis wir sicher sind,
-       daß einmal davon der Endpunkt p ist und nicht etwa p1, p2 oder p3. *)
+       daÃŸ einmal davon der Endpunkt p ist und nicht etwa p1, p2 oder p3. *)
     try schnitte (x0-.1.0,y0-.1.0)
     with Endpunkt ->
       try schnitte (x0-.2.0,y0-.1.0)
@@ -480,7 +480,7 @@ type laengen_baum =
   | Blatt of float
   | Nichtblatt of (laengen_baum * float * laengen_baum * float)
     (* erster float: Kurvenparameter in der Mitte
-       zweiter float: Gesamtlänge *)
+       zweiter float: GesamtlÃ¤nge *)
 
 let erstelle_laengen_baum f tmin tmax =
   let rec teile t1 p1 t2 p2 l =
@@ -518,7 +518,7 @@ let rec suche_laenge_absolut l0 t1 t2 b = match b  with
 module Methode_Daten_abstrakt = struct
 
   type polygon' = (linie * laengen_baum lazyval ref) list * bool
-    (* Der bool steht für rückwärts *)
+    (* Der bool steht fÃ¼r rÃ¼ckwÃ¤rts *)
 
   let rueckwaerts (p,r) = p, not r
 
@@ -751,7 +751,7 @@ let kombiniere_rahmen r1 r2 =
 let unterteile nahe f t1 t2 =
   (* Ersetzt die Kurve f zwischen t1 und t2 durch einen Rahmen, in dem
      ein Streckenzug steckt.
-     nahe gibt an, wann nicht weiter unterteilt werden muß. *)
+     nahe gibt an, wann nicht weiter unterteilt werden muÃŸ. *)
   let rec intern t ft t' ft' =
     if nahe ft ft'
       then Linie (Strecke (ft,ft'))
@@ -776,7 +776,7 @@ let unterteile_raster pixelkantenlaenge f =
 module type Unterteile_Methode = sig
 
   val unterteile: float -> polygon -> rahmen list * rahmen list
-    (* erstes Ergebnis: Für Abstand   zweites: für Windung *)
+    (* erstes Ergebnis: FÃ¼r Abstand   zweites: fÃ¼r Windung *)
 
 end
 

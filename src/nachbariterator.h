@@ -22,7 +22,7 @@ Modified 2001,2002,2005,2006,2011,2014 by the cuyo developers
 #define NACHBARITERATOR_H
 
 /**Iteriert durch alle Nachbarn eines Punktes.
-(Nachbarn im Sinne von Kette z‰hlt als verbunden.)
+(Nachbarn im Sinne von Kette z√§hlt als verbunden.)
 Verwendung:
   for (NachbarIterator i(x, y); i; ++i) {
     bla(i.mX, i.mY);
@@ -37,7 +37,7 @@ public:
   NachbarIterator(const Sorte * s, bool rechts, int x, int y);
   ~NachbarIterator();
 
-  /** N‰chster Nachbar */
+  /** N√§chster Nachbar */
   NachbarIterator & operator++();
   
   operator bool() {

@@ -27,7 +27,7 @@ let dmin = rad *. (sqrt 2.0)
 let dmax = 0.5-.rad
 let streurad = 0.3-.dmin
 let anzahl = 125
-  (* Das ist die Anzahl an Würfen, Münzen gibt es viermal so viele. *)
+  (* Das ist die Anzahl an WÃ¼rfen, MÃ¼nzen gibt es viermal so viele. *)
 
 let rotx w (x,y,z) =
   let c,s = cos w, sin w  in

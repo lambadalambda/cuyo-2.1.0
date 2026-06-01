@@ -53,13 +53,13 @@ struct tDatum {
 
 /***** Globale Variablen *****/
 
-/** Name des Levels, für den die Aufnahme ist. */
+/** Name des Levels, fÃ¼r den die Aufnahme ist. */
 Str gLevelName;
-/** Anzahl der Spieler, für die diese Aufnahme ist. (= spielermodus_computer, falls für
+/** Anzahl der Spieler, fÃ¼r die diese Aufnahme ist. (= spielermodus_computer, falls fÃ¼r
     gegen KI.) */
 int gSpielerModus;
 
-/** Das Haupt-Daten-Array der Aufnahme. (Ist evtl. größer als nötig.) */
+/** Das Haupt-Daten-Array der Aufnahme. (Ist evtl. grÃ¶ÃŸer als nÃ¶tig.) */
 static std::vector<tDatum> gAufnahme;
 /** Wie lang ist die Aufnahme wirklich: */
 static int gAufnahmeAnz;
@@ -87,7 +87,7 @@ void DatAusgeben(int n) {
 
 
 void speichere(const tDatum & d) {
-  /* GGf. Array vergrößern */
+  /* GGf. Array vergrÃ¶ÃŸern */
   if ((int) gAufnahme.size() <= gAufnahmeAnz)
     gAufnahme.resize(gAufnahmeAnz * 2 + 16);
   
@@ -98,9 +98,9 @@ void speichere(const tDatum & d) {
 
 
 
-/** Schaltet mitten während des Abspielens auf Aufnahme um. Wenn true
-    übergeben wird, wird dabei der zuletzt abgespielte Datensatz
-    überschrieben (üblicherweise weil der nicht mehr gepasst hatte). */
+/** Schaltet mitten wÃ¤hrend des Abspielens auf Aufnahme um. Wenn true
+    Ã¼bergeben wird, wird dabei der zuletzt abgespielte Datensatz
+    Ã¼berschrieben (Ã¼blicherweise weil der nicht mehr gepasst hatte). */
 void abspielenUnterbrechen(bool letztenUeberschreiben = false) {
   gAufnahmeAnz = gAbspielenBei - letztenUeberschreiben;
   gAbspielen = false;
@@ -118,7 +118,7 @@ void abspielenUnterbrechen(bool letztenUeberschreiben = false) {
 
 /** Am Anfang eines Levels aufrufen.
     Allerdings erst *nach* ladLevel(), weil der
-    Levelname schon zur Verfügung stehen muss.
+    Levelname schon zur VerfÃ¼gung stehen muss.
     spz gibt die Anzahl der Spieler an (bzw. = spielermodus_computer falls gegen KI). */
 void init(bool abspielen, int spz) {
   gAbspielen = abspielen;
@@ -151,7 +151,7 @@ void init(bool abspielen, int spz) {
   gLevelName = ld->mIntLevelName;
   gSpielerModus = spz;
 
-  /* Alles löschen */
+  /* Alles lÃ¶schen */
   gAufnahmeAnz = 0;
   
   /* Randseed abspeichern */
@@ -172,7 +172,7 @@ void init(bool abspielen, int spz) {
 
 /** Liefert eine Zufallszahl... evtl. eine aufgenommene. (Im Moment bemerkt
     man die Tatsache, dass es sich um eine aufgenommene Zufallszahl handelt,
-    gar nicht, weil das über das randseed geht.) */
+    gar nicht, weil das Ã¼ber das randseed geht.) */
 int rnd(int bis) {
   //int r = (int) ((double) bis * rand() / (RAND_MAX + 1.0));
   //printf("/%d", r); fflush(stdout);
@@ -196,14 +196,14 @@ void recTaste(int sp, int t) {
 
 
 /** Muss einmal vor jedem Spielschritt aufgerufen werden. Spielt ggf.
-    Tastendrücke ab.
-    spf muss das Haupt-Spielfeld-Array sein, damit Tastendrücke
-    ausgeführt werden können. */
+    TastendrÃ¼cke ab.
+    spf muss das Haupt-Spielfeld-Array sein, damit TastendrÃ¼cke
+    ausgefÃ¼hrt werden kÃ¶nnen. */
 void recSchritt(Spielfeld ** spf) {
-  /* Aufnahme abspielen? Die Schleife wird so lange ausgeführt, bis
+  /* Aufnahme abspielen? Die Schleife wird so lange ausgefÃ¼hrt, bis
      aus irgend einem Grund das Abpsielen abgebrochen wird, oder bis
      recSchritt() ganz verlassen wird, weil ein datum_schritt gefunden
-     wurde. (D. h. das Abspielen läuft jetzt normal weiter. */
+     wurde. (D. h. das Abspielen lÃ¤uft jetzt normal weiter. */
   while (gAbspielen) {
     
     if (gAbspielenBei >= gAufnahmeAnz) {
@@ -218,7 +218,7 @@ void recSchritt(Spielfeld ** spf) {
         return;
 	
       if (d.mArt == datum_taste) {
-        /* Tastendruck ausführen */
+        /* Tastendruck ausfÃ¼hren */
         spf[d.mD1]->taste(d.mD2);
       } else {
         /* War wohl nix. */
@@ -300,12 +300,12 @@ void speichern(Str pfad) {
 
 
 
-/** Liefert den Level-Namen zurück, für den die aktuelle Aufnahme ist. */
+/** Liefert den Level-Namen zurÃ¼ck, fÃ¼r den die aktuelle Aufnahme ist. */
 Str getLevelName() {
   return gLevelName;
 }
 
-/** Liefert die Spielerzahl zurück, für die die aktuelle Aufnahme ist. */
+/** Liefert die Spielerzahl zurÃ¼ck, fÃ¼r die die aktuelle Aufnahme ist. */
 int getSpielerModus() {
   return gSpielerModus;
 }

@@ -40,7 +40,7 @@ noinst_HEADERS = bilddatei.h blopbesitzer.h blopgitter.h blop.h configdatei.h cu
 noinst_HEADERS += parser.h
 
 # Offenbar blickt das depend-dings nicht, dass scanner.ll von
-# parser.h abh�ngt:
+# parser.h abhängt:
 scanner.ll: parser.h
 
 ## Lex und Yacc...:
@@ -52,7 +52,7 @@ cuyo_LDADD = $(SDL_LIBS)
 
 ## PKGDATADIR := Verzeichnis mit level.descr, etc.
 ## Dadurch, dass es so hier steht, kann man das
-## Data-Dir zu Makezeiten noch �ndern (im Gegensatz zu: steht in configure.in;
+## Data-Dir zu Makezeiten noch ändern (im Gegensatz zu: steht in configure.in;
 ## dann ist es nach ./configure schon festgelegt).
 AM_CPPFLAGS = $(SDL_CPPFLAGS) -DPKGDATADIR=\"$(pkgdatadir)\" -DLOCALEDIR=\"$(localedir)\"
 
@@ -60,7 +60,7 @@ AM_CPPFLAGS = $(SDL_CPPFLAGS) -DPKGDATADIR=\"$(pkgdatadir)\" -DLOCALEDIR=\"$(loc
 ## wird ARGV[0]-Pfad/../Resources verwendet
 
 
-# Damit man alles unn�tige Zeug l�schen kann
+# Damit man alles unnötige Zeug löschen kann
 MAINTAINERCLEANFILES = Makefile.in
 
 CLEANFILES = parser.output

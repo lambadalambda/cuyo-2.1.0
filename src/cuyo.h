@@ -46,14 +46,14 @@ class Spielfeld;
 
     Ein paar allgemeine Definitionen:
     
-    Blop: eins von diesen Kügelchen. Auch Graue oder Gras, etc.
+    Blop: eins von diesen KÃ¼gelchen. Auch Graue oder Gras, etc.
     
-    Version (eines Blops): Untersorte (ursprünglich vom Gras)
+    Version (eines Blops): Untersorte (ursprÃ¼nglich vom Gras)
     
     Zustand eines Blops: 1. Wo in der Animation befindet es sich?
     2. Welche Version ist es?
     
-    Standardblop: Kügelchen, aber kein Graues, etc.
+    Standardblop: KÃ¼gelchen, aber kein Graues, etc.
     
     Farbe: eine Sorte von Standardblops.
     
@@ -61,7 +61,7 @@ class Spielfeld;
     
     Bildchen: ein 32x32-Pixmap(-Ausschnitt).
     
-    Schema: System, nach dem die Blob-Bildchen mit Anschlüssen aus den xpms
+    Schema: System, nach dem die Blob-Bildchen mit AnschlÃ¼ssen aus den xpms
     erzeugt werden
  */
 
@@ -72,22 +72,22 @@ namespace Cuyo {
      *** */
 
   
-  /** liefert true, wenn das Spiel normal läuft, false
-      wenn das Spiel am zuende gehen ist. (Liefert während Pause
+  /** liefert true, wenn das Spiel normal lÃ¤uft, false
+      wenn das Spiel am zuende gehen ist. (Liefert wÃ¤hrend Pause
       auch true) */
   bool getSpielLaeuft();
   /** liefert true, wenn das Spiel gepaust ist. */
   bool getSpielPause();
-  /** Liefert die Anzahl der Mitspieler zurück. */
+  /** Liefert die Anzahl der Mitspieler zurÃ¼ck. */
   int getSpielerZahl();
   
-  /** Liefert das Pause-Bildchen zurück */
+  /** Liefert das Pause-Bildchen zurÃ¼ck */
   Bilddatei * getPauseBild();
   
-  /** Liefert true, wenn debug-Rüberreihen-Test aktiv ist */
+  /** Liefert true, wenn debug-RÃ¼berreihen-Test aktiv ist */
   bool getRueberReihenTest();
 
-  /** Liefert ein Spielfeld zurück. */
+  /** Liefert ein Spielfeld zurÃ¼ck. */
   Spielfeld * getSpielfeld(bool reSp);
 
 		
@@ -100,10 +100,10 @@ namespace Cuyo {
   void sendeGraue(bool reSp, int g);
   
   /** reSp bittet den anderen Spieler um eine Reihe. Er selbst
-      hat Höhe h. Antwort ist eine der Konstanten bewege_reihe_xxx */
+      hat HÃ¶he h. Antwort ist eine der Konstanten bewege_reihe_xxx */
   int bitteUmReihe(bool reSp, int h);
 
-  /** reSp will einen Stein vom anderen Spieler (rüberreihe) */
+  /** reSp will einen Stein vom anderen Spieler (rÃ¼berreihe) */
   void willStein(bool reSp, Blop & s);
 }
 

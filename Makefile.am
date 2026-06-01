@@ -20,7 +20,7 @@
 # Die Daten sollen jetzt nicht mehr nach /usr/share/cuyo, sondern
 # nach /usr/share/games/cuyo
 # Erst mal noch auskommentiert, weil man das in jede einzelne Makefile.am
-# schreiben müsste, was irgendwie doof ist.
+# schreiben mÃ¼sste, was irgendwie doof ist.
 # pkgdatadir = $(datadir)/games/@PACKAGE@
 
 SUBDIRS = src data docs icons po
@@ -29,11 +29,17 @@ SUBDIRS = src data docs icons po
 # AUTOMAKE_OPTIONS = foreign 
 
 
-EXTRA_DIST = autogen.sh sdl.m4
+EXTRA_DIST = autogen.sh sdl.m4 macos/build-app.sh
+
+APP_BUNDLE = Cuyo.app
+
+.PHONY: app
+app: all
+	$(SHELL) $(srcdir)/macos/build-app.sh "$(APP_BUNDLE)" "$(top_builddir)/src/cuyo"
 
 # aclocal soll mit -I . aufgerufen werden. Auch, wenn es automatisch von
 # make aufgerufen wird. Automake macht das aber ohne "-I ."; deshalb manuell
-# setzen. (Dadurch, dass hier ACLOCAL gesetzt wird, lässt automake die sonst
+# setzen. (Dadurch, dass hier ACLOCAL gesetzt wird, lÃ¤sst automake die sonst
 # automatisch generierte Zeile "ACLOCAL = @ACLOCAL@" weg.
 
 ACLOCAL_AMFLAGS = -I .
@@ -51,4 +57,3 @@ dist-hook:
 	mkdir $(distdir)/datasrc/pics
 	($(DATASRC_MAINTAINER_MODE) && $(MAKE) -C datasrc/pics distfiles) || true
 	for file in `cat datasrc/pics/distfiles`; do cp datasrc/pics/$$file $(distdir)/datasrc/pics/; done
-

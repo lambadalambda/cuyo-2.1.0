@@ -40,7 +40,7 @@ rule xpm =
     (* C/C++ whitespace *)
     xpm lexbuf }
   | [^'"']+ {
-    (* alles auﬂer strings *)
+    (* alles au√üer strings *)
     xpm lexbuf }
   | '"' [^'"''\\']* '"' {
     (* string *)

@@ -34,26 +34,26 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
 #include "ui.h"
 #include "blatt.h"
 
-/* Wird nur included für die Konstanten taste_* */
+/* Wird nur included fÃ¼r die Konstanten taste_* */
 #include "prefsdaten.h"
 
 
 /***** Konstanten, die was einstellen *****/
 
 
-/* Wie weit unten müssen Graue sein, damit ein neues Fall kommt? */
+/* Wie weit unten mÃ¼ssen Graue sein, damit ein neues Fall kommt? */
 #define neues_fall_platz 5
 
 
 /* Wenn grade neue Graue auf einen maximal hohen Turm gefallen sind,
    soll man auf jeden Fall noch ein bisschen Zeit haben, ihn wieder
-   zu verkleinern. Deshalb tauchen Graue ein Stück weiter unten als
+   zu verkleinern. Deshalb tauchen Graue ein StÃ¼ck weiter unten als
    der Hetzrand auf:
  */
 /* Wo relativ zum Hetzrand... */
 /* ... tauchen neue Steine auf? */
 #define hetzrand_dy_auftauch 8
-/* ... ist die maximal erlaubte Turmhöhe? */
+/* ... ist die maximal erlaubte TurmhÃ¶he? */
 #define hetzrand_dy_erlaubt 0
 
 /* Wie oft wird versucht, die "+"-Blops am Spielanfang unverbunden
@@ -66,10 +66,10 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
 #define message_aufabdeckzeit 16
 #define message_blink 4
 
-/***** Rückgabe-Konstanten u. ä. *****/
+/***** RÃ¼ckgabe-Konstanten u. Ã¤. *****/
 
-	
-/* Werte für mModus */
+
+/* Werte fÃ¼r mModus */
 
 /* In diesem Modus *wird* ein Spielfeld angezeigt (wenn das ui uns malen
    laesst). Das passiert uebliecherweise am Ende, wenn der Benutzer noch
@@ -78,7 +78,7 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
 /* In diesem Modus ist kein Spielfeld zu sehen. */
 #define modus_lade 1
 
-#define modus_testflopp 30  // nur ein Übergangsmodus: Es muss noch getestet
+#define modus_testflopp 30  // nur ein Ãœbergangsmodus: Es muss noch getestet
                             // werden, ob was platzt
 #define modus_flopp 31
 #define modus_rutschnach 40
@@ -89,9 +89,9 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
                             // Modus gewechselt. Und zwar nach rutschnach,
                             // falls noch Graue unterwegs sind und nach
                             // testflopp, falls sie schon gelandet sind (z. B.
-                            // auf hohen Türmen.)
-               
-#define modus_fallplatz 90 // da war grad was am runterfallen, während das
+                            // auf hohen TÃ¼rmen.)
+
+#define modus_fallplatz 90 // da war grad was am runterfallen, wÃ¤hrend das
                      // Spiel beendet wurde; da lassen wir es halt platzen
 
 // das Spiel ist zu Ende (alle Schlussanimationen sind fertig abgelaufen,
@@ -116,13 +116,13 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
 
 
    - testflopp wird schon am Anfang von Spielschritt ausgewertet. (d. h. der
-     Übergang von da woandershin dauert keinen Zeitschritt)
+     Ãœbergang von da woandershin dauert keinen Zeitschritt)
    - Nur in keinspiel ist kein Spielfeld sichtbar
 	 - Mit Escape kann von jedem Modus zu keinspiel gewechselt werden
 */
 
-				
-/* Werte für mRueberReihenModus */
+
+/* Werte fÃ¼r mRueberReihenModus */
 #define rrmodus_nix 0
 #define rrmodus_gib_rueber 10
 #define rrmodus_gib_runter 11
@@ -132,7 +132,7 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
 
 
 
-/* Rückgabewerte für rutschNach() */
+/* RÃ¼ckgabewerte fÃ¼r rutschNach() */
 #define rutschnach_nix 0
 #define rutschnach_wenig 1 // Wenn nur im unteren Bereich noch was nachrutscht,
 // so dass das neue Fall kommen kann
@@ -140,9 +140,9 @@ Modified 2001-2008,2010,2011,2014 by the cuyo developers
 // Brauche: rutschnach_viel | rutschnach_wenig = rutschnach_viel
 
 
-/* Rückgabewerte von sigWillReihe bzw. gebReihe */
+/* RÃ¼ckgabewerte von sigWillReihe bzw. gebReihe */
 #define bewege_reihe_nein 0
-/* "Moment, ich bin noch mit der vorigen Reihe beschäftigt. Vielleicht
+/* "Moment, ich bin noch mit der vorigen Reihe beschÃ¤ftigt. Vielleicht
     gleich." */
 #define bewege_reihe_moment 1
 #define bewege_reihe_ja 2
@@ -161,7 +161,7 @@ Spielfeld::Spielfeld(bool re)
     mInfoBlopActive[i]=false;
   }
 
-  /* für das Reihenrüberschieben... */
+  /* fÃ¼r das ReihenrÃ¼berschieben... */
   mRechterSpieler = re;
 
   mModus = modus_keinspiel;
@@ -192,7 +192,7 @@ void Spielfeld::malUpdateAlles() {
       Area::fillRect(0, 0, gric*grx, gric*gry, Color(150, 150, 150));
       malSchrift(true, mText, mTextX0, mTextX1);
     }
-    
+
   } else if (Cuyo::getSpielPause()) {
     /* Spiel steht auf Pause */
 
@@ -206,7 +206,7 @@ void Spielfeld::malUpdateAlles() {
 
       Font::gGame->drawText(ld->mLevelName, gric*grx / 2, 5 * gric, AlignCenter);
 
-      /* Schrift drübermalen. In der Mitte, falls es kein Pausebild gibt. */
+      /* Schrift drÃ¼bermalen. In der Mitte, falls es kein Pausebild gibt. */
       malSchrift(!pausebild,FontStr(
 		   _("Game paused\n\nSpace = Resume\nEsc = Abort Game\n\n")),
 		 0,gric*grx);
@@ -215,16 +215,16 @@ void Spielfeld::malUpdateAlles() {
   } else {
     malUpdateSpielsituation();
   }
-  
+
   mUpdateAlles = false;
 }   // malUpdateAlles
 
 
 
-/** Malt (falls noetig) das nächste Fall neu... und die Infoblops */
+/** Malt (falls noetig) das nÃ¤chste Fall neu... und die Infoblops */
 void Spielfeld::malUpdateNaechstesFall() {
   /* Provisorisch: Infoblops werden auch hier gemalt...
-     aber bekanntlich hält nichts länger als ein Provisorium.
+     aber bekanntlich hÃ¤lt nichts lÃ¤nger als ein Provisorium.
      Eigentlich sollte man wenigstens die Methode umbenennen in malUpdateInfos() oder so... */
 
   /* Fall malen */
@@ -233,10 +233,10 @@ void Spielfeld::malUpdateNaechstesFall() {
       Area::updateRect(0, 0, L_infos_breite, L_naechstesfall_hoehe);
       Area::fillRect(0, 0, L_infos_breite, L_naechstesfall_hoehe, Color(150, 150, 150));
     }
-    
+
   } else {
     bool u = mUpdateNaechstesFall;
-    
+
     if (mNaechsterFall->existiert()) {
       Blop * b = mNaechsterFall->getBlop();
       /* takeUpdaten sollte auch dann aufgerufen werden, wenn mUpdateNaechstesFall eh
@@ -244,17 +244,17 @@ void Spielfeld::malUpdateNaechstesFall() {
       if (b[0].takeUpdaten()) u = true;
       if (b[1].takeUpdaten()) u = true;
     }
-      
+
     if (u) {
       Area::updateRect(0, 0, L_infos_breite, L_naechstesfall_hoehe);
       Area::fillRect(0, 0, L_infos_breite, L_naechstesfall_hoehe, ld->mHintergrundFarbe);
-      
+
       if (mNaechsterFall->existiert()) {
         mNaechsterFall->malen();
       }
     }
   }
- 
+
   /* Die unteren drei infoblops malen */
   if (mModus == modus_lade) {
     if (mUpdateNaechstesFall) {
@@ -263,13 +263,13 @@ void Spielfeld::malUpdateNaechstesFall() {
       Area::fillRect(0,L_infoblobs_y,L_infoblobs_breite,L_infoblobs_hoehe,
         ld->mHintergrundFarbe);
     }
-    
+
   } else {
     bool u = mUpdateNaechstesFall;
     for (int i=0; i<infoblop_anz; i++)
       if (mInfoBlopActive[i])
         if (mInfoBlops[i].takeUpdaten()) u = true;
-      
+
     if (u) {
       Area::updateRect(0,L_infoblobs_y,L_infoblobs_breite,L_infoblobs_hoehe);
       Area::fillRect(0,L_infoblobs_y,L_infoblobs_breite,L_infoblobs_hoehe,
@@ -319,11 +319,11 @@ void Spielfeld::malUpdateSpielsituation() {
   /* Oberstes y, in dem was upzudaten ist. Wird verwendet um zu bestimmen,
      ob der Hetzrand neu zu malen ist */
   int hoechstes_y = gric*(gry + 2);
-  
+
 
   /*** Blops malen (nur die, die noetig sind) ***/
   for (int x = 0; x < grx; x++)
-    for (int y = 0; y < mDaten.getGrY() + getHexShift(x); y++) // Evtl. auch Rüberreihe; und Unterrand im Hexmodus
+    for (int y = 0; y < mDaten.getGrY() + getHexShift(x); y++) // Evtl. auch RÃ¼berreihe; und Unterrand im Hexmodus
       if (mDaten.getFeld(x, y).takeUpdaten() || mUpdateBlop[x][y] ||
           mUpdateAlles) {
         updateSchrift = true;
@@ -331,14 +331,14 @@ void Spielfeld::malUpdateSpielsituation() {
         int xx, yy;
         getFeldKoord(x, y, xx, yy);
 	if (y < hoechstes_y) hoechstes_y = y;
-	
+
 	/* Bereich muss auf Bildschirm upgedatet werden */
         if (!mUpdateAlles) {
           SDL_Rect r = SDLTools::rect(xx, yy, gric, gric);
           spiegelRect(r);
 	  Area::updateRect(r);
 	}
-	
+
 	/* Blop malen */
 	if (yy > mHetzrandYPix - gric) { // nicht unter Hetzrand versteckt?
 	  if (!mUpdateAlles) {
@@ -359,12 +359,12 @@ void Spielfeld::malUpdateSpielsituation() {
   /*** Fallendes malen ***/
   if (mFall->existiert()) {
     mFall->malen();
-    /* Im Moment wird nicht drauf geprüft, ob das Fallende die Schrift
-       kaputt gemacht haben könnte => Schrift muss auf jeden Fall neu
+    /* Im Moment wird nicht drauf geprÃ¼ft, ob das Fallende die Schrift
+       kaputt gemacht haben kÃ¶nnte => Schrift muss auf jeden Fall neu
        gemalt werden, falls der Fall existiert. */
     updateSchrift = true;
   }
-  
+
   /*** Hetzrand malen ***/
   /* Der nichtbild-Hetzrand */
   if (hoechstes_y < mHetzrandYPix) {
@@ -387,10 +387,10 @@ void Spielfeld::malUpdateSpielsituation() {
 		      );
     updateSchrift = true;
   }
-  
+
   if (updateSchrift)
     malSchrift(true, mText, mTextX0, mTextX1);
-  
+
   mUpdateAlles = false;
 } // malUpdateSpielsituation
 
@@ -403,13 +403,13 @@ void Spielfeld::malSchrift(bool mitte /*= true*/,
 			   int x0, int x1) {
 
   /* Wenn eh kein Text da ist, dann lieber gar nix mit Schriften
-     machen; wer weiß, ob das langsam ist. */
+     machen; wer weiÃŸ, ob das langsam ist. */
   if (text == FontStr(""))
     return;
-  
+
   int x = gric*grx / 2;
   int y = mitte ? gric * gry / 2 : gric * (gry - 2);
-  
+
   TextAlign align = mitte ? AlignCenter : AlignBottom;
 
   Font * font = Font::gGame; // mTextKlein ? Font::gGame : Font::gGame;
@@ -443,7 +443,7 @@ Blop startDistBlop(const Str & keystr, bool * mitZufall = 0) {
   if (mitZufall) *mitZufall = false;
 
   int wv = -1;
-  
+
   if (key == distkey_farbe) wv=wv_farbe;
   else if (key == distkey_grau) wv=wv_grau;
   else if (key == distkey_gras) wv=wv_gras;
@@ -482,7 +482,7 @@ Blop startDistBlop(const Str & keystr, bool * mitZufall = 0) {
       throw Fehler("\"%s\" used as a distkey but no such distkey specified.",
 		   keystr.data());
     return Blop(besti,key-bestkey);
-    
+
   }
 }
 
@@ -494,7 +494,7 @@ int Spielfeld::blopVerbindungen(const Blop & b, int x, int y) {
 
   int n = b.getVariable(spezvar_kind);
   int ret = 0;
-  
+
   for (NachbarIterator ni(ld->mSorten[n], mRechterSpieler, x, y); ni; ++ni)
     if (mDaten.koordOK(ni.mX, ni.mY)) {
       if (mDaten.getFeld(ni.mX, ni.mY).getVariable(spezvar_kind) == n)
@@ -507,13 +507,13 @@ int Spielfeld::blopVerbindungen(const Blop & b, int x, int y) {
 
 /* Startdist aus Leveldaten auslesen und ins Spielfeld schreiben */
 void Spielfeld::createStartDist() {
-  /* Etwas heuristisch dafür sorgen, dass keine gleichen Blops
-     nebeneinander sind. Hier sind die Variablen dafür. */
+  /* Etwas heuristisch dafÃ¼r sorgen, dass keine gleichen Blops
+     nebeneinander sind. Hier sind die Variablen dafÃ¼r. */
   /* Welche Blops sollen noch nachbarentfremdet werden? */
   std::vector<int> entfremdenX, entfremdenY;
   std::vector<Str> entfremdenK;
 
-  int len = ld->mDistKeyLen;  // nur etwas kürzer
+  int len = ld->mDistKeyLen;  // nur etwas kÃ¼rzer
   int totallines = ld->mAnfangsZeilen->getLaenge();
   Str lastline = ld->mAnfangsZeilen->getDatum(totallines-1,type_WortDatum)
     ->getWort();
@@ -555,7 +555,7 @@ void Spielfeld::createStartDist() {
   for (int i = 0; i < normallines; i++) {
     int y = gry - normallines + i;
     Str zeile = ld->mAnfangsZeilen->getDatum(i,type_WortDatum)->getWort();
-    
+
     if (zeile.length() != grx*len && zeile.length() != 2*grx*len)
       throw Fehler(
         "Wrong length for startdist line: "
@@ -568,7 +568,7 @@ void Spielfeld::createStartDist() {
       Str key = zeile.mid((verschiebung+x)*len, len);
       bool mitZufall;
       mDaten.getFeld(x, y) = startDistBlop(key, &mitZufall);
-      
+
       if (mitZufall) {
         /* Zufall an Blopsortenauswahl beteiligt? Dann auf wenig
 	   Nachbarschaften optimieren */
@@ -578,14 +578,14 @@ void Spielfeld::createStartDist() {
 	  entfremdenK.push_back(key);
 	}
       }
-	
+
     }
   }
 
   /* Hier kommt das eigentliche Nachbarentfremden */
   while (!entfremdenX.empty()) {
     CASSERT(ld->mAnzFarben);
-    /* Zufälliges Element aus dem pr-Array rausnehmen */
+    /* ZufÃ¤lliges Element aus dem pr-Array rausnehmen */
     int si = entfremdenX.size();
     int prnr = Aufnahme::rnd(si);
     int x = entfremdenX[prnr];
@@ -598,13 +598,13 @@ void Spielfeld::createStartDist() {
     entfremdenX.resize(si);
     entfremdenY.resize(si);
     entfremdenK.resize(si);
-    
+
     /* Ok, mal sehen, ob wir fuer den Blop bei x,y eine bessere
        Idee haben als das, was da bisher ist */
     Blop b_neu = startDistBlop(key);
     int verb_alt = blopVerbindungen(mDaten.getFeld(x, y), x, y);
     int verb_neu = blopVerbindungen(b_neu, x, y);
-    
+
     /* Neuer Blop ist besser; also kommt der hin */
     if (verb_neu < verb_alt)
       mDaten.getFeld(x, y) = b_neu;
@@ -629,11 +629,11 @@ void Spielfeld::startLevel() {
 
   setUpdateAlles();
 
-  /* Startmodus: Graue dürfen kommen. Da noch keine da sind, kommt ein neues
+  /* Startmodus: Graue dÃ¼rfen kommen. Da noch keine da sind, kommt ein neues
      Fall */
   mModus = modus_neue_graue;
   mKettenreaktion = false;
-	
+
   mRueberReihenModus = rrmodus_nix;
   mWillHartnaeckigReihe = false;
   mHochVerschiebung = 0; // Bild unverschoben
@@ -641,18 +641,18 @@ void Spielfeld::startLevel() {
 
   mMessageText = "";
   mMessageZeit = 0;
-  
-  /* Während der Spielfeld-Erzeugung werden ein Haufen Blops erzeugt und
+
+  /* WÃ¤hrend der Spielfeld-Erzeugung werden ein Haufen Blops erzeugt und
      wieder vernichtet. Die sollen nicht alle gleich ein Init-Event
      bekommen. */
   //Blop::setInitEventsAutomatisch(false);
 
   /* Spielfeld leeren. */
   mDaten.init();
-		
+
   /* Kein Fallendes */
   mFall->initialisiere();
-  /* ... aber schon mal ein nächstes fallendes */
+  /* ... aber schon mal ein nÃ¤chstes fallendes */
   mNaechsterFall->initialisiere();
   mNaechsterFall->erzeug(false); /* false = preview ist sofort da und rutscht nicht erst rein */
 
@@ -663,7 +663,7 @@ void Spielfeld::startLevel() {
 
   /* Startdist auslesen und ins Spielfeld schreiben */
   createStartDist();
-  
+
   /* Levelzeit... */
   mZeit = 0;
   mHetzrandYPix = 0;
@@ -681,7 +681,7 @@ void Spielfeld::stopLevel() {
 }
 
 
-/** Einmal pro Schritt aufrufen; kümmert sich ggf. um blinkendes
+/** Einmal pro Schritt aufrufen; kÃ¼mmert sich ggf. um blinkendes
     Message */
 void Spielfeld::blinkeMessage() {
   /* Ggf. Message-Text blinken lassen */
@@ -700,7 +700,7 @@ void Spielfeld::blinkeMessage() {
 }
 
 
-/** Sorgt dafür, dass bei Spielende bei geeigneter Gelegenheit auch in diesem
+/** Sorgt dafÃ¼r, dass bei Spielende bei geeigneter Gelegenheit auch in diesem
     Spielfeld das Spiel beendet wird */
 void Spielfeld::testeSpielende() {
   if (mModus != modus_testflopp) return;
@@ -720,13 +720,13 @@ void Spielfeld::testeSpielende() {
 }
 
 
-/** Zusammenhangskomponenten bestimmen und ggf. Explosionen auslösen */
+/** Zusammenhangskomponenten bestimmen und ggf. Explosionen auslÃ¶sen */
 void Spielfeld::testeFlopp() {
   if (mModus != modus_testflopp) return;
 
   /* Hat jemand einen Platztest bestellt? (Allerdings mit dem Platzen noch
      warten, falls das Fall grade am zerfallen ist.)...
-     Änderung: Es wird nicht mehr geschaut, ob jemand einen Platztest
+     Ã„nderung: Es wird nicht mehr geschaut, ob jemand einen Platztest
      bestellt hat. Etwas ineffektiver. */
   if (!mFall->istEinzel()) {
 
@@ -740,13 +740,13 @@ void Spielfeld::testeFlopp() {
 }
 
 
-/** Um Fall kümmern. (Aber nicht darum, neues Fall zu erzeugen). */
+/** Um Fall kÃ¼mmern. (Aber nicht darum, neues Fall zu erzeugen). */
 void Spielfeld::fallSchritt() {
-  /* Um Fall kümmern. Macht auch ggf. notwendig gewordene
+  /* Um Fall kÃ¼mmern. Macht auch ggf. notwendig gewordene
      Verwandlungen. */
   mFall->spielSchritt();
   mNaechsterFall->spielSchritt();
-  /* Für den KIPlayer: Jetzt ist das Fall nicht mehr neu. */
+  /* FÃ¼r den KIPlayer: Jetzt ist das Fall nicht mehr neu. */
   mFallIstNeu = false;
 }
 
@@ -756,53 +756,53 @@ void Spielfeld::fallSchritt() {
     (Weil alle Animationen innerhalb einer eigenen Gleichzeit
     stattfinden sollen.)
     spielSchritt() sollte innerhalb einer Gleichzeit aufgerufen
-    werden für evtl. auftretende Events. */
+    werden fÃ¼r evtl. auftretende Events. */
 void Spielfeld::spielSchritt() {
 
   /* Immernoch in Modus testflopp? Dann wollte wohl nix explodieren. Also
      wieder in einen gravitations-Modus wechseln. */
-     
+
   if (mModus == modus_testflopp) {
     /* Keine Sofort-Explosion, also keine Kettenreaktion */
     mKettenreaktion = false;
-			
-    /* Wenn ein Fall existiert, dürfen grad keine Grauen nachkommen. Sonst
+
+    /* Wenn ein Fall existiert, dÃ¼rfen grad keine Grauen nachkommen. Sonst
        schon. */
     if (mFall->existiert())
       mModus = modus_rutschnach;
     else
-      mModus = modus_neue_graue;			
+      mModus = modus_neue_graue;
   }  // Ende von mModus == modus_testflopp
 
-	
+
   switch (mModus) {
-  					
+
   case modus_flopp: // etwas ist am explodieren
-  	
-    /* Einfach nur warten, bis die Blops fertig explodiert sind... */	 	
+
+    /* Einfach nur warten, bis die Blops fertig explodiert sind... */
     if (!mDaten.getWasAmPlatzen()) {
       /* Ja, fertig explodiert. */
 
       /* Jetzt haben wir es uns verdient, vielleicht eine Reihe zu
          bekommen. */
       bekommVielleichtReihe();
-    
+
       /* Wenn wir wieder in Modus testflopp kommen (und sofort eine
 	 Explosion auftaucht), ist es eine Kettenreaktion. */
       mModus = modus_rutschnach;
       mKettenreaktion = true;
     }
     break;
-  		
+
   case modus_rutschnach: {
     /* Steine runterrutschen lassen. */
     bool passiert_was = rutschNach(false) != rutschnach_nix;
-  		
+
     /* Ist jetzt (in diesem Schritt) wirklich was passiert? */
     if (!passiert_was) {
       /* Nein. Das Nachrutschen ist also fertig. */
-  			
-      /* Jetzt: Nächste Explosion? */
+
+      /* Jetzt: NÃ¤chste Explosion? */
       mModus = modus_testflopp;
     }		// if (es ist nix mehr nachgerutscht)
     break;
@@ -810,24 +810,24 @@ void Spielfeld::spielSchritt() {
   case modus_neue_graue: {
     /* Graue Steine runterrutschen lassen. */
     int rn = rutschNach(true);
-  		
+
     /* Die Grauen sind weit genug unten, um ein neues Fall loszuschicken */
     if (rn != rutschnach_viel) {
 
-      /* Aber nur, wenn das Spiel noch läuft... */
+      /* Aber nur, wenn das Spiel noch lÃ¤uft... */
       if (Cuyo::getSpielLaeuft()) {
-  	
+
 	Fall * tmp = mFall; mFall = mNaechsterFall; mNaechsterFall = tmp;
-	
+
 	if (mFall->insSpiel()) {
-	  
+
   	  mNaechsterFall->erzeug();
 	  setUpdateNaechstesFall();
-        
-          /* Für den KIPlayer abpeichern, dass ein neues Fall kommt. */
+
+          /* FÃ¼r den KIPlayer abpeichern, dass ein neues Fall kommt. */
           mFallIstNeu = true;
-          
-	  /* OK, neues Fall unterwegs. Sind überhaupt noch Graue
+
+	  /* OK, neues Fall unterwegs. Sind Ã¼berhaupt noch Graue
              unterwegs? Wenn ja, dann weiter im Gravitationsmodus;
              sonst auf Explosionen testen. */
 	  if (rn == rutschnach_wenig)
@@ -837,26 +837,26 @@ void Spielfeld::spielSchritt() {
 
 	} else {
 	  setUpdateNaechstesFall();
-	  /* Kein Platz mehr für neuen Stein => tot */
+	  /* Kein Platz mehr fÃ¼r neuen Stein => tot */
           Cuyo::spielerTot();
 	  CASSERT(!Cuyo::getSpielLaeuft());
-	  /* Allerdings können wenigstens die Grauen noch fertig runterfallen.
+	  /* Allerdings kÃ¶nnen wenigstens die Grauen noch fertig runterfallen.
 	     Also sind wir noch nicht bereit zum stoppen. */
 	}
       } else {
-	/* Spiel läuft eigentlich gar nicht mehr. Wenn die Grauen ganz auf dem
+	/* Spiel lÃ¤uft eigentlich gar nicht mehr. Wenn die Grauen ganz auf dem
 	   Boden angekommen sind, dann sind wir auch sterbebereit */
 	if (rn == rutschnach_nix)
 	  mModus = modus_warte_auf_stop;
       }
     }
-    
+
     break;
   }
-  	  			  	
-  case modus_fallplatz: // Steine, die am runterfallen waren, zerplatzen 
+
+  case modus_fallplatz: // Steine, die am runterfallen waren, zerplatzen
     // in der Luft, weil das Spiel zu Ende ist
-  	
+
     /* fertig explodiert? */
     if (!mFall->getAmPlatzen() && !mNaechsterFall->getAmPlatzen()) {
       /* Wir sind jetzt mit der Animation fertig und warten auf spielStop() */
@@ -864,9 +864,9 @@ void Spielfeld::spielSchritt() {
       mNaechsterFall->zerstoere();
       mModus = modus_warte_auf_stop;
     }
-  		
+
     break;
-  		
+
   case modus_warte_auf_stop:
     /* Wir warten nur darauf, dass wir ein stopLevel() bekommen */
     break;
@@ -875,7 +875,7 @@ void Spielfeld::spielSchritt() {
   } // switch mModus
 
 
-  /* ggf. Spiel für dieses Spielfeld beenden */
+  /* ggf. Spiel fÃ¼r dieses Spielfeld beenden */
   testeSpielende();
 
 }   // spielSchritt()
@@ -904,7 +904,7 @@ void Spielfeld::animiere() {
 
 
 
-/** Liefert die Koordinaten eines Felds in Pixeln zurück (ungespiegelt) */
+/** Liefert die Koordinaten eines Felds in Pixeln zurÃ¼ck (ungespiegelt) */
 void Spielfeld::getFeldKoord(int x, int y, int & xx, int & yy) const {
   xx = x * gric;
   yy = y * gric - mHochVerschiebung - getHexShift(x) * gric / 2;
@@ -913,14 +913,14 @@ void Spielfeld::getFeldKoord(int x, int y, int & xx, int & yy) const {
 
 
 
-/** Führt eine der nachfolgenden Tasten-Routinen aus.
+/** FÃ¼hrt eine der nachfolgenden Tasten-Routinen aus.
     (t = taste_*). */
 void Spielfeld::taste(int t) {
   switch (t) {
     case taste_links: tasteLinks(); break;
     case taste_rechts: tasteRechts(); break;
     case taste_dreh: tasteDreh(); break;
-    case taste_fall: tasteFall(); break;    
+    case taste_fall: tasteFall(); break;
     default: CASSERT(false);
   }
 }
@@ -954,7 +954,7 @@ void Spielfeld::tasteDreh() {
   mFall->playSample(sample_dreh);
 }
 
-/** Ändert die Fallgeschwindigkeit vom Fall */
+/** Ã„ndert die Fallgeschwindigkeit vom Fall */
 void Spielfeld::tasteFall() {
   Blop::beginGleichzeitig();
   mFall->tasteFall();
@@ -966,8 +966,8 @@ void Spielfeld::tasteFall() {
 
 
 
-/** berechnet, ob und welche Blops platzen müssen. Außerdem
-    werden den Blops die Kettengrößen mitgeteilt, und Graue
+/** berechnet, ob und welche Blops platzen mÃ¼ssen. AuÃŸerdem
+    werden den Blops die KettengrÃ¶ÃŸen mitgeteilt, und Graue
     und Punkte verteilt */
 bool Spielfeld::calcFlopp() {
   int x, y;
@@ -975,40 +975,40 @@ bool Spielfeld::calcFlopp() {
   /* Die Punkte werden nachher nur gesendet, wenn wirklich was
      explodiert ist. */
   int punkte = mKettenreaktion ? punkte_fuer_kettenreaktion : 0;
-  
+
   /* Event an Blops senden, damit sie ihre Verbindungsspecials
-     ausführen können */
+     ausfÃ¼hren kÃ¶nnen */
   mDaten.sendeConnectEvent();
-	
-  /* Anzahl der Grauen für den anderen Spieler, wenn etwas platzt:
-     Mindestens 1. Die minimal mögliche Blop-Zahl, die platzt,
-     wird später abgezogen. Und zwar von denen die größte.
-     Ggf. wird was für Kettenreaktionen addiert */
+
+  /* Anzahl der Grauen fÃ¼r den anderen Spieler, wenn etwas platzt:
+     Mindestens 1. Die minimal mÃ¶gliche Blop-Zahl, die platzt,
+     wird spÃ¤ter abgezogen. Und zwar von denen die grÃ¶ÃŸte.
+     Ggf. wird was fÃ¼r Kettenreaktionen addiert */
   int grz = 1;
   if (mKettenreaktion) grz += graue_bei_kettenreaktion;
-  /* Der größte PlatzAnzahl-Wert unter den Sorten, die jetzt platzen */
+  /* Der grÃ¶ÃŸte PlatzAnzahl-Wert unter den Sorten, die jetzt platzen */
   int maxPlatzAnzahl = 0;
 
-  /* Array für Zusammenhangskomponentensuche */
+  /* Array fÃ¼r Zusammenhangskomponentensuche */
   int flopp[grx][gry];
-	
+
   /* Erst mal muss nix platzen */
   for (x = 0; x < grx; x++)
     for (y = 0; y < gry; y++)
       flopp[x][y] = 0;
-			
+
   /* Spielfeld absuchen */
   for (x = 0; x < grx; x++)
     for (y = 0; y < gry; y++)
       /* Blop, der noch nicht am platzen ist
-         und seine Kettengröße wissen will? */
+         und seine KettengrÃ¶ÃŸe wissen will? */
       if (mDaten.getFeld(x, y).getVerhalten(berechne_kettengroesse) &&
 	  !mDaten.getFeld(x, y).getAmPlatzen()) {
         int kind = mDaten.getFeld(x,y).getVariable(spezvar_kind);
-				/* Dann Kettengröße berechnen,... */
+				/* Dann KettengrÃ¶ÃŸe berechnen,... */
 	int anz = calcFloppRec(flopp, x, y, kind, 1);
 
-        /* ... maxPlatzAnzahl für grz aktualisieren ... */
+        /* ... maxPlatzAnzahl fÃ¼r grz aktualisieren ... */
 	int PlatzAnzahl = ld
           -> mSorten[mDaten.getFeld(x,y).getVariable(spezvar_kind)]
 	  -> getPlatzAnzahl();
@@ -1019,30 +1019,30 @@ bool Spielfeld::calcFlopp() {
 
 	/* ... und allen Blops in der Kette mitteilen. */
 	int neue_pt = calcFloppRec(flopp, x, y, kind,
-				   2, /* Größe mitteilen... */
+				   2, /* GrÃ¶ÃŸe mitteilen... */
 				   platzen, mKettenreaktion,
 				   anz);
 	CASSERT(platzen  ||  neue_pt == 0);
-				
+
 	/* Wenn's Punkte gab, ist wohl auch was geplatzt */
 	if (neue_pt > 0) {
 	  punkte += neue_pt;
 	  wasPassiert = true;
 	  grz += anz;
-	}	
+	}
       }
 
-  /* Jetzt kennen wir maxPlatzAnzahl endgültig, jetzt lassens wir's wirken */
+  /* Jetzt kennen wir maxPlatzAnzahl endgÃ¼ltig, jetzt lassens wir's wirken */
   grz -= maxPlatzAnzahl;
 
   /* Ist noch was explodiert? */
   if (wasPassiert) {
     /* Dann sende graue */
     Cuyo::sendeGraue(mRechterSpieler, grz);
-    /* und bekomme Punkte */		
+    /* und bekomme Punkte */
     Cuyo::neuePunkte(mRechterSpieler, punkte);
   }
-	
+
   return wasPassiert;
 } // calcFlopp()
 
@@ -1052,8 +1052,8 @@ int Spielfeld::calcFloppRec(int flopp[grx][gry], int x, int y,
 			    bool ist_kettenreaktion /*= false*/,
                             int anz /*= 0*/) {
   CASSERT(x >= 0 && x < grx && y >= 0 && y < gry);
-			    
-		
+
+
   Blop & b = mDaten.getFeld(x, y);
 
   if (b.getVariable(spezvar_kind)==n) {
@@ -1073,21 +1073,21 @@ int Spielfeld::calcFloppRec(int flopp[grx][gry], int x, int y,
     } else {
       ret = b.getKettenBeitrag();
     }
-    
+
     /* Rekursiv weiteraufrufen: */
     for (NachbarIterator i(ld->mSorten[n], mRechterSpieler, x, y); i; ++i)
       if (i.mX >= 0 && i.mX < grx && i.mY >= 0 && i.mY < gry) {
-        /* Nicht koordOk() verwenden, weil das die Rüberreihe erlaubt, wenn
+        /* Nicht koordOk() verwenden, weil das die RÃ¼berreihe erlaubt, wenn
 	   sie existiert (bei y == gry) */
-	   
-	/* Noch checken, ob einer der Blops ein "inhibit" für diese Verbindung
+
+	/* Noch checken, ob einer der Blops ein "inhibit" fÃ¼r diese Verbindung
 	   gesetzt hat. */
 	if ((b.getVariable(spezvar_inhibit) & i.mDir) == 0 &&
   	    (mDaten.getFeld(i.mX, i.mY).getVariable(spezvar_inhibit) & i.mDirOpp) == 0)
           ret += calcFloppRec(flopp, i.mX, i.mY, n, w, platzen,
 			      ist_kettenreaktion, anz);
       }
-      
+
     return ret;
   } else if ((w==2) && platzen && (b.getVerhalten(platzt_bei_platzen)
        || (ist_kettenreaktion && b.getVerhalten(platzt_bei_kettenreaktion)))) {
@@ -1123,7 +1123,7 @@ void Spielfeld::empfangeGraue(int g){
 
 
 
-/** liefert die Höhe vom höchsten Türmchen... unter der Annahme, dass
+/** liefert die HÃ¶he vom hÃ¶chsten TÃ¼rmchen... unter der Annahme, dass
 		er schon komplett zusammengesackt ist. */
 int Spielfeld::getHoehe(){
   int h = 0;
@@ -1133,8 +1133,8 @@ int Spielfeld::getHoehe(){
       nh += mDaten.getFeldArt(x, y) != blopart_keins;
     if (nh > h) h = nh;
   }
-	
-  return h;		
+
+  return h;
 }
 
 
@@ -1148,7 +1148,7 @@ int Spielfeld::getHoehe(){
 
 /** sollte nur aufgerufen werden, wenn Cuyo::getSpielLaeuft()
     false liefert; liefert true, wenn alle Spiel-Stop-
-    Animationen fertig sind; liefert übrigens auch true,
+    Animationen fertig sind; liefert Ã¼brigens auch true,
     wenn dieser Spieler gar nicht mitspielt */
 bool Spielfeld::bereitZumStoppen(){
   if (mModus == modus_keinspiel || mModus == modus_warte_auf_stop)
@@ -1159,7 +1159,7 @@ bool Spielfeld::bereitZumStoppen(){
 
 
 
-/** Zeigt t groß an. (Oder weniger groß.) */
+/** Zeigt t groÃŸ an. (Oder weniger groÃŸ.) */
 void Spielfeld::setText(const Str & t_, bool kleine_schrift /*= false*/,
 			int x0 /* =0 */, int x1 /* =gric*grx */) {
   FontStr t = t_;
@@ -1172,13 +1172,13 @@ void Spielfeld::setText(const Str & t_, bool kleine_schrift /*= false*/,
 
     Font * font = Font::gGame; //mTextKlein ? Font::gGame : Font::gGame;
     font->wordBreak(mText, gric*grx);
-    
+
     setUpdateAlles();
   }
 }
 
 
-/** Für während des Spiels: Setzt einen Text, der ein paar mal
+/** FÃ¼r wÃ¤hrend des Spiels: Setzt einen Text, der ein paar mal
     aufblinkt. */
 void Spielfeld::setMessage(Str mess) {
   mMessageText = mess;
@@ -1207,14 +1207,14 @@ void Spielfeld::setUpdateAlles() {
 }
 
 
-/** Setzt das nächste Fall auf upzudaten... und die Infblops  */
+/** Setzt das nÃ¤chste Fall auf upzudaten... und die Infblops  */
 void Spielfeld::setUpdateNaechstesFall() {
   mUpdateNaechstesFall = true;
 }
 
 
 
-/** Lässt den Hetzrand schnell runterkommen (für die
+/** LÃ¤sst den Hetzrand schnell runterkommen (fÃ¼r die
 		Zeitbonus-Animation). Liefert true, wenn fertig. */
 bool Spielfeld::bonusSchritt() {
 
@@ -1228,14 +1228,14 @@ bool Spielfeld::bonusSchritt() {
   if (ny > unten) ny = unten;
 
   setHetzrandYPix(ny);
-  
+
   /* Hetzrand unten angekommen? */
   return ny == unten;
 }
 
 
 /** Liefert true, wenn grade ein Fallendes unterwegs ist.
-    Wird vom KIPlayer benötigt */
+    Wird vom KIPlayer benÃ¶tigt */
 int Spielfeld::getFallModus() const {
   //return mModus == modus_fall;
   if (mFall->existiert())
@@ -1248,12 +1248,12 @@ int Spielfeld::getFallModus() const {
 }
 
 
-/** Liefert einen Pointer auf das Blopgitter zurück. */
+/** Liefert einen Pointer auf das Blopgitter zurÃ¼ck. */
 /*const*/ BlopGitter * Spielfeld::getDatenPtr() /*const*/ {
   return &mDaten;
 }
 
-/** Liefert einen Pointer auf die fallenden Blops zurück.
+/** Liefert einen Pointer auf die fallenden Blops zurÃ¼ck.
     Wird von KIPlayer einmal am Anfang aufgerufen
     und gelegentlich bei @0 und  @1. */
 const Blop * Spielfeld::getFall(int which /* = 0 */) const {
@@ -1278,14 +1278,14 @@ int Spielfeld::getFallAnz() const {
 
 void Spielfeld::resetFall() {
   /* Im Debug-Modus: Fall durch ein neues ersetzen. */
-  /* ... aber nur, wenn das Fall gerade existiert und nicht zerfällt */
+  /* ... aber nur, wenn das Fall gerade existiert und nicht zerfÃ¤llt */
   if (mFall->existiert(1)) {
     mFall->zerstoere();
     Fall * tmp = mFall; mFall = mNaechsterFall; mNaechsterFall = tmp;
     mNaechsterFall->erzeug();
     mFall->insSpiel();
-    
-    /* Der einfach so zerstörte Fall muss gelöscht werden. Aus Faulheit einfach alles updaten */
+
+    /* Der einfach so zerstÃ¶rte Fall muss gelÃ¶scht werden. Aus Faulheit einfach alles updaten */
     setUpdateAlles();
   }
 }
@@ -1295,54 +1295,54 @@ Blop & Spielfeld::getSemiglobal() {
 }
 
 
-/** Liefert die Pos. zurück, an der neue Dinge oben
+/** Liefert die Pos. zurÃ¼ck, an der neue Dinge oben
     auftauchen. */
 int Spielfeld::getHetzrandYAuftauch() const{
   /* Siehe def. der Konstante... */
   return (mHetzrandYPix + hetzrand_dy_auftauch) / gric;
 }
 
-/** Liefert die Pos. zurück, bis wohin noch Dinge liegen
-    dürfen, ohne dass man tot ist. */
+/** Liefert die Pos. zurÃ¼ck, bis wohin noch Dinge liegen
+    dÃ¼rfen, ohne dass man tot ist. */
 int Spielfeld::getHetzrandYErlaubt() const{
   /* Siehe def. der Konstante... */
   return (mHetzrandYPix + hetzrand_dy_erlaubt) / gric;
 }
 
 
- /** Ändert die Höhe vom Hetzrand auf y (in Pixeln). */
-void Spielfeld::setHetzrandYPix(int y) { 	 
-  if (y == mHetzrandYPix) 	 
-    return; 	 
+ /** Ã„ndert die HÃ¶he vom Hetzrand auf y (in Pixeln). */
+void Spielfeld::setHetzrandYPix(int y) {
+  if (y == mHetzrandYPix)
+    return;
 
-  int vy = mHetzrandYPix; 	 
-  mHetzrandYPix = y; 	 
+  int vy = mHetzrandYPix;
+  mHetzrandYPix = y;
 
   /* War in einer alten Version wichtig:
-     setUpdateRect darf erst aufgerufen werden, 	 
-     _nachdem_ mHetzrandYPix  geändert wurde (weil sonst 	 
-     der Hetzrand evtl. noch gar nicht in dem 	 
-     übergebenen Rechteck drin liegt und deshalb kein 	 
-     frisch-malen-Flag kriegt. */ 	 
-  if (ld->mMitHetzbildchen) 	 
+     setUpdateRect darf erst aufgerufen werden,
+     _nachdem_ mHetzrandYPix  geÃ¤ndert wurde (weil sonst
+     der Hetzrand evtl. noch gar nicht in dem
+     Ã¼bergebenen Rechteck drin liegt und deshalb kein
+     frisch-malen-Flag kriegt. */
+  if (ld->mMitHetzbildchen)
     setUpdateRect(0, vy - ld->mHetzBild.getHoehe() + ld->mHetzrandUeberlapp,
-                  gric * grx, ld->mHetzBild.getHoehe() + y - vy); 	 
-  else 	 
-    setUpdateRect(0, vy, gric * grx, y - vy); 	 
-} 	 
- 
+                  gric * grx, ld->mHetzBild.getHoehe() + y - vy);
+  else
+    setUpdateRect(0, vy, gric * grx, y - vy);
+}
+
 
 /** Bewegt den Hetzrand eins nach unten. Testet auch, ob dabei
-    was überdeckt wird. */
+    was Ã¼berdeckt wird. */
 void Spielfeld::bewegeHetzrand(){
-  /* Hat der Hetzrand Steine überdeckt? (Bräuchte eigentlich
+  /* Hat der Hetzrand Steine Ã¼berdeckt? (BrÃ¤uchte eigentlich
      nur getestet werden, wenn sich
-     getHetzrandYErlaubt() seit dem letzten Check erhöht hat...) */
+     getHetzrandYErlaubt() seit dem letzten Check erhÃ¶ht hat...) */
   int hye = getHetzrandYErlaubt();
   if (hye > 0) {
     for (int x = 0; x < grx; x++)
       if (mDaten.getFeldArt(x, hye - 1) != blopart_keins) {
-	/* Hetzrand überdeckt Stein => tot */
+	/* Hetzrand Ã¼berdeckt Stein => tot */
 	Cuyo::spielerTot();
 	CASSERT(!Cuyo::getSpielLaeuft());
 	/* Evtl. muss auch bei uns noch eine Animation fertig
@@ -1352,14 +1352,14 @@ void Spielfeld::bewegeHetzrand(){
 	break;
       }
   }
-  /* Levelzeit hochzählen, Hetzrand kommen lassen...; das darf
-     erst geschehen,  nachdem getestet wurde, ob was überdeckt
+  /* Levelzeit hochzÃ¤hlen, Hetzrand kommen lassen...; das darf
+     erst geschehen,  nachdem getestet wurde, ob was Ã¼berdeckt
      wurde, weil vielleicht vorher grade
-     was in der Höhe aufgetaucht ist, wo es jetzt überdeckt würde */
+     was in der HÃ¶he aufgetaucht ist, wo es jetzt Ã¼berdeckt wÃ¼rde */
   mZeit++;
   setHetzrandYPix(mZeit / ld->hetzrandZeit);
 }
-/** Sendet sich selbst (ggf.) zufällige Graue */
+/** Sendet sich selbst (ggf.) zufÃ¤llige Graue */
 void Spielfeld::zufallsGraue(){
   /* Ggf. sich selbst Graue schicken */
   if (ld->mZufallsGraue != zufallsgraue_keine)
@@ -1367,24 +1367,24 @@ void Spielfeld::zufallsGraue(){
       empfangeGraue(1);
 }
 
-/** Lässt in der Luft hängende Blops ein Stück runterfallen.
-    Liefert zurück, ob sich nichts bewegt hat, nur unten oder auch oben.
-    Bei auchGraue = true, kommen auch Graue, die ganz über
-    dem Spielfeld hängen. */
+/** LÃ¤sst in der Luft hÃ¤ngende Blops ein StÃ¼ck runterfallen.
+    Liefert zurÃ¼ck, ob sich nichts bewegt hat, nur unten oder auch oben.
+    Bei auchGraue = true, kommen auch Graue, die ganz Ã¼ber
+    dem Spielfeld hÃ¤ngen. */
 int Spielfeld::rutschNach(bool auchGraue){
   int ret = rutschnach_nix;
-		
-  /* Anzahl der Spalten, in denen Platz für ein neues Graues ist */
+
+  /* Anzahl der Spalten, in denen Platz fÃ¼r ein neues Graues ist */
   int grauplatz = 0;
 
   /* Zeile, in der neue Graue auftauchen */
   int hya = getHetzrandYAuftauch();
-			
+
   /* Steine nachrutschen lassen */
   for (int x = 0; x < grx; x++) {
 
-    /* Zunächst mal die Steine, die schon im Spielfeld sind, runterrutschen
-       lassen; die können übrigens auch noch leicht über dem Hetzrand sein
+    /* ZunÃ¤chst mal die Steine, die schon im Spielfeld sind, runterrutschen
+       lassen; die kÃ¶nnen Ã¼brigens auch noch leicht Ã¼ber dem Hetzrand sein
        (also sicherheitshalber bis ganz oben gehen) */
     bool unten_platz = false;
     for (int y = gry-1; y>=0; y--) {
@@ -1399,17 +1399,17 @@ int Spielfeld::rutschNach(bool auchGraue){
       unten_platz=mDaten.getFeldArt(x,y)==blopart_keins;
     }
 
-    /* Ist in dieser Spalte Platz für ein Graues? */
+    /* Ist in dieser Spalte Platz fÃ¼r ein Graues? */
     if (mDaten.getFeld(x, hya).getArt() == blopart_keins)
       grauplatz++;
   } // for x
 
-  /* Dürfen neue Graue kommen? */
+  /* DÃ¼rfen neue Graue kommen? */
   if (auchGraue) {
     for (int x = 0; x < grx; x++) {
-      /* Ist in Grauauftauchhöhe der Spalte Platz? (Achtung:
-	 Spalte voll ist nicht der einzige Grund für keinen
-	 Grauplatz. Der Hetzrand könnte auch
+      /* Ist in GrauauftauchhÃ¶he der Spalte Platz? (Achtung:
+	 Spalte voll ist nicht der einzige Grund fÃ¼r keinen
+	 Grauplatz. Der Hetzrand kÃ¶nnte auch
 	 grade ein Feld runtergekommen sein.) */
       if (mDaten.getFeldArt(x, hya) == blopart_keins) {
 	CASSERT(grauplatz > 0);
@@ -1422,10 +1422,10 @@ int Spielfeld::rutschNach(bool auchGraue){
       }
     }
   }
-	
+
   return ret;
 }
-/** Liefert die Pos. vom Hetzrand in Pixeln zurück. Wird
+/** Liefert die Pos. vom Hetzrand in Pixeln zurÃ¼ck. Wird
     vom Fall gebraucht. */
 int Spielfeld::getHetzrandYPix() const {
   return mHetzrandYPix;
@@ -1434,12 +1434,12 @@ int Spielfeld::getHetzrandYPix() const {
 
 
 
-/** Kümmert sich um hin- und hergeben von Reihen. */
+/** KÃ¼mmert sich um hin- und hergeben von Reihen. */
 void Spielfeld::rueberReihenSchritt() {
   switch (mRueberReihenModus) {
   case rrmodus_nix:
     break;
-			
+
   case rrmodus_gib_rueber:
     /* Nichts tun. Nur warten, bis uns der andere die Reihe ganz
        weggenommen hat. */
@@ -1454,22 +1454,22 @@ void Spielfeld::rueberReihenSchritt() {
       if (mDaten.getFeldArt(grx - 1, gry) == blopart_keins)
 	mRueberReihenModus = rrmodus_gib_runter;
 	}*/
-  		
+
     break;
   case rrmodus_gib_runter:
     /* alles zum updaten markieren */
     setUpdateAlles();
-  		
+
     /* Bild verschieben */
     mHochVerschiebung -= reihe_rueber_senkrecht_pixel;
-  	
+
     /* Weit genug verschoben? */
     if (mHochVerschiebung <= 0) {
       mHochVerschiebung = 0;
-  	  	
+
       /* Rueberreihe vernichten */
       mDaten.setRueberReihe(false);
-  	  	
+
       /* und fertig */
       mRueberReihenModus = rrmodus_nix;
     }
@@ -1477,24 +1477,24 @@ void Spielfeld::rueberReihenSchritt() {
   case rrmodus_bekomm_hoch:
     /* alles zum updaten markieren */
     setUpdateAlles();
-	
+
     /* Bild verschieben */
     mHochVerschiebung += reihe_rueber_senkrecht_pixel;
-  	
+
     /* Weit genug verschoben? */
     if (mHochVerschiebung >= gric) {
       mHochVerschiebung = gric;
-  	  	  	  	
+
       mRueberReihenModus = rrmodus_bekomm_rueber;
       mRestRueberReihe = grx;
     }
     break;
-			
+
   case rrmodus_bekomm_rueber:
     /* Neuen Stein vom anderen Spieler bestellen */
     Blop neuer;
     Cuyo::willStein(mRechterSpieler, neuer);
-    
+
     /* Von welcher Seite kommt die Reihe? */
     if (mRechterSpieler) {
       /* von links: Reihe nach rechts schieben */
@@ -1506,7 +1506,7 @@ void Spielfeld::rueberReihenSchritt() {
       //Blop::beginGleichzeitig();
       mDaten.getFeld(0, gry).scheduleEvent(event_changeside);
       //Blop::endGleichzeitig();
-      		
+
     } else {
       /* von rechts: Reihe nach links schieben */
       for (int x = 0; x < grx - 1; x++)
@@ -1535,64 +1535,64 @@ void Spielfeld::rueberReihenSchritt() {
       for (int x = 0; x < grx; x++)
 	for (int y = 0; y < gry; y++)
 	  mDaten.getFeld(x, y) = mDaten.getFeld(x, y + 1);
-      /* In der Rüberreihe sind noch alte Restblops; aber die Rüberreihe
+      /* In der RÃ¼berreihe sind noch alte Restblops; aber die RÃ¼berreihe
          wird jetzt eh deaktiviert */
       mDaten.setRueberReihe(false);
-      /* Optisch soll sich nix ändern; jetzt ist das Spielfeld wieder in
+      /* Optisch soll sich nix Ã¤ndern; jetzt ist das Spielfeld wieder in
 	 Normalposition */
       mHochVerschiebung = 0;
 
       /* Vielleicht sollten wir gleich noch eine Reihe bekommen?
          Mal nachschauen. Allerdings ist der andere Spieler noch mit
-	 der letzten Reihe beschäftigt. Deshalb warten wir hartnäckig
+	 der letzten Reihe beschÃ¤ftigt. Deshalb warten wir hartnÃ¤ckig
 	 so lange, bis der sich richtig entschieden hat, ob er uns eine
 	 Reihe gibt oder nicht. */
       mWillHartnaeckigReihe = true;
     }
     break;
   }    // switch (mRueberReihenModus)
-  
+
   /* Wir haben irgend wann beschlossen, so lange beim anderen Spieler
-     nach einer Reihe zu fragen, bis der weiß, ob er uns eine gibt: */
+     nach einer Reihe zu fragen, bis der weiÃŸ, ob er uns eine gibt: */
   if (mWillHartnaeckigReihe) {
     /* bekommVielleichtReihe() liefert true, wenn es sich lohnt, im
-       nächsten Schritt nochmal nachzufragen. */
+       nÃ¤chsten Schritt nochmal nachzufragen. */
     if (!bekommVielleichtReihe())
       mWillHartnaeckigReihe = false;
   }
 }
 
-/** liefert zurück, ob wir dem anderen
-    Spieler eine Reihe geben (er hat Höhe h); Antwort ist
+/** liefert zurÃ¼ck, ob wir dem anderen
+    Spieler eine Reihe geben (er hat HÃ¶he h); Antwort ist
     eine der Konstanten bewege_reihe_xxx */
 int Spielfeld::bitteUmReihe(int h) {
 
-  /* Wenn wir nicht mitspielen, geben wir natürlich auch keine Reihe her */	
+  /* Wenn wir nicht mitspielen, geben wir natÃ¼rlich auch keine Reihe her */
   if (mModus == modus_keinspiel)
     return bewege_reihe_nein;
-	
-  /* Wenn das Spiel zu Ende gehen soll, keine Reihe mehr rübergeben */
+
+  /* Wenn das Spiel zu Ende gehen soll, keine Reihe mehr rÃ¼bergeben */
   if (!Cuyo::getSpielLaeuft())
     return bewege_reihe_nein;
-		
-  /* Wenn wir schon irgendwie mit einer Reihe beschäftigt sind, soll der
+
+  /* Wenn wir schon irgendwie mit einer Reihe beschÃ¤ftigt sind, soll der
      andere sich erst noch ein bisschen gedulden. */
   if (mRueberReihenModus != rrmodus_nix)
     return bewege_reihe_moment;
-		
-  /* Sind wir hinreichend höher als der andere? Oder testen wir im
+
+  /* Sind wir hinreichend hÃ¶her als der andere? Oder testen wir im
      Debug-Modus das Reihen hin und her schieben? */
   if (getHoehe() < h + 2 && !Cuyo::getRueberReihenTest())
     return bewege_reihe_nein;
-		
-  /* Ist unsere unterste Reihe (komplett) verfügbar? */
+
+  /* Ist unsere unterste Reihe (komplett) verfÃ¼gbar? */
   for (int x = 0; x < grx; x++)
     if (mDaten.getFeldArt(x, gry - 1) == blopart_keins ||
 	mDaten.getFeld(x, gry - 1).getAmPlatzen())
       return bewege_reihe_nein;
-	
+
   /* Wenn wir dem anderen Spieler eine Reihe geben wollen, dann
-     machen wir uns auch mal dafür bereit */
+     machen wir uns auch mal dafÃ¼r bereit */
 
   mRueberReihenModus = rrmodus_gib_rueber;
   mRestRueberReihe = grx;
@@ -1608,16 +1608,16 @@ int Spielfeld::bitteUmReihe(int h) {
   for (int x = 0; x < grx; x++) {
     for (int y = gry; y > 0; y--)
       mDaten.getFeld(x, y) = mDaten.getFeld(x, y - 1);
-    /* Oben eine Reihe leer einfügen. */
+    /* Oben eine Reihe leer einfÃ¼gen. */
     mDaten.getFeld(x, 0) = Blop(blopart_keins);
   }
-  /* Optisch soll sich noch nix ändern... */
+  /* Optisch soll sich noch nix Ã¤ndern... */
   mHochVerschiebung = gric;
 
   /* Hier fehlt noch ein Signal an die Steine der neuen untersten Reihe,
      um ihnen mitzuteilen, dass ihre Zshgskomponente kleiner geworden ist. */
 
-  /* Übrigens: Das Reihe-Rübergeben fängt (für uns)
+  /* Ãœbrigens: Das Reihe-RÃ¼bergeben fÃ¤ngt (fÃ¼r uns)
      noch nicht gleich an; erst, wenn der andere
      sein Zeug hochgeschoben hat. */
 
@@ -1626,11 +1626,11 @@ int Spielfeld::bitteUmReihe(int h) {
 
 
 /** gibt einen Stein an den anderen Spieler
-    rüber; Blop wird in s zurückgeliefert */
+    rÃ¼ber; Blop wird in s zurÃ¼ckgeliefert */
 void Spielfeld::gebStein(Blop & s){
   CASSERT(mRueberReihenModus == rrmodus_gib_rueber);
   CASSERT(mRestRueberReihe > 0);
-	
+
   if (mRechterSpieler) {
     /* nach links... */
     s = mDaten.getFeld(0, gry);
@@ -1649,37 +1649,37 @@ void Spielfeld::gebStein(Blop & s){
 }
 
 
-/** Prüft, ob ein Reihenbekommen sinnvoll wäre und initiiert es ggf.
-    (Unterhält sich auch mit dem anderen Spieler). Liefert true,
-    wenn es jetzt grad nicht möglich war, eine Reihe zu bekommen,
-    aber nur weil der andere Spieler noch damit beschäftigt war,
+/** PrÃ¼ft, ob ein Reihenbekommen sinnvoll wÃ¤re und initiiert es ggf.
+    (UnterhÃ¤lt sich auch mit dem anderen Spieler). Liefert true,
+    wenn es jetzt grad nicht mÃ¶glich war, eine Reihe zu bekommen,
+    aber nur weil der andere Spieler noch damit beschÃ¤ftigt war,
     von einer vorigen Reihe sein Spielfeld runterzuschieben. Unter
-    manchen Umständen wird dann später nochmal probiert, eine
+    manchen UmstÃ¤nden wird dann spÃ¤ter nochmal probiert, eine
     Reihe zu bekommen. */
 bool Spielfeld::bekommVielleichtReihe() {
-  /* Können wir eine Reihe vertragen? */
+  /* KÃ¶nnen wir eine Reihe vertragen? */
   if (mRueberReihenModus != rrmodus_nix)
     return false;
-    
+
   /* Dann mal beim anderen Spieler anfragen, ob wir eine bekommen */
   int erg = Cuyo::bitteUmReihe(mRechterSpieler, getHoehe());
   if (erg == bewege_reihe_ja) {
     mDaten.setRueberReihe(true);
-    /* Die Rüberreihe löschen. (Da kann noch Müll von vorher drin sein. */
+    /* Die RÃ¼berreihe lÃ¶schen. (Da kann noch MÃ¼ll von vorher drin sein. */
     for (int x = 0; x < grx; x++)
       mDaten.getFeld(x, gry) = Blop(blopart_keins);
     mRueberReihenModus = rrmodus_bekomm_hoch;
   }
-  /* Wenn der andere Spieler grad noch mit einer alten Reihe beschäftigt
-     ist, liefern wir true zurück, um es vielleicht etwas später nochmal
+  /* Wenn der andere Spieler grad noch mit einer alten Reihe beschÃ¤ftigt
+     ist, liefern wir true zurÃ¼ck, um es vielleicht etwas spÃ¤ter nochmal
      zu probieren. */
   return erg == bewege_reihe_moment;
 }
 
 
 
-/** Liefert die (rüberreihenbedingte) Hochverschiebung
-    des gesamten Spielfelds. Wird vom Fall benötigt (um
+/** Liefert die (rÃ¼berreihenbedingte) Hochverschiebung
+    des gesamten Spielfelds. Wird vom Fall benÃ¶tigt (um
     seine Koordinaten in Feldern zu berechnen). */
 int Spielfeld::getHochVerschiebung() const {
   return mHochVerschiebung;

@@ -21,7 +21,7 @@ open Natmod
 exception Falsche_Dimension
 
 module Vektor : functor(D : Nat) -> sig
-  (* Vektoren der Länge D.n *)
+  (* Vektoren der LÃ¤nge D.n *)
 
   type t
 
@@ -72,10 +72,10 @@ end
 
 
 module QuadMatrix : functor(D:Nat) -> sig
-  (* Zeug für quadratische Matrizen *)
+  (* Zeug fÃ¼r quadratische Matrizen *)
 
   val eigenvektor1 : Matrix(D)(D).t -> Vektor(D).t
-    (* Liefert einen normierten Eigenvektor zum betragsgrößten Eigenwert *)
+    (* Liefert einen normierten Eigenvektor zum betragsgrÃ¶ÃŸten Eigenwert *)
 
 end
 

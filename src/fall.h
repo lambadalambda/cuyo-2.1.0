@@ -36,24 +36,24 @@ Modified 2001,2002,2005,2006,2008,2010,2011,2014 by the cuyo developers
 #define richtung_senk 3
 #define richtung_unplatziert 4 // das Fall, das als naechstes kommen wird...
 
-// Wert für get_X bis get_YY, wenn das Blop nicht existiert
+// Wert fÃ¼r get_X bis get_YY, wenn das Blop nicht existiert
 #define blop_pos_nix -1
 
 
 
 struct FallPos {
   /** x-Koord vom Fall in Feldern; bei unplatzierten Blops ist das
-      die Pos, an der der Blop später auftauchen wird. */
+      die Pos, an der der Blop spÃ¤ter auftauchen wird. */
   int x;
   /** y-Koord vom Fall in Pixeln (absolut, und nicht relativ zum ggf.
-      wegen Rüberreihen verschobenen Spielfeld).
+      wegen RÃ¼berreihen verschobenen Spielfeld).
       Bei unplatzierten blobs ist das die Pos. relativ zum Preview-Feld 
       (und nicht die Pos., an der es auftauchen wird) */
   int yy;
   /** Richtung und Anzahl der Blops. Siehe Konstanten. */
   int r;
 	
-  /** Liefert die Anzahl der Blops vom Fall zurück. */
+  /** Liefert die Anzahl der Blops vom Fall zurÃ¼ck. */
   int getAnz() const;
 	
   int getX(int a) const;
@@ -65,7 +65,7 @@ struct FallPos {
 
 class Spielfeld;
 
-/** Enthält alle Informationen über das Fall: Existenz, Position
+/** EnthÃ¤lt alle Informationen Ã¼ber das Fall: Existenz, Position
 		(inkl. genaue Drehpos), Farben, ...
   */
 
@@ -80,7 +80,7 @@ class Fall: public BlopBesitzer {
   FallPos mPos;
 
  private:
-  /** True, wenn rechter Spieler (für Sound nötig) */
+  /** True, wenn rechter Spieler (fÃ¼r Sound nÃ¶tig) */
   bool mRechterSpieler;
   /** Schnell fallen? */
   bool mSchnell;
@@ -88,7 +88,7 @@ class Fall: public BlopBesitzer {
   int mExtraDreh;
   /** Ist es noch nicht ganz fertig waagerecht verschoben? */
   int mExtraX;
-  /** Wurde Taste links bzw. rechts gedrückt? */
+  /** Wurde Taste links bzw. rechts gedrÃ¼ckt? */
   int mExtraLinks, mExtraRechts;
   /** Die Blops */
   Blop mBlop[2];
@@ -98,29 +98,29 @@ class Fall: public BlopBesitzer {
 
 	
   /** kopiert einen fallenden Blop nach mDaten und liefert den
-      Zielblop in mDaten zurück (als Referenz), damit man einen
+      Zielblop in mDaten zurÃ¼ck (als Referenz), damit man einen
       land-Event senden kann. Sendet den land-Event nicht selbst,
-      weil Cual-Code erwarten könnte, dass erst beide Blops
+      weil Cual-Code erwarten kÃ¶nnte, dass erst beide Blops
       gefestigt werden und dann erst die Events kommen.
-      Kann 0 zurückliefern (wenn der Blop keinen Platz auf
+      Kann 0 zurÃ¼ckliefern (wenn der Blop keinen Platz auf
       dem Bildschirm hat). */
   Blop * festige(int n);
 	
-  /** Liefert true, wenn das Fall grade auf Tastendrücke reagiert */
+  /** Liefert true, wenn das Fall grade auf TastendrÃ¼cke reagiert */
   bool steuerbar() {
     return mPos.r == richtung_waag || mPos.r == richtung_senk;
   }
 	
   /** Prueft, ob an Position p schon was im Weg ist oder nicht.
-      Wenn irgendwo drüber in der Spalte was nicht-schwebendes ist,
-      zählt das auch als im Weg.
+      Wenn irgendwo drÃ¼ber in der Spalte was nicht-schwebendes ist,
+      zÃ¤hlt das auch als im Weg.
       @return eine Konstante belegt_... */
   int testBelegt(FallPos p) const;
 	
   /** Liefert true, wenn das Fallende senkrecht ist */
   bool istSenkrecht() const;
 	
-  /** Lässt nur noch Blop a übrig */
+  /** LÃ¤sst nur noch Blop a Ã¼brig */
   void halbiere(int a);
 	
   /** Liefert loc_x */
@@ -134,7 +134,7 @@ class Fall: public BlopBesitzer {
   int getYY(int a) const;
 
   /** Kodiert alle Informationen des Drehens in eine Zahl.
-      Ist für getXX und getYY da */
+      Ist fÃ¼r getXX und getYY da */
   int getDrehIndex(int a) const;
 
   /** Bestimm mFallRect neu (Fall-ueberdeckendes Rechteck) */
@@ -146,14 +146,14 @@ class Fall: public BlopBesitzer {
 
  public:
  
-  /**  Muß einmal aufgerufen werden */
+  /**  MuÃŸ einmal aufgerufen werden */
   void initialisiere();
 
   /** Erzeugt ein neues Fall, der sich noch nicht im Spielfeld befindet.
       Bei reinkommen = true kommt das Fall ins Preview-Feld reingerutscht.
-      Sonst ist es sofort da (für Spielanfang) */
+      Sonst ist es sofort da (fÃ¼r Spielanfang) */
   void erzeug(bool reinkommen = true);
-  /** Bringt ein Fall ins Spiel, d.h. setzt die Koordinaten. Liefert false, wenn dafür kein Platz ist */
+  /** Bringt ein Fall ins Spiel, d.h. setzt die Koordinaten. Liefert false, wenn dafÃ¼r kein Platz ist */
   bool insSpiel();
   /** Entfernt das Fall ganz */
   void zerstoere();
@@ -164,11 +164,11 @@ class Fall: public BlopBesitzer {
   void spielSchrittPlatziertIntern();
   
  public:
-  /** Bewegt das Fall ggf. nach unten und kümmert sich ggf. um
+  /** Bewegt das Fall ggf. nach unten und kÃ¼mmert sich ggf. um
       Verwandlungen. */
   void spielSchritt();
   
-  /** Führt die Animationen durch. Innerhalb einer Gleichzeit aufrufen. */
+  /** FÃ¼hrt die Animationen durch. Innerhalb einer Gleichzeit aufrufen. */
   void animiere();
 
   /** Bewegt das Fall eins nach links. Wird in einer Gleichzeit aufgerufen. */
@@ -177,34 +177,34 @@ class Fall: public BlopBesitzer {
   void tasteRechts();
   /** Dreht das Fall.
       Version 1 wird in einer Gleichzeit aufgerufen,
-      Version 2 danach außerhalb von Gleichzeiten. */
+      Version 2 danach auÃŸerhalb von Gleichzeiten. */
   void tasteDreh1();
   void tasteDreh2();
-  /** Ändert die Fallgeschwindigkeit vom Fall.
+  /** Ã„ndert die Fallgeschwindigkeit vom Fall.
       Wird in einer Gleichzeit aufgerufen. */
   void tasteFall();
 
   /** Liefert true, wenn das Fall (noch) am Platzen ist
       (wg. Spielende) */
   bool getAmPlatzen() const;
-  /** Liefert einen Pointer auf die Blops zurück. Wird vom
-      KIPlayer und von ort_absolut::finde() benötigt. */
+  /** Liefert einen Pointer auf die Blops zurÃ¼ck. Wird vom
+      KIPlayer und von ort_absolut::finde() benÃ¶tigt. */
   const Blop * getBlop() const;
   Blop * getBlop();
-  /** Liefert die Anzahl der Blops vom Fall zurück. */
+  /** Liefert die Anzahl der Blops vom Fall zurÃ¼ck. */
   int getAnz() const {
     return mPos.getAnz();
   }
-  /** Lässt alle Blops vom Fall platzen (Spielende). */
+  /** LÃ¤sst alle Blops vom Fall platzen (Spielende). */
   void lassPlatzen();
   /** Malt das Fall. */
   void malen() const;
   /** Liefert true, wenn das Fall existiert.
-      Mit Argument: Wenn diese Hälfte existiert. */
+      Mit Argument: Wenn diese HÃ¤lfte existiert. */
   bool existiert(int a=0) const;
   /** Liefert true, wenn das Fall gerade am zerfallen ist
       (d. h. existiert, aber aus nur noch einem Blop besteht).
-      In dieser Zeit darf nämlich keine Explosion gezündet
+      In dieser Zeit darf nÃ¤mlich keine Explosion gezÃ¼ndet
       werden. (Erst warten, bis der andere Blop auch angekommen
       ist.) */
   bool istEinzel() const;

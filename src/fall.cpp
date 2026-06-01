@@ -46,7 +46,7 @@ Modified 2001-2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 
 
 
-/* Return-Werte für testBelegt() */
+/* Return-Werte fÃ¼r testBelegt() */
 #define belegt_keins 0
 #define belegt_0 1
 #define belegt_1 2
@@ -56,7 +56,7 @@ Modified 2001-2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 /***************************************************************************/
 
 
-/** Liefert die Anzahl der Blops vom Fall zurück. */
+/** Liefert die Anzahl der Blops vom Fall zurÃ¼ck. */
 int FallPos::getAnz() const {
   switch (r) {
     case richtung_keins: return 0;
@@ -72,7 +72,7 @@ int FallPos::getX(int a) const {
 
 int FallPos::getY(int a, const Spielfeld * spf) const {
   int y0 = yy + gric - 1 + spf->getHochVerschiebung();
-  
+
   /* Bei unplatzierten blops ist yy die Koord relativ zur ins-Spiel-Komm-Position */
   if (r == richtung_unplatziert)
     y0 += spf->getHetzrandYPix() - gric;
@@ -95,9 +95,9 @@ Fall::Fall(Spielfeld * sp, bool re): BlopBesitzer(sp), mRechterSpieler(re),
   mBlop[1].setBesitzer(this, ort_absolut(absort_fall, re, 1));
 }
 
-/**  Muß einmal aufgerufen werden */
+/**  MuÃŸ einmal aufgerufen werden */
 void Fall::initialisiere() {
-  /* Initialisiert werden müssen sie schon, bevor sich jemand bequemt,
+  /* Initialisiert werden mÃ¼ssen sie schon, bevor sich jemand bequemt,
      erzeug() aufzurufen:
      Mit @0 und @1 kann drauf zugegriffen werden.
      Nur halt noch nicht sinnvoll */
@@ -108,7 +108,7 @@ void Fall::initialisiere() {
 
 /** Erzeugt ein neues Fall, der sich noch nicht im Spielfeld befindet.
     Bei reinkommen = true kommt das Fall ins Preview-Feld reingerutscht.
-    Sonst ist es sofort da (für Spielanfang) */
+    Sonst ist es sofort da (fÃ¼r Spielanfang) */
 void Fall::erzeug(bool reinkommen /* = true*/) {
   mBlop[0].setBesitzer(this, ort_absolut(absort_fall, mRechterSpieler, 0, 1));
   mBlop[1].setBesitzer(this, ort_absolut(absort_fall, mRechterSpieler, 1, 1));
@@ -128,7 +128,7 @@ void Fall::erzeug(bool reinkommen /* = true*/) {
 
 
 
-/** Bringt ein Fall ins Spiel, d.h. setzt die Koordinaten. Liefert false, wenn dafür kein Platz ist */
+/** Bringt ein Fall ins Spiel, d.h. setzt die Koordinaten. Liefert false, wenn dafÃ¼r kein Platz ist */
 bool Fall::insSpiel() {
   mBlop[0].setBesitzer(this, ort_absolut(absort_fall, mRechterSpieler, 0, 0));
   mBlop[1].setBesitzer(this, ort_absolut(absort_fall, mRechterSpieler, 1, 0));
@@ -136,30 +136,30 @@ bool Fall::insSpiel() {
   /* mPos.x wurde schon beim erzeugen festgelegt */
   mPos.yy = mSpf->getHetzrandYPix() - gric;
   mPos.r = richtung_waag;
-	
+
   /* Platz? */
   if (testBelegt(mPos)) {
-    /* Kein Platz, also wieder zerstören */
+    /* Kein Platz, also wieder zerstÃ¶ren */
     mPos.r = richtung_keins;
     return false;
   }
-  
-  /* Ich hab die folgende Zeile mal hier eingefügt. Ich denke, es war ein Bug, dass
+
+  /* Ich hab die folgende Zeile mal hier eingefÃ¼gt. Ich denke, es war ein Bug, dass
      die da nicht war. -Immi (2014) */
   calcFallRect();
 
   return true;
 }
-	
-	
+
+
 /** Liefert true, wenn das Fallende senkrecht ist */
 bool Fall::istSenkrecht() const {
   CASSERT(mPos.r == richtung_waag || mPos.r == richtung_senk);
   return mPos.r == richtung_senk;
 }
 
-	
-/** Lässt nur noch Blop a übrig */
+
+/** LÃ¤sst nur noch Blop a Ã¼brig */
 void Fall::halbiere(int a) {
   CASSERT(mPos.r == richtung_waag);
   CASSERT(a == 0 || a == 1);
@@ -168,7 +168,7 @@ void Fall::halbiere(int a) {
   mExtraDreh = 0;
   mExtraX = 0;
 }
-	
+
 /** Entfernt das Fall ganz */
 void Fall::zerstoere() {
   mPos.r = richtung_keins;
@@ -178,7 +178,7 @@ void Fall::zerstoere() {
 /** Fuer platzierte Falls: Macht alles von spielSchritt ausser Grafik-Update markieren */
 void Fall::spielSchrittPlatziertIntern() {
 
-  /* Wenn der Stein von einem früheren Tastendruck noch nicht fertig
+  /* Wenn der Stein von einem frÃ¼heren Tastendruck noch nicht fertig
      gedreht ist, dann weiterdrehen */
   if (mExtraDreh > 0)
     mExtraDreh--;
@@ -188,18 +188,18 @@ void Fall::spielSchrittPlatziertIntern() {
   if (mExtraX < 0) mExtraX += am_schieben_diff;
 
 
- 	
+
   /* Wenn am Platzen, dann nicht mehr nach unten bewegen */
   if (getAmPlatzen())
     return;
- 		
+
   /* Neue y-Koordinate... */
   FallPos fp2 = mPos;
   if (mSchnell || mPos.r == richtung_einzel)
     fp2.yy += mSpf->getSemiglobal().getVariable(spezvar_falling_fast_speed);
   else
     fp2.yy += mSpf->getSemiglobal().getVariable(spezvar_falling_speed);
-  /* Geschwindigkeit könnte ja negativ sein. Also clippen. */
+  /* Geschwindigkeit kÃ¶nnte ja negativ sein. Also clippen. */
   if (fp2.yy < mSpf->getHetzrandYPix() - gric)
     fp2.yy = mSpf->getHetzrandYPix() - gric;
 
@@ -209,10 +209,10 @@ void Fall::spielSchrittPlatziertIntern() {
     mPos = fp2;
     return;
   }
- 	
+
   /* OK, wir kommen irgendwo auf. */
   playSample(sample_land);
- 	
+
   /* Einzelblop? */
   if (mPos.r == richtung_einzel) {
     Blop * b1 = festige(0);
@@ -223,10 +223,10 @@ void Fall::spielSchrittPlatziertIntern() {
 
   /* Senkrecht? */
   if (istSenkrecht()) {
-    /* Wichtig: Erst den unteren Blop festigen; es könnte sein, dass die Blops
-       weiter oben gefestigt werden müssen, als geplant (wg. Hochverschiebung
-       oder sogar wegen richtiger Spielfeldänderung am Ende von einer Zeilen-
-       übergabe)... */
+    /* Wichtig: Erst den unteren Blop festigen; es kÃ¶nnte sein, dass die Blops
+       weiter oben gefestigt werden mÃ¼ssen, als geplant (wg. Hochverschiebung
+       oder sogar wegen richtiger SpielfeldÃ¤nderung am Ende von einer Zeilen-
+       Ã¼bergabe)... */
     Blop * b1 = festige(1);
     Blop * b0 = festige(0);
     if (b1) b1->scheduleEvent(event_land);
@@ -245,21 +245,21 @@ void Fall::spielSchrittPlatziertIntern() {
   //Blop::endGleichzeitig();
 
 
-  /* Beide Hälften aufgekommen? */ 		
+  /* Beide HÃ¤lften aufgekommen? */
   if (beleg == belegt_beide) {
     zerstoere();
     return;
   }
- 			
-  /* Nur eine Hälfte aufgekommen. */
+
+  /* Nur eine HÃ¤lfte aufgekommen. */
   mPos = fp2;
   if (beleg == belegt_0) {
-    // linke Hälfte aufgekommen =>
-    // übriges rechtes nach links schieben
+    // linke HÃ¤lfte aufgekommen =>
+    // Ã¼briges rechtes nach links schieben
     mBlop[0] = mBlop[1];
   }
-  /* Nur noch die Hälfte vom Fall ist übrig; wenn das linke fest ist,
-     dann die rechte Hälfte. */
+  /* Nur noch die HÃ¤lfte vom Fall ist Ã¼brig; wenn das linke fest ist,
+     dann die rechte HÃ¤lfte. */
   halbiere(beleg == belegt_0);
 }  // spielSchrittIntern
 
@@ -272,23 +272,23 @@ void Fall::spielSchritt() {
 
   if (mPos.r == richtung_keins) {
     /* Bei nicht-Existenz nichts tun. */
-  
+
   } else if (mPos.r == richtung_unplatziert) {
     if (mPos.yy < 0) {
       mPos.yy += am_erzeugen_dy;
       CASSERT(mPos.yy <= 0);
       mSpf->setUpdateNaechstesFall();
     }
-    
+
   } else {
-    
+
     /* Das meiste passiert hier */
     spielSchrittPlatziertIntern();
-    
+
     /* Altes Rechteck zum updaten markieren,
       neues Rechteck bestimmen,
       neues Rechteck zum updaten markieren.
-      
+
       Achtung: Altes Rechteck haette auch vor spielSchrittPlatziertIntern()
       nicht mehr berechnet werden, da Tastendruecke das Fall verschoben
       haben koennen.
@@ -298,13 +298,13 @@ void Fall::spielSchritt() {
     setUpdateFallRect();
   }
 
-  
+
 }  // spielSchritt
 
 
 
 
-/** Führt die Animationen durch. Innerhalb einer Gleichzeit aufrufen. */
+/** FÃ¼hrt die Animationen durch. Innerhalb einer Gleichzeit aufrufen. */
 void Fall::animiere() {
   //CASSERT(gGleichZeit);
   for (int i = 0; i < getAnz(); i++)
@@ -313,11 +313,11 @@ void Fall::animiere() {
 
 
 /** kopiert einen fallenden Blop nach mDaten und liefert den
-    Zielblop in mDaten zurück (als Referenz), damit man einen
+    Zielblop in mDaten zurÃ¼ck (als Referenz), damit man einen
     land-Event senden kann. Sendet den land-Event nicht selbst,
-    weil Cual-Code erwarten könnte, dass erst beide Blops
+    weil Cual-Code erwarten kÃ¶nnte, dass erst beide Blops
     gefestigt werden und dann erst die Events kommen.
-    Kann 0 zurückliefern (wenn der Blop keinen Platz auf
+    Kann 0 zurÃ¼ckliefern (wenn der Blop keinen Platz auf
     dem Bildschirm hat). */
 Blop * Fall::festige(int n) {
   int x = getX(n);
@@ -327,7 +327,7 @@ Blop * Fall::festige(int n) {
      bis wir ein freies Feld finden. */
   while (mSpf->getDatenPtr()->getFeldArt(x, y) != blopart_keins) {
     y--;
-    /* Sollte tatsächlich (auf welche Art auch immer) plötzlich die ganze Spalte
+    /* Sollte tatsÃ¤chlich (auf welche Art auch immer) plÃ¶tzlich die ganze Spalte
        voll sein, dann verschwindet der Blop halt. */
     if (y < 0)
       return 0;
@@ -385,13 +385,13 @@ void Fall::tasteDreh2(){
     if (!testBelegt(fp2)) {
       mPos = fp2;
       /* Drehrichtung bei senkrecht gespiegeltem Level andersrum, damit
-	 es für den Spieler gleich erscheint */
+	 es fÃ¼r den Spieler gleich erscheint */
       if (ld->mSpiegeln ? fp2.r == richtung_senk : fp2.r == richtung_waag) {
 	Blop b = mBlop[0];
 	mBlop[0] = mBlop[1];
 	mBlop[1] = b;
       }
-      /* Für Level, bei denen sich die Teile beim Drehen verändern... */
+      /* FÃ¼r Level, bei denen sich die Teile beim Drehen verÃ¤ndern... */
       Blop::beginGleichzeitig();
       mBlop[0].execEvent(event_turn);
       mBlop[1].execEvent(event_turn);
@@ -404,7 +404,7 @@ void Fall::tasteDreh2(){
   }
 }
 
-/** Ändert die Fallgeschwindigkeit vom Fall */
+/** Ã„ndert die Fallgeschwindigkeit vom Fall */
 void Fall::tasteFall(){
   mBlop[0].execEvent(event_keyfall);
   mBlop[1].execEvent(event_keyfall);
@@ -427,15 +427,15 @@ bool Fall::getAmPlatzen() const {
   return mBlop[0].getAmPlatzen();
 }
 
-/** Lässt alle Blops vom Fall platzen (Spielende). */
+/** LÃ¤sst alle Blops vom Fall platzen (Spielende). */
 void Fall::lassPlatzen() {
   CASSERT(mPos.r != richtung_keins);
   for (int i = 0; i < getAnz(); i++)
     mBlop[i].lassPlatzen();
 }
 
-/** Liefert einen Pointer auf die Blops zurück. Wird vom
-    KIPlayer und von @0 und @1 benötigt. */
+/** Liefert einen Pointer auf die Blops zurÃ¼ck. Wird vom
+    KIPlayer und von @0 und @1 benÃ¶tigt. */
 const Blop * Fall::getBlop() const {
   return mBlop;
 }
@@ -450,24 +450,24 @@ void Fall::malen() const {
   /* Wenn kein Fallendes unterwegs ist, liefert getAnz() 0 */
   for (int i = 0; i < getAnz(); i++) {
     int xx, yy;
-    
+
     if (mPos.r == richtung_unplatziert) {
       /* Unplatzierte Blops kommen nicht an die von getXX(), getYY() angegebene Stelle...
-       * (da die Rückgabewerte dieser Funktionen die Werte sind, die cual zu sehen bekommt) */
+       * (da die RÃ¼ckgabewerte dieser Funktionen die Werte sind, die cual zu sehen bekommt) */
 
       xx = L_naechstesfall_x + i * gric;
       yy = mPos.yy;
-      
-      /* Hässliches Workaround: mBlop[i].malen spiegelt die Position. Das soll aber
+
+      /* HÃ¤ssliches Workaround: mBlop[i].malen spiegelt die Position. Das soll aber
        * fuer den unplazierten Fall nicht passieren; deshalb hier nochmal spiegeln.
-       * (Das "+ yy" sorgt jedoch dafür, dass das Preview in der gewünschten Richtung reinkommt.) */
+       * (Das "+ yy" sorgt jedoch dafÃ¼r, dass das Preview in der gewÃ¼nschten Richtung reinkommt.) */
       if (ld->mSpiegeln) yy = gry * gric + yy - gric;
-      
+
     } else {
       xx = getXX(i);
       yy = getYY(i);
     }
-   
+
     mBlop[i].malen(xx, yy);
   }
 }
@@ -485,11 +485,11 @@ int Fall::testBelegt(FallPos p) const {
      dann per Definition auch Blop 0.
      (Das wird zwar (im Moment) nirgends verwendet, macht aber Sinn.) */
   if (mPos.r == richtung_senk && ret) ret = belegt_beide;
-	
+
   return ret;
 }
 /** Liefert true, wenn das Fall existiert.
-    Mit Argument: Wenn diese Hälfte existiert. */
+    Mit Argument: Wenn diese HÃ¤lfte existiert. */
 bool Fall::existiert(int a/*=0*/) const {
   return mPos.r != richtung_keins && !(mPos.r == richtung_einzel && a == 1);
 }
@@ -513,7 +513,7 @@ int Fall::getY(int a) const {
 /** Liefert loc_xx */
 int Fall::getXX(int a) const {
   if (!existiert(a)) return blop_pos_nix;
-  
+
   /*           Gedreht              Ungedreht */
   /*           Normal    Spiegel              */
   /*           Waag Senk Waag Senk            */
@@ -532,7 +532,7 @@ int Fall::getXX(int a) const {
 /** Liefert loc_yy */
 int Fall::getYY(int a) const {
   if (!existiert(a)) return blop_pos_nix;
-  
+
   if (mPos.r == richtung_unplatziert)
     return mSpf->getHetzrandYPix() - gric + mPos.yy;
 
@@ -552,7 +552,7 @@ int Fall::getYY(int a) const {
 }
 
 /** Kodiert alle Informationen des Drehens in eine Zahl.
-    Ist für getXX und getYY da */
+    Ist fÃ¼r getXX und getYY da */
 int Fall::getDrehIndex(int a) const {
 /* Bit 21: gar nicht gedreht | */
 /* Bit 10: Spiegel? | Bit 5: wirdSenk? | */
@@ -562,8 +562,8 @@ int Fall::getDrehIndex(int a) const {
 
     /* 3 bedeutet eigentlich: Noch gar nicht gedreht. Normalerweise wird
        nach einem Tastendruck erst mal ein spielSchritt() aufgerufen (mit
-       mExtraDreh--) und dann das Fall erst neu gemalt. Bei einem außer-
-       ordentlichen Update könnte allerdings auch schon früher neu gemalt
+       mExtraDreh--) und dann das Fall erst neu gemalt. Bei einem auÃŸer-
+       ordentlichen Update kÃ¶nnte allerdings auch schon frÃ¼her neu gemalt
        werden. Der Einfachheit halber malen wir da schon angedreht. */
     int ed = mExtraDreh;
     if (ed == 3) ed = 2;
@@ -605,7 +605,7 @@ void Fall::setUpdateFallRect() {
 
 /** Liefert true, wenn das Fall aus grade am zerfallen ist
     (d. h. existiert, aber aus nur noch einem Blop besteht).
-    In dieser Zeit darf nämlich keine Explosion gezündet
+    In dieser Zeit darf nÃ¤mlich keine Explosion gezÃ¼ndet
     werden. (Erst warten, bis der andere Blop auch angekommen
     ist.) */
 bool Fall::istEinzel() const {
@@ -623,7 +623,7 @@ int Fall::getSpezConst(int vnr, const Blop * wer) const {
   /* Wie nett: Man hat uns mitgeteilt, welcher der beiden
      Blops anfragt. */
   bool bin_1 = wer->getOrt().x == 1;
-  
+
   switch (vnr) {
   case spezconst_loc_x:
     return getX(bin_1);
@@ -648,7 +648,7 @@ int Fall::getSpezConst(int vnr, const Blop * wer) const {
   }
 
   /* Wir wissen von nix; Blop::getSpezConst() soll den Default-Wert
-     zurückliefern. */
+     zurÃ¼ckliefern. */
   return spezconst_defaultwert;
 }
 

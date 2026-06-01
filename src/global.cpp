@@ -25,7 +25,7 @@ Modified 2002,2006,2008,2010,2011 by the cuyo developers
 
 
 
-/** True, wenn -d übergeben wurde, d. h. im Debug-Modus. */
+/** True, wenn -d Ã¼bergeben wurde, d. h. im Debug-Modus. */
 bool gDebug;
 
 
@@ -35,11 +35,11 @@ bool gDebug;
 Str gCuyoPfad;
 
 
-/** True, wenn der Benutzer den Namen einer ld-Datei übergeben hat. */
+/** True, wenn der Benutzer den Namen einer ld-Datei Ã¼bergeben hat. */
 bool gDateiUebergeben;
 
 
-/** Wenn ein Level-Datei-Name als Parameter übergeben wurde... */
+/** Wenn ein Level-Datei-Name als Parameter Ã¼bergeben wurde... */
 Str gLevelDatei;
 
 
@@ -49,7 +49,7 @@ Str gLevelDatei;
 
 
 /** Entfernt von p alles, was nach dem ersten Punkt kommt. Ist dazu da
-    um aus einem "bla.xpm", was unter pics steht, den Namen für Programme
+    um aus einem "bla.xpm", was unter pics steht, den Namen fÃ¼r Programme
     zu extrahieren. */
 Str picsEndungWeg(const Str & p) {
   for (int i = 0; i < (int) p.length(); i++) {
@@ -64,8 +64,8 @@ Str picsEndungWeg(const Str & p) {
 
 
 /** d sollte ein Pfad mit Dateiname sein. Liefert nur den Pfad-Anteil
-    zurück (d. h. alles vor dem letzten "/". Liefer "./", falls d keinen
-    "/" enthält. */
+    zurÃ¼ck (d. h. alles vor dem letzten "/". Liefer "./", falls d keinen
+    "/" enthÃ¤lt. */
 Str nimmPfad(Str d) {
   /* Letzten Slash suchen */
   for (int i = d.length(); i--; ) {

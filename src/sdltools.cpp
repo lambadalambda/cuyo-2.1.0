@@ -190,8 +190,8 @@ void computeMaskedFormat() {
   if (gMaskedFormat.palette) {
     int ncolours = gMaskedFormat.palette->ncolors;
 
-    /* Erst mal eine Kopie der Palette anlegen. Böse Dinge könnten passieren,
-       wenn das displaysurface sie ändert. */
+    /* Erst mal eine Kopie der Palette anlegen. BÃ¶se Dinge kÃ¶nnten passieren,
+       wenn das displaysurface sie Ã¤ndert. */
     SDL_Color * neufarben = new SDL_Color[ncolours];
     memcpy((void*) neufarben, (void*) gMaskedFormat.palette->colors,
 	   ncolours * sizeof(SDL_Color));
@@ -205,10 +205,10 @@ void computeMaskedFormat() {
       gColkeyErsatz = 0;  // Wird eh nicht benutzt...
     }
     else {
-      /* Jetzt müssen wir eine entbehrliche Farbe suchen */
+      /* Jetzt mÃ¼ssen wir eine entbehrliche Farbe suchen */
       int dmin = 1000;
       int c1best=0, c2best=0;
-        // Initialisierung ist unnötig, spart aber Warnungen
+        // Initialisierung ist unnÃ¶tig, spart aber Warnungen
 
       SDL_Color * colours = gMaskedFormat.palette->colors;
 
@@ -324,7 +324,7 @@ SDLKey qtKey2sdlKey(int qtk) {
     return (SDLKey) (qtk - 'A' + 'a');
   
   /* Don't change other Ascii Characters.
-     (Maybe Ä, Ö, Ü, etc are a problem) */
+     (Maybe Ã„, Ã–, Ãœ, etc are a problem) */
   if (qtk <= 255)
     return (SDLKey) qtk;
 
@@ -454,7 +454,7 @@ SDL_Surface * maskedDisplayFormat(SDL_Surface * src) {
   SDLASSERT(ret);
 
   if (gMaskedFormat.palette) {
-    /* SDL sieht nicht vor, daß Alpha zu ColourKey konvertiert wird.
+    /* SDL sieht nicht vor, daÃŸ Alpha zu ColourKey konvertiert wird.
        Seufz. Also selber nachbearbeiten. */
     SDLASSERT(!SDL_MUSTLOCK(src) && !SDL_MUSTLOCK(ret));
 

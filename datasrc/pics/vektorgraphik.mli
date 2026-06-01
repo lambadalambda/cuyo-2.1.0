@@ -24,13 +24,13 @@ type linie =
   | Kreis of (punkt * float)
   | Bogen of (punkt * float * bool * float * float)
     (* bool=true, wenn es gegen den Uhrzeiger geht.
-       Die Winkel sind im Bogenmaß *)
+       Die Winkel sind im BogenmaÃŸ *)
   | Spline of (punkt * punkt * punkt * punkt)
     (* Der Spline geht vom ersten Punkt zum vierten.
        Die anderen sind Zwischenkontrollpunkte,
        wie das bei Splines halt so ist.
        In dieser Variante geht der Spline nicht durch die Zwischenpunkte,
-       verläuft aber in der konvexen Hülle aller vier Punkte.
+       verlÃ¤uft aber in der konvexen HÃ¼lle aller vier Punkte.
        Die Ableitung beim ersten/vierten Punkt ist zum/vom zweiten/dritten
        Punkt ausgerichtet.
        Diese Sorte Spline hat auch irgendeinen Namen, glaub ich. *)
@@ -38,8 +38,8 @@ type linie =
 
 
 type polygon = linie list
-  (* Dieser Typ wird sowohl für geschlossene, als auch für nicht geschlossene
-     Linienzüge verwendet. *)
+  (* Dieser Typ wird sowohl fÃ¼r geschlossene, als auch fÃ¼r nicht geschlossene
+     LinienzÃ¼ge verwendet. *)
 
 val verschiebe_polygon: float -> float -> polygon -> polygon
 val drehe_polygon: float -> polygon -> polygon
@@ -58,41 +58,41 @@ module type Malmethode = sig
 
   val punkt_auf_polygon_relativ : polygon' -> float -> punkt * float option
     (* Das float-Argument ist Zahl zwischen 0 und 1; sie gibt bei
-       Parametrisierung nach Bogenlänge, normiert auf die Gesamtlänge, einen
+       Parametrisierung nach BogenlÃ¤nge, normiert auf die GesamtlÃ¤nge, einen
        Punkt des Polygons an. Der ist das Ergebnis. Wenn dort eine Ableitung
        ungleich 0 vorhanden ist, wird sie auch ausgegeben
        (als Winkel in Grad). *)
 
   val rueckwaerts: polygon' -> polygon'
-    (* Für geschlossene Flächen ist es wichtig, daß alle Linien des Rands in
+    (* FÃ¼r geschlossene FlÃ¤chen ist es wichtig, daÃŸ alle Linien des Rands in
        der gleichen Richtung durchlaufen werden. (Die Reihenfolge wiederum ist
-       nicht wichtig.) Linienzüge, die zwei Flächen voneinander abtrennen,
-       treten daher typischerweise in einer Fläche vorwärts und in der anderen
-       rückwärts auf. Diese Funktion dreht Linienzüge in diesem Sinn um. *)
+       nicht wichtig.) LinienzÃ¼ge, die zwei FlÃ¤chen voneinander abtrennen,
+       treten daher typischerweise in einer FlÃ¤che vorwÃ¤rts und in der anderen
+       rÃ¼ckwÃ¤rts auf. Diese Funktion dreht LinienzÃ¼ge in diesem Sinn um. *)
 
   type vektording =
     | Strich of (farbe * polygon' list)
     | Dicker_Strich of (farbe * float * polygon' list)
         (* Der float ist der Stiftradius. *)
     | Flaechen of (farbe array * (polygon' * int * int option) list)
-        (* Die ints verweisen auf die Flächen beidseitig der polygone'.
-           Für den zweiten int (wenn vorhanden) wird die Richtung des
-           Polygons umgekehrt. Je Fläche muß insgeamt ein geschlossener
+        (* Die ints verweisen auf die FlÃ¤chen beidseitig der polygone'.
+           FÃ¼r den zweiten int (wenn vorhanden) wird die Richtung des
+           Polygons umgekehrt. Je FlÃ¤che muÃŸ insgeamt ein geschlossener
            Polygonzug entstehen. *)
 
   val flaeche : farbe -> polygon' list -> vektording
   val pixel_zu_dingen : farbe option -> pixelbild -> vektording list
-    (* Das zu den Vektordingen gehörende Vektorbild ist genauso pixelig
-       wie das Originalbild. Jedes Pixel erhält die Größe 1x1.
+    (* Das zu den Vektordingen gehÃ¶rende Vektorbild ist genauso pixelig
+       wie das Originalbild. Jedes Pixel erhÃ¤lt die GrÃ¶ÃŸe 1x1.
        Die gegebene Farbe, fals nicht None, wird durch das vektording
-       _nicht_ reproduziert, übermalt den Untergrund also nicht. *)
+       _nicht_ reproduziert, Ã¼bermalt den Untergrund also nicht. *)
 
   (* Bis auf Konvertierung und Dekorationen sind die zweiten Komponenten von
      Vektordingen vom Typ linie list list. Warum nicht einfach linie list?
      Damit man optimieren kann. Das setzt Kooperation des Benutzers voraus.
      Im besten Fall taucht jede linie in genau einem polygon' auf (wird genau
      einmal konvertiert; das polygon' darf mehrfach verwendet werden) und
-     dabei sind die polygone' so groß wie möglich. *)
+     dabei sind die polygone' so groÃŸ wie mÃ¶glich. *)
 
   val map_vektordinge: (linie -> linie) -> vektording list -> vektording list
   val verschiebe_dinge: float -> float -> vektording list -> vektording list
@@ -106,21 +106,21 @@ module type Malmethode = sig
 
   val erzeuge_vektorbild : vektording list -> vektorbild
   val male: vektorbild -> float -> bildchen -> bildchen
-    (* Der float ist die Pixelkantenlänge *)
+    (* Der float ist die PixelkantenlÃ¤nge *)
 
 end
 
 
 
 module Male_mit_aa : Malmethode
-  (* Diese Version behält den Linienverlauf (im Rahmen der
-     Approximationsgüte) exakt bei, wobei Pixelfarben Mischungen
+  (* Diese Version behÃ¤lt den Linienverlauf (im Rahmen der
+     ApproximationsgÃ¼te) exakt bei, wobei Pixelfarben Mischungen
      aus den Farben umliegender Objekte werden (antialiasing). *)
 
 module Male_ohne_aa : Malmethode
-  (* Diese Version ersetzt alle Linien durch Züge von Kanten zwischen
+  (* Diese Version ersetzt alle Linien durch ZÃ¼ge von Kanten zwischen
      (gerade oder diagonal) benachbarten Pixeln. Das sieht mehr wie
-     handgemacht aus und ergibt bessere Kontraste, dafür ruckeligere
-     Kantenverläufe. Die normalfarbe-Anteile der Spezialfarben werden
+     handgemacht aus und ergibt bessere Kontraste, dafÃ¼r ruckeligere
+     KantenverlÃ¤ufe. Die normalfarbe-Anteile der Spezialfarben werden
      ignoriert, da kein antialiasing stattfindet. *)
 

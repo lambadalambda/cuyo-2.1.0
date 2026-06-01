@@ -27,8 +27,8 @@ class Ort;
 class VarDefinition;
 class Str;
 
-/* Rückgabewert für getOrt(). variable_global, variable_lokal
-   und variable_fall werden außerdem verwendet:
+/* RÃ¼ckgabewert fÃ¼r getOrt(). variable_global, variable_lokal
+   und variable_fall werden auÃŸerdem verwendet:
    - beim Constructor (Variable("bla", variable_global))
    - in mDX
  */
@@ -47,12 +47,12 @@ class Str;
 class Variable {
 
 
-  /** Datei, in der diese Variablenverwendung steht (für Fehlermeldungen) */
+  /** Datei, in der diese Variablenverwendung steht (fÃ¼r Fehlermeldungen) */
   //Str mDateiName;
-  /** Zeilen-Nr, in der diese Variablenverwendung steht (für Fehlermeldungen) */
+  /** Zeilen-Nr, in der diese Variablenverwendung steht (fÃ¼r Fehlermeldungen) */
   //int mZeilenNr;
-  /* ... wird nicht mehr gebraucht. Diese Info wird vom darüberliegenden
-     Code an die Fehlermeldung gehängt. */
+  /* ... wird nicht mehr gebraucht. Diese Info wird vom darÃ¼berliegenden
+     Code an die Fehlermeldung gehÃ¤ngt. */
 
   VarDefinition * mDeklaration;
 
@@ -62,8 +62,8 @@ class Variable {
 
   
 public:
-  /** Erzeugt eine Müll-Variable. Wird verwendet, wenn es einen Fehler
-      gab (üblicherweise Variable nicht definiert). Die Müll-Variable
+  /** Erzeugt eine MÃ¼ll-Variable. Wird verwendet, wenn es einen Fehler
+      gab (Ã¼blicherweise Variable nicht definiert). Die MÃ¼ll-Variable
       versucht, Folgefehler zu vermeiden, so dass wenigstens noch fertig
       geparst werden kann. */
   Variable();

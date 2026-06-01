@@ -87,8 +87,8 @@
 #declare Augenhoehe = BlockHoehe*2/3;
 #declare Sichtweite = 5.5;
  
-#declare Groesse = array[7] {   // Die letzten zwei Einträge
-                                // sind Dummies für Boden und Himmel
+#declare Groesse = array[7] {   // Die letzten zwei EintrÃ¤ge
+                                // sind Dummies fÃ¼r Boden und Himmel
   4,4,3,3,2,0,-1
 };
 

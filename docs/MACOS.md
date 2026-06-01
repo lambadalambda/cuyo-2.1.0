@@ -50,3 +50,40 @@ src/cuyo
 ```
 
 Running from inside `data/` with `../src/cuyo` is also useful while checking asset lookup.
+
+## App Bundle
+
+Build a movable macOS app bundle after `configure`:
+
+```sh
+make app
+```
+
+This creates `Cuyo.app` in the repository root. The bundle contains:
+
+- `Contents/MacOS/cuyo`: the game executable.
+- `Contents/Resources`: level files, images, sounds, translations, and app icon.
+- `Contents/Frameworks`: non-system Homebrew dylibs copied from the linked executable and rewritten with `@executable_path` install names.
+
+The bundler ad-hoc signs copied dylibs and the final app when `codesign` is available.
+If the output path already exists, it must be an existing Cuyo app bundle; the bundler refuses to overwrite other `.app` directories.
+
+You can choose a different output path:
+
+```sh
+make app APP_BUNDLE="$HOME/Desktop/Cuyo.app"
+```
+
+After building, move or copy `Cuyo.app` to `/Applications`. The app bundle data lookup uses `Contents/Resources`, while source-tree builds still fall back to `PKGDATADIR`.
+
+Useful bundle checks:
+
+```sh
+Cuyo.app/Contents/MacOS/cuyo -h
+otool -L Cuyo.app/Contents/MacOS/cuyo
+codesign --verify --deep --strict Cuyo.app
+```
+
+For portability, `otool -L` output for the executable and copied dylibs should not contain Homebrew paths such as `/opt/homebrew` or `/usr/local`.
+
+The `-h` smoke check does not load game resources. To verify bundled data lookup, launch a copied or moved `Cuyo.app` normally and confirm that the title/menu appears.

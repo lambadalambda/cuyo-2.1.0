@@ -26,26 +26,26 @@ Modified 2001-2003,2005,2006,2011,2014 by the cuyo developers
 
 //#include "fehler.h"
 //#include "bilddatei.h"
-//#include "blopbesitzer.h" // Nur für die Verbindungskonstanten
+//#include "blopbesitzer.h" // Nur fÃ¼r die Verbindungskonstanten
 
 class Version;
 class DefKnoten;
 
 
 
-/* Zur Übergabe an Sorte() */
+/* Zur Ãœbergabe an Sorte() */
 #define verbart_nein 0
 #define verbart_selten 1
 #define verbart_ja 2
 
 
-/* Für das verbindetMitRand-Array: */
+/* FÃ¼r das verbindetMitRand-Array: */
 #define rand_links 0
 #define rand_rechts 1
 #define rand_oben 2
 #define rand_unten 3
 
-/* Konstanten für neighbours= */
+/* Konstanten fÃ¼r neighbours= */
 #define nachbarschaft_normal 0
 #define nachbarschaft_schraeg 1
 #define nachbarschaft_6 2
@@ -85,27 +85,27 @@ enum {
 /* Letzte Art, auf die man ein Blop von cual aus noch setzen darf */
 #define blopart_min_cual (-1)
 /* Blop, der nicht wirklich zu sehen ist, sondern nur die globale
-   Animation ausführt */
+   Animation ausfÃ¼hrt */
 #define blopart_global (-2)
 /* dito, aber hiervon gibt es je Spieler einen */
 #define blopart_semiglobal (-3)
 /* Informationsblops am Spielfeldrand */
 #define blopart_info (-4)
 /* Letzte Art, von der es noch wirklich eine Sorte und Blops gibt. Alles
-   andere sind nur Rückgabewerte oder so was. */
+   andere sind nur RÃ¼ckgabewerte oder so was. */
 #define blopart_min_sorte (-4)
 
-/* Rückgabewert, falls Koordinaten nach außerhalb vom Spielfeld zeigen. */
+/* RÃ¼ckgabewert, falls Koordinaten nach auÃŸerhalb vom Spielfeld zeigen. */
 #define blopart_ausserhalb (-5)
-/* Rückgabewert von getArt(), wenn es sich um einen Farbblop handelt.
-   Und Wert, den man an Sorte::Sorte() übergeben kann. */
+/* RÃ¼ckgabewert von getArt(), wenn es sich um einen Farbblop handelt.
+   Und Wert, den man an Sorte::Sorte() Ã¼bergeben kann. */
 #define blopart_farbe (-6)
 #define blopart_gras (-7)
 #define blopart_grau (-8)
 
 
 
-/* W-Verteilungen für die zufällige Sortenauswahl */
+/* W-Verteilungen fÃ¼r die zufÃ¤llige Sortenauswahl */
 
 enum {
   wv_farbe,
@@ -127,7 +127,7 @@ class Code;
 
 
 
-/** Enthält alle Informationen über eine Blopsorte; kann solche Blops malen
+/** EnthÃ¤lt alle Informationen Ã¼ber eine Blopsorte; kann solche Blops malen
   *@author Immi
   */
 
@@ -135,10 +135,10 @@ class Sorte {
 	
 
  public: 
-  /** Lädt die Sorte mit dem angegebenen Namen. Schaut auch in der
+  /** LÃ¤dt die Sorte mit dem angegebenen Namen. Schaut auch in der
       entsprechenden Gruppe von mLevelConf nach, setzt die Gruppe
-      aber danach zurück. blopart muss nur angegeben werden, damit ein
-      paar Art-abhängige Defaults richtig gesetzt werden können.
+      aber danach zurÃ¼ck. blopart muss nur angegeben werden, damit ein
+      paar Art-abhÃ¤ngige Defaults richtig gesetzt werden kÃ¶nnen.
       Throwt Fehler, wenn erfolglos. */
   Sorte(const Str & name, const Version & version, int blopart);
   
@@ -149,14 +149,14 @@ class Sorte {
   
 	
  protected:
-  /** löscht die ganzen Bilder aus dem bilddateien-Array */
+  /** lÃ¶scht die ganzen Bilder aus dem bilddateien-Array */
   void loeschBilder();
 
   /** Wird an zwei Stellen in Sorte() aufgerufen */
   void setzeDefaults(DefKnoten * quelle);
 
   /** Wird von Sorte() aufgerufen; ausgelagert, weil Sorte() langsam
-      lang und unübersichtlich wird */
+      lang und unÃ¼bersichtlich wird */
   void ladeCualEvents(const Version & version);
 
 
@@ -189,7 +189,7 @@ class Sorte {
   Bilddatei * getBilddatei(int nr) const;
 	
   
-  /* ACHTUNG! Beim Neueinfügen von Variablen, die aus der
+  /* ACHTUNG! Beim NeueinfÃ¼gen von Variablen, die aus der
    * level.descr gelesen werden, nicht vergessen, am Anfang
    * von Sorte::Sorte() defaults zu setzen! */
   
@@ -197,24 +197,24 @@ class Sorte {
   /** Der Name, unter dem in Code-Programmen auf die Sorte
       zugegriffen wird. */
   Str mName;
-  /** Was beim Konstruktor übergeben wurde */
+  /** Was beim Konstruktor Ã¼bergeben wurde */
   int mBlopart;
   /** Der Wert fuer basekind */
   int mBasekind;
-  /** Verbinden sich diese Blops auch zum Rand hin? Aufgeschlüsselt
-      nach den Rändern. (Konstanten rand_...) */
+  /** Verbinden sich diese Blops auch zum Rand hin? AufgeschlÃ¼sselt
+      nach den RÃ¤ndern. (Konstanten rand_...) */
   bool mVerbindetMitRand[4];
-  /** Was zählt als Nachbarn im Sinne einer Kette? */
+  /** Was zÃ¤hlt als Nachbarn im Sinne einer Kette? */
   int mNachbarschaft;
-  /** Wie viele Steine müssen zusammen, damit sie platzen? */
+  /** Wie viele Steine mÃ¼ssen zusammen, damit sie platzen? */
   int mPlatzAnzahl;
   /** Entstehwahrscheinlichkeiten */
   int mVerteilung[anzahl_wv];
-  /** Defaultwerte für Blops dieser Sorte. */
+  /** Defaultwerte fÃ¼r Blops dieser Sorte. */
   int * mDatenDefault;
   int * mDatenDefaultArt;
-  /** Repräsentation in startdist:
-      Zeichen(kette) für version=0, Anzahl an Versionen */
+  /** ReprÃ¤sentation in startdist:
+      Zeichen(kette) fÃ¼r version=0, Anzahl an Versionen */
   int mDistKey;
   int mVersions;
 

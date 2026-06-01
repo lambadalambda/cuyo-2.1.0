@@ -22,8 +22,8 @@ Modified 2001-2003,2005,2006,2008,2010,2011 by the cuyo developers
 #define BLOPBESITZER_H
 
 
-/* Rückgabewerte von getVerbindungen(). Achtung: Wenn diese Konstanten
-   geändert werden, muss auch Sorte::malMitVerbindungen geändert werden */
+/* RÃ¼ckgabewerte von getVerbindungen(). Achtung: Wenn diese Konstanten
+   geÃ¤ndert werden, muss auch Sorte::malMitVerbindungen geÃ¤ndert werden */
 #define verbindung_rechts 0x0004
 #define verbindung_links  0x0040
 #define verbindung_unten  0x0010
@@ -44,7 +44,7 @@ class Blop;
 class Spielfeld;
 
 /**Klasse, die Blops "besitzt" und von ihrem Besitztum
-erfahren möchte, wenn es sich verändert.
+erfahren mÃ¶chte, wenn es sich verÃ¤ndert.
   *@author Immi
   */
 
@@ -53,7 +53,7 @@ public:
   BlopBesitzer(Spielfeld * spf);
   virtual ~BlopBesitzer() {}
   /** Da BlopGitter der einzige BlopBesitzer ist, der diese Methode
-      überschreiben möchte (naja, fast), kann sie auch gleich daran
+      Ã¼berschreiben mÃ¶chte (naja, fast), kann sie auch gleich daran
       angepasst sein... */
   virtual int getBesitzVerbindungen(int /*x*/, int /*y*/) const {
     return verbindung_solo;

@@ -55,7 +55,7 @@ BildStapel::~BildStapel() {
 BildStapel & BildStapel::operator=(const BildStapel & b) {
   CASSERT(b.mMaxAnz == ld->mStapelHoehe);
   
-  /* Stapelhöhe ändert sich? Dann Speicher neu alloziieren. */
+  /* StapelhÃ¶he Ã¤ndert sich? Dann Speicher neu alloziieren. */
   if (b.mMaxAnz != mMaxAnz) {
     deepLoesch();
     mMaxAnz = b.mMaxAnz;
@@ -109,7 +109,7 @@ bool BildStapel::operator==(const BildStapel & b) const {
 
 
 /** Entfernt alle Bilder. Aufrufen, bevor
-    speichereBild() für jedes Bild aufgerufen wird. */
+    speichereBild() fÃ¼r jedes Bild aufgerufen wird. */
 void BildStapel::initStapel(int platz) {
   CASSERT(mStapel);
   mAmPlatzen = platz;
@@ -126,7 +126,7 @@ void BildStapel::speichereBild(Sorte * so, int dat, int pos, int viertel,
   if (mAnz >= mMaxAnz)
     throw iFehler("%s","Internal error: Too many pictures drawn for one single blob");
 
-  /* Gleich mal testen, ob die Werte für dat, pos und viertel ok sind. */
+  /* Gleich mal testen, ob die Werte fÃ¼r dat, pos und viertel ok sind. */
   /* Throwt, wenn dat out of range ist. */
   int maxpos = so->getBilddatei(dat)->anzBildchen();
   if (pos < 0 || pos >= maxpos)
@@ -158,16 +158,16 @@ void BildStapel::setDebugOut(int d1, int d2) {
 
 /** malt den Bildstapel. xx und yy sind in Pixeln angegeben;
     Stimmt die folgende Behauptung??
-    der Hintergrund wird vorher gelöscht. */
+    der Hintergrund wird vorher gelÃ¶scht. */
 void BildStapel::malen(int xx, int yy, bool apply_mirror /*=true*/) const {
   CASSERT(mStapel);
   /* ggf. Position senkrecht spiegeln */
   if (ld->mSpiegeln && apply_mirror) yy = gry * gric - yy - gric;
 
 
-  /* Unter gewissen Umständen (wenn nicht gemalt werden darf) wird mAnz
+  /* Unter gewissen UmstÃ¤nden (wenn nicht gemalt werden darf) wird mAnz
      auf was negatives gesetzt. Nur um diesen Sicherheitscheck machen
-     zu können. */
+     zu kÃ¶nnen. */
   CASSERT(mAnz >= 0);
 
   /* Bild-Stapel malen. */
@@ -214,7 +214,7 @@ bool BildStapel::istInitialisiert() const {
 
 
 /** Liefert true, wenn der Stapel leer ist. Wird benutzt, um
-    eine Fehlermeldung auszuspucken, wenn während eines Events
+    eine Fehlermeldung auszuspucken, wenn wÃ¤hrend eines Events
      gemalt wird. */
 bool BildStapel::istLeer() const {
   CASSERT(mStapel);
@@ -237,7 +237,7 @@ void BildStapel::print() const {
 
 
 
-/** Gibt die Zahl n aus. Wird für Debug-Output von malen()
+/** Gibt die Zahl n aus. Wird fÃ¼r Debug-Output von malen()
     benutzt. */
 void BildStapel::malDebug(int xx, int yy, int n) const {
   CASSERT(mStapel);

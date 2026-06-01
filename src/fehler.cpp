@@ -19,8 +19,8 @@ Modified 2002,2003,2006,2010,2011 by the cuyo developers
  ***************************************************************************/
 
 
-/* Auf 1 setzen, wenn man mit gdb arbeitet und "backtrace" machen können
-   möchte, wenn ein Fehler gethrowt wird. */
+/* Auf 1 setzen, wenn man mit gdb arbeitet und "backtrace" machen kÃ¶nnen
+   mÃ¶chte, wenn ein Fehler gethrowt wird. */
 #define BEI_FEHLER_NACH_GDB 0
 
 
@@ -37,9 +37,9 @@ Modified 2002,2003,2006,2010,2011 by the cuyo developers
 
 
 /** Erzeugt einen Fehler, bei dem der Text noch nicht gesetzt ist.
-    Ist nur für iFehler() gedacht. */
+    Ist nur fÃ¼r iFehler() gedacht. */
 Fehler::Fehler(): mIntern(false), mMitZeile(false) {
-  /* Wenn der Fehler während einer Gleichzeit passiert, soll letztere
+  /* Wenn der Fehler wÃ¤hrend einer Gleichzeit passiert, soll letztere
      abgebrochen werden. */
   Blop::abbruchGleichzeitig();
 #if BEI_FEHLER_NACH_GDB
@@ -55,7 +55,7 @@ Fehler::Fehler(Str text) : mIntern(false), mText(text), mMitZeile(false)
 Fehler::Fehler(const char * fmt, ...):
   mIntern(false), mMitZeile(false)
 {
-  /* Wenn der Fehler während einer Gleichzeit passiert, soll letztere
+  /* Wenn der Fehler wÃ¤hrend einer Gleichzeit passiert, soll letztere
      abgebrochen werden. */
   Blop::abbruchGleichzeitig();
   
@@ -98,16 +98,16 @@ Fehler iFehler(const char * fmt, ...) {
 }
 
 
-/** Liefert true, wenn dieser Fehler gerne eine Log-Datei schicken würde,
+/** Liefert true, wenn dieser Fehler gerne eine Log-Datei schicken wÃ¼rde,
     d. h. wenn es ein interner Fehler ist oder - bei nicht internen
-    Fehlern - wenn _keine_ ld-Datei an Cuyo übergeben wurde. */
+    Fehlern - wenn _keine_ ld-Datei an Cuyo Ã¼bergeben wurde. */
 bool Fehler::getSendLog() const {
   return mIntern || !gDateiUebergeben;
 }
 
 
 
-/** True, wenn ggf. "please send log" angehängt werden soll. GGf heißt:
+/** True, wenn ggf. "please send log" angehÃ¤ngt werden soll. GGf heiÃŸt:
     Wenn getSendLog() true liefert. */
 Str Fehler::getText(bool mitLog /*= false*/) const {
   if (getSendLog() && mitLog)

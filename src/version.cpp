@@ -75,9 +75,9 @@ Dimension Version::gSchwierig = Dimension();
 
 
 /*
-   ausschoepfend sollte man möglichst wenig verwenden,
-   da später ständig eine vollständige Suche
-   über den davon aufgespannten Raum stattfindet.
+   ausschoepfend sollte man mÃ¶glichst wenig verwenden,
+   da spÃ¤ter stÃ¤ndig eine vollstÃ¤ndige Suche
+   Ã¼ber den davon aufgespannten Raum stattfindet.
 
    ausschliessend ist davon nicht betroffen.
    Also im Zweifelsfall immer eine Default-Version erfinden.
@@ -134,7 +134,7 @@ set<Str> differenz(const set<Str> & s1,const set<Str> & s2) {
 }
 
 bool legal(const set<Str> & s) {
-  /* Vorbedingung: s enthält "" nicht. */
+  /* Vorbedingung: s enthÃ¤lt "" nicht. */
 
   set<set<Str> >::const_iterator i = Version::gAusschliessend.begin(),
                                       e = Version::gAusschliessend.end();
@@ -186,11 +186,11 @@ set<set<Str> > stringset2AusCharstern3
 }
 
 
-/* Testet, ob version, erweitert um alle Werte für alle Dimensionen,
-   die ab (einschließlich) iausschoepfend (was ein Iterator in
-   gAusschoepfend ist) kommen, unterstützt wird.
+/* Testet, ob version, erweitert um alle Werte fÃ¼r alle Dimensionen,
+   die ab (einschlieÃŸlich) iausschoepfend (was ein Iterator in
+   gAusschoepfend ist) kommen, unterstÃ¼tzt wird.
    schluessel ist der Name der versionierten Definition,
-   für die Fehlermeldung, die ausgegeben wird, wenn eine Erweiterung fehlt. */
+   fÃ¼r die Fehlermeldung, die ausgegeben wird, wenn eine Erweiterung fehlt. */
 void testeAusschoepfend(const Str & schluessel,
 			const set<set<Str> > & versionen,
 			set<Str> & version,
@@ -220,12 +220,12 @@ void testeAusschoepfend(const Str & schluessel,
 }
 
 
-/* Wie testeAusschoepfend(), aber statt Fehlermeldung wird false zurückgegeben,
-   wenn eine Version fehlt. Außerdem werden nur Erweiterungen betrachtet,
-   die mit version verträglich sind, und die echte Erweiterungen von
+/* Wie testeAusschoepfend(), aber statt Fehlermeldung wird false zurÃ¼ckgegeben,
+   wenn eine Version fehlt. AuÃŸerdem werden nur Erweiterungen betrachtet,
+   die mit version vertrÃ¤glich sind, und die echte Erweiterungen von
    basisversion sind.
    Anwendung: eine Version ist redundant, wenn sie ohnehin nie genommen
-   würde, weil jede echte Erweiterung direkt unterstützt wird. */
+   wÃ¼rde, weil jede echte Erweiterung direkt unterstÃ¼tzt wird. */
 bool testeAusschoepfendRedundant(const set<Str> & basisversion,
 				 const set<set<Str> > & versionen,
 				 set<Str> & version,
@@ -332,8 +332,8 @@ Str Version::toString() const {
 
 Str Version::extractMerkmal(int dim, const Str & def) {
   Str ret;
-  /* Weil mMerkmale sowieso "" nicht enthält,
-     braucht es uns auch nicht zu kümmern,
+  /* Weil mMerkmale sowieso "" nicht enthÃ¤lt,
+     braucht es uns auch nicht zu kÃ¼mmern,
      wenn es in auspraegungen vorkommt. */
   set<Str> merkmale = durchschnitt(mMerkmale,auspraegungen(dim));
   switch (merkmale.size()) {
@@ -523,7 +523,7 @@ void* VersionMapIntern::BestapproximierendeIntern
     return 0;
   }
 
-  /* Erstmal einen suchen, der überhaupt passt. */
+  /* Erstmal einen suchen, der Ã¼berhaupt passt. */
   map<Version,void*>::const_iterator i = versionen->second.begin(),
                                      e = versionen->second.end();
   while (i==e ? false : !version.speziellerAls(i->first))
@@ -555,14 +555,14 @@ void VersionMapIntern::assertWohlgeformt(const Str & schluessel,
     return;
   }
 
-  /* Schonmal den Prüfstempel verteilen, vielleicht vergessen wir's sonst.
-     Insbesondere, wenn die Prüfung nicht bestanden wird (Der Stempel sagt
-     nicht "bestanden", sondern wirklich nur "geprüft".). */
+  /* Schonmal den PrÃ¼fstempel verteilen, vielleicht vergessen wir's sonst.
+     Insbesondere, wenn die PrÃ¼fung nicht bestanden wird (Der Stempel sagt
+     nicht "bestanden", sondern wirklich nur "geprÃ¼ft".). */
   mGeprueft.insert(schluessel);
 
 
-  /* Jetzt Ballast abwerfen, damit es übersichtlicher wird.
-     Dabei testen wir gleich auf Legalität. */
+  /* Jetzt Ballast abwerfen, damit es Ã¼bersichtlicher wird.
+     Dabei testen wir gleich auf LegalitÃ¤t. */
   set<set<Str> > versionen = set<set<Str> >();
   if (enthaelt(schluessel)) {
     map<Str,map<Version,void*> >::const_iterator i0
@@ -609,7 +609,7 @@ void VersionMapIntern::assertWohlgeformt(const Str & schluessel,
 		   schluessel.data(), setToString(version).data());
   }
 
-  /* Und schließlich der Test, ob auch alle vorhanden sind. */
+  /* Und schlieÃŸlich der Test, ob auch alle vorhanden sind. */
   if (defaultVorhanden)
     versionen.insert(set<Str>());
   testeAusschoepfend(schluessel, versionen, leer,

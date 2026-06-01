@@ -35,7 +35,7 @@ type rgb_farbe = Rgb.t
 type rgba_farbe = Vektor(Vier).t
 
 type farbe = Farbe.t
-  (* rot, grün, blau, durchsichtig, Hintergrund *)
+  (* rot, grÃ¼n, blau, durchsichtig, Hintergrund *)
 
 module Von_rgb = Laenger(Drei)(Kanaele)
 module Von_rgba = Laenger(Vier)(Kanaele)
@@ -202,7 +202,7 @@ let reduziere_farben1 palette verteilung zielanzahl =
 	  (fun (i1,x1) -> fun (i2,x2) -> Pervasives.compare x1 x2)
 	  projiziert;
         let anz1,teil1,anz2,teil2 = spalte verteilung anzahl projiziert  in
-	(* Berechnung in float, weil es 32Bit-ints schon mal sprengen könnte *)
+	(* Berechnung in float, weil es 32Bit-ints schon mal sprengen kÃ¶nnte *)
 	let anz1f,anzahlf,zielanzahlf =
 	  float_of_int anz1,
 	  float_of_int anzahl,
@@ -231,7 +231,7 @@ let reduziere_farben1 palette verteilung zielanzahl =
 
 
 
-(* Einige Dinge für Farbquader - dargestellt durch Kanalweise minimale und
+(* Einige Dinge fÃ¼r Farbquader - dargestellt durch Kanalweise minimale und
    maximale Farbe im Quader. *)
 
 let min2 f1 f2 = Farbe.aus_funktion
@@ -243,8 +243,8 @@ let max2 f1 f2 = Farbe.aus_funktion
   (fun j -> max (Farbe.koord f1 j) (Farbe.koord f2 j))
 
 let minquaderabstand2 f min max =
-    (* Der kleinstmögliche Abstand von f zu einer Farbe im Quader.
-       (Abstand heißt, wie hier überall, euklidischer Abstand im Quadrat.) *)
+    (* Der kleinstmÃ¶gliche Abstand von f zu einer Farbe im Quader.
+       (Abstand heiÃŸt, wie hier Ã¼berall, euklidischer Abstand im Quadrat.) *)
   let rec summe bisher j = if j<0
     then bisher
     else
@@ -254,8 +254,8 @@ let minquaderabstand2 f min max =
   summe 0.0 (Kanaele.n-1)
 
 let maxquaderabstand2 f min max =
-    (* Der größtmögliche Abstand von f zu einer Farbe im Quader.
-       (Abstand heißt, wie hier überall, euklidischer Abstand im Quadrat.) *)
+    (* Der grÃ¶ÃŸtmÃ¶gliche Abstand von f zu einer Farbe im Quader.
+       (Abstand heiÃŸt, wie hier Ã¼berall, euklidischer Abstand im Quadrat.) *)
   let rec summe bisher j = if j<0
     then bisher
     else
@@ -277,7 +277,7 @@ let maxabstand2_quader (min,max) (min',max') =
 
 
 let minimum kleiner f n =
-    (* Gibt (i,f i) für das i aus, das (f i) in {0,...,n-1} minimiert. *)
+    (* Gibt (i,f i) fÃ¼r das i aus, das (f i) in {0,...,n-1} minimiert. *)
   let rec suche i im ym = if i=0
     then im,ym
     else
@@ -289,20 +289,20 @@ let minimum kleiner f n =
 
 
 type 'a farb_baum =
-  (* Binärer Suchbaum für Farben.
+  (* BinÃ¤rer Suchbaum fÃ¼r Farben.
      Gespeichert werden nur Indices in eine Palette, nicht die Farben selbst.
      'a ist Zusatzinformation.
-     Zusatzinformationen sind später:
+     Zusatzinformationen sind spÃ¤ter:
      - unit oder
      - int ref.
-       Damit wird gezählt, wieviele bereits gewählte Farben der Baum enthält.
+       Damit wird gezÃ¤hlt, wieviele bereits gewÃ¤hlte Farben der Baum enthÃ¤lt.
    *)
   | Blatt of int * 'a
   | Knoten of int * float * farbe * farbe * 'a farb_baum * 'a farb_baum * 'a
     (* Spaltdimension, Schwellenwert, min, max, Kinder, Zusatzinfo.
        Das erste Kind bekommt alle Farben, deren Koordinate in der
        Spaltdimension kleiner als die Schwelle ist.
-       min und max sind so, daß sie den gleichen Quader aufspannen,
+       min und max sind so, daÃŸ sie den gleichen Quader aufspannen,
        wie alle enthaltenen Farben. *)
 
 type farbindex = unit farb_baum
@@ -323,7 +323,7 @@ let spalt min max =
 
 let rec verteile palette (teil : int array) (a : unit -> 'a) =
     (* Erzeugt einen 'a farb_baum, der genau die durch teil
-       indizierten Farben enthält.
+       indizierten Farben enthÃ¤lt.
        Mehrfach vorkommende Farben sind im Baum nur einfach vertreten. *)
   let n = Array.length teil  in
   if n=1
@@ -349,7 +349,7 @@ let rec verteile palette (teil : int array) (a : unit -> 'a) =
       else
         let lteil = Array.make links 0  in
         let rteil = Array.make (n-links) 0  in
-          (* Die Argumente für den rekursiven Aufruf; jetzt müssen sie erst
+          (* Die Argumente fÃ¼r den rekursiven Aufruf; jetzt mÃ¼ssen sie erst
 	     noch richtig initialisiert werden. *)
         ignore (Array.fold_left
           (fun (il,ir) -> fun i -> if Farbe.koord palette.(i) dim < schwelle
@@ -402,7 +402,7 @@ let plaette palette baum n =
   let raus = Array.make n schwarz  in
     (* Wird gleich noch richtig initialisiert. *)
   let rec schreite ir teil = match teil  with
-    (* Geht durch den Baum durch; ir ist der nächst Index in raus. *)
+    (* Geht durch den Baum durch; ir ist der nÃ¤chst Index in raus. *)
   | Blatt (i,a) -> (raus.(ir) <- palette.(i); ir+1)
   | Knoten (dim, schwelle, min, max, lteil, rteil, a) ->
     schreite (schreite ir lteil) rteil  in
@@ -423,7 +423,7 @@ let rec maxabstand palette f ib db baum = match baum  with
   if maxquaderabstand2 f min max < db
     then ib,db
     else if Farbe.koord f dim < schwelle
-        (* Wir suchen zuerst in der entfernteren Hälfte. *)
+        (* Wir suchen zuerst in der entfernteren HÃ¤lfte. *)
       then
         let ib',db' = maxabstand palette f ib db rbaum  in
         maxabstand palette f ib' db' lbaum
@@ -433,7 +433,7 @@ let rec maxabstand palette f ib db baum = match baum  with
 
 
 let rec maxabstand_paar palette baum1 baum2 i1b i2b db = match baum1  with
-    (* In den Bäumen werden die Farben gesucht, die voneinander am weitesten
+    (* In den BÃ¤umen werden die Farben gesucht, die voneinander am weitesten
        entfernt sind. Es soll je Baum eine Farbe sein.
        Von ihnen werden Nummern und Abstand ausgegeben.
        Dabei ist (i1b,i2b,db) ein bereits bekannter Kandidat. *)
@@ -453,8 +453,8 @@ let rec maxabstand_paar palette baum1 baum2 i1b i2b db = match baum1  with
           then
             let i1b',i2b',db' =
               maxabstand_paar palette baum2 lbaum i1b i2b db  in
-	        (* Bei all diesen Aufrufen ist es wichtig, daß baum1 und baum2
-		   vertauscht werden, da die Fallunterscheidung oben nur für
+	        (* Bei all diesen Aufrufen ist es wichtig, daÃŸ baum1 und baum2
+		   vertauscht werden, da die Fallunterscheidung oben nur fÃ¼r
 		   baum1 gemacht wird. *)
             maxabstand_paar palette baum2 rbaum i1b' i2b' db'
           else
@@ -463,7 +463,7 @@ let rec maxabstand_paar palette baum1 baum2 i1b i2b db = match baum1  with
             maxabstand_paar palette baum2 lbaum i1b' i2b' db'
 
 let rec maxabstand_paar' palette baum i1b i2b db = match baum  with
-    (* Wie maxabstand_paar, nur daß baum1=baum2. *)
+    (* Wie maxabstand_paar, nur daÃŸ baum1=baum2. *)
   | Blatt (i,a) -> i1b,i2b,db
   | Knoten (dim,schwelle,min,max,lbaum,rbaum,a) ->
     if durchmesser2 min max <= db
@@ -490,7 +490,7 @@ let max_abstand_paar palette baum =
 
 let rec zaehle farbe baum = match baum  with
     (* Geht von einem (int * bool) ref farb_baum aus und teilt ihm mit,
-       daß eine neue Farbe aufgenommen wurde. Entsprechend wird die
+       daÃŸ eine neue Farbe aufgenommen wurde. Entsprechend wird die
        Zusatzinformation angepasst. *)
   | Blatt (i,drin) -> drin := !drin+1
   | Knoten (dim, schwelle, min, max, lteil, rteil, drin) ->
@@ -501,12 +501,12 @@ let rec zaehle farbe baum = match baum  with
 
 
 let dmax = float_of_int (Kanaele.n + 1)
-  (* Sollte größer als jedes Abstandsquadrat sein.
-     Hier geht die Annahme ein, daß Werte von Farbkanälen
+  (* Sollte grÃ¶ÃŸer als jedes Abstandsquadrat sein.
+     Hier geht die Annahme ein, daÃŸ Werte von FarbkanÃ¤len
      zwischen 0 und 1 liegen. *)
 
 let rec minabstand palette f ib db baum = match baum  with
-    (* Im Baum wird die Farbe gesucht, die f am nächsten ist.
+    (* Im Baum wird die Farbe gesucht, die f am nÃ¤chsten ist.
        Von ihr wird Nummer und Abstand zu f ausgegeben.
        Dabei ist (ib,db) ein bereits bekannter Kandidat. *)
 | Blatt (i,a) ->
@@ -518,7 +518,7 @@ let rec minabstand palette f ib db baum = match baum  with
   if minquaderabstand2 f min max >= db
     then ib,db
     else if Farbe.koord f dim < schwelle
-        (* Wir suchen zuerst in der näheren Hälfte. *)
+        (* Wir suchen zuerst in der nÃ¤heren HÃ¤lfte. *)
       then
         let ib',db' = minabstand palette f ib db lbaum  in
         minabstand palette f ib' db' rbaum

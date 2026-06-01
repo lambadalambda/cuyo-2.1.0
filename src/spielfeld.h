@@ -36,13 +36,13 @@ Modified 2001-2007,2010,2011,2014 by the cuyo developers
 
 #define graue_bei_kettenreaktion 5 // (grx - 1) // (grz - minflopp)
 
-/* gibt an, um wie viele Pixel pro Zeitschritt sich alles beim Reihe-Rübergeben
+/* gibt an, um wie viele Pixel pro Zeitschritt sich alles beim Reihe-RÃ¼bergeben
    verschiebt; sollte Teiler von gric sein */
 #define reihe_rueber_senkrecht_pixel 8
 
 
 
-/* Für das Grafik-Update-System... */
+/* FÃ¼r das Grafik-Update-System... */
 #define ebene_hintergrund 0
 #define ebene_blops 2
 #define ebene_fall 3
@@ -50,7 +50,7 @@ Modified 2001-2007,2010,2011,2014 by the cuyo developers
 
 
 
-/* Rückgabewerte für getFallModus(); wird vom KIPlayer benötigt. */
+/* RÃ¼ckgabewerte fÃ¼r getFallModus(); wird vom KIPlayer benÃ¶tigt. */
 #define fallmodus_keins 0
 #define fallmodus_neu 1
 #define fallmodus_unterwegs 2
@@ -79,50 +79,50 @@ public:
   /** sollte nur aufgerufen werden, wenn papa->spielLaeuft() false
       liefert; liefert
       true, wenn alle Spiel-Stop-Animationen fertig sind; liefert
-      übrigens auch true,
+      Ã¼brigens auch true,
       wenn dieser Spieler gar nicht mitspielt */
   bool bereitZumStoppen();
-  /** Lässt den Hetzrand schnell runterkommen (für die
+  /** LÃ¤sst den Hetzrand schnell runterkommen (fÃ¼r die
       Zeitbonus-Animation). Liefert true, wenn fertig. */
   bool bonusSchritt();
   /** Liefert true, wenn grade ein Fallendes unterwegs ist.
-      Wird vom KIPlayer benötigt */
+      Wird vom KIPlayer benÃ¶tigt */
   int getFallModus() const;
-  /** Liefert einen Pointer auf das Blopgitter zurück. */
+  /** Liefert einen Pointer auf das Blopgitter zurÃ¼ck. */
   BlopGitter * getDatenPtr();
-  /** Liefert einen Pointer auf die fallendne Blops zurück.
+  /** Liefert einen Pointer auf die fallendne Blops zurÃ¼ck.
       Wird von KIPlayer einmal am Anfang aufgerufen
       und von ort_absolut::finde(). */
   const Blop * getFall(int which = 0) const;
   Blop * getFall(int which = 0);
   int getFallAnz() const;
   /** Ersetzt das Fall durch ein neues, das wieder von ganz oben startet.
-      Aber nur, wenn noch beide Hälften dran sind. */
+      Aber nur, wenn noch beide HÃ¤lften dran sind. */
   void resetFall();
   Blop & getSemiglobal();
-  /** Liefert die Pos. zurück, an der neue Dinge oben
+  /** Liefert die Pos. zurÃ¼ck, an der neue Dinge oben
       auftauchen. */
   int getHetzrandYAuftauch() const;
-  /** Liefert die Pos. zurück, bis wohin noch Dinge liegen
-      dürfen, ohne dass man tot ist. */
+  /** Liefert die Pos. zurÃ¼ck, bis wohin noch Dinge liegen
+      dÃ¼rfen, ohne dass man tot ist. */
   int getHetzrandYErlaubt() const;
-  /** Liefert die Pos. vom Hetzrand in Pixeln zurück. Wird
+  /** Liefert die Pos. vom Hetzrand in Pixeln zurÃ¼ck. Wird
       vom Fall gebraucht. */
   int getHetzrandYPix() const ;
-  /** Ändert die Höhe vom Hetzrand auf y (in Pixeln). */
+  /** Ã„ndert die HÃ¶he vom Hetzrand auf y (in Pixeln). */
   void setHetzrandYPix(int y);
-  /** Liefert die (rüberreihenbedingte) Hochverschiebung
-      des gesamten Spielfelds. Wird vom Fall benötigt (um
+  /** Liefert die (rÃ¼berreihenbedingte) Hochverschiebung
+      des gesamten Spielfelds. Wird vom Fall benÃ¶tigt (um
       seine Koordinaten in Feldern zu berechnen). */
   int getHochVerschiebung() const;
-  /** Liefert die Koordinaten eines Felds in Pixeln zurück (ungespiegelt) */
+  /** Liefert die Koordinaten eines Felds in Pixeln zurÃ¼ck (ungespiegelt) */
   void getFeldKoord(int x, int y, int & xx, int & yy) const;
 
-  /** Zeigt t groß an. (Oder weniger groß.) */
+  /** Zeigt t groÃŸ an. (Oder weniger groÃŸ.) */
   void setText(const Str & t, bool kleine_schrift = false,
 	       int x0 = 0, int x1 = gric*grx);
-  
-  /** Für während des Spiels: Setzt einen Text, der ein paar mal
+
+  /** FÃ¼r wÃ¤hrend des Spiels: Setzt einen Text, der ein paar mal
       aufblinkt. */
   void setMessage(Str mess);
 
@@ -130,16 +130,16 @@ public:
   void setUpdateRect(int x, int y, int w, int h);
   /** Setzt alles auf upzudaten. */
   void setUpdateAlles();
-  /** Setzt das nächste Fall auf upzudaten... und die Infblops */
+  /** Setzt das nÃ¤chste Fall auf upzudaten... und die Infblops */
   void setUpdateNaechstesFall();
 
   /** Hauptmalroutine: Malt alles, was sich geaendert hat, neu */
   void malUpdateAlles();
-  /** Malt (falls noetig) das nächste Fall neu... und die Infoblops */
+  /** Malt (falls noetig) das nÃ¤chste Fall neu... und die Infoblops */
   void malUpdateNaechstesFall();
 
   int getZeit() const;
-  
+
   /** Liefert true, wenn diese Spalte um gric/2 verschoben ist (wegen Hex-Modus) */
   bool getHexShift(int x) const;
  protected:
@@ -152,59 +152,59 @@ public:
   /** Wenn der Level gespiegelt ist, wird auch das Rechteck gespiegelt. */
   void spiegelRect(SDL_Rect & r);
 
-  /** liefert die Höhe vom höchsten Türmchen */
+  /** liefert die HÃ¶he vom hÃ¶chsten TÃ¼rmchen */
   int getHoehe();
-  /** berechnet, ob und welche Blops platzen müssen. Außerdem
-      werden den Blops die Kettengrößen mitgeteilt, und Graue
+  /** berechnet, ob und welche Blops platzen mÃ¼ssen. AuÃŸerdem
+      werden den Blops die KettengrÃ¶ÃŸen mitgeteilt, und Graue
       und Punkte verteilt */
   bool calcFlopp();
   /** sucht die Zusammenhangskomponente von x, y mit Farbe n.
       Setzt in flopp[][] an den entspr. Stellen das Bit w.
       Aufruf mit w = 1 um rauszufinden, ob genug gleichfarbige beisammen sind;
-      liefert Anzahl der gleichfarbigen zurück;
+      liefert Anzahl der gleichfarbigen zurÃ¼ck;
       Danach Aufruf mit w = 2 und richtigem anz-Wert, um den Blops ihre neue
-      Kettengröße mitzuteilen.
-      Liefert Anzahl der Punkte zurück, die's dafür gibt (wenn Blops platzen).
-      Nur wenn platzen = true ist, wird platzen durchgeführt.
+      KettengrÃ¶ÃŸe mitzuteilen.
+      Liefert Anzahl der Punkte zurÃ¼ck, die's dafÃ¼r gibt (wenn Blops platzen).
+      Nur wenn platzen = true ist, wird platzen durchgefÃ¼hrt.
       Sonst bekommen die
-      Blops nur ihre Kettengröße mitgeteilt.
-      @return Je nach w Größe der Zshgskomp. oder Anz. d. Punkte */
+      Blops nur ihre KettengrÃ¶ÃŸe mitgeteilt.
+      @return Je nach w GrÃ¶ÃŸe der Zshgskomp. oder Anz. d. Punkte */
   int calcFloppRec(int flopp[grx][gry], int x, int y,
 		   int n, int w, bool platzen = false,
 		   bool ist_kettenreaktion = false, int anz = 0);
   /** verschiebt einen Blop (auch wenn er explodiert oder sonstwie
       grad animiert ist). Was dort hin soll, von wo der Blop weg ist
-      (z. B. blopart_wirklich_keins) kann übergeben werden. */
+      (z. B. blopart_wirklich_keins) kann Ã¼bergeben werden. */
   void verschiebBlop(int x1, int y1, int x2, int y2,
 		     int bg_sorte = blopart_keins);
-  /** Lässt in der Luft hängende Blops ein Stück runterfallen.
-      Liefert zurück, ob sich nichts bewegt hat, nur unten oder auch
-      oben. Bei auchGraue = true, kommen auch Graue, die ganz über
-      dem Spielfeld hängen. */
+  /** LÃ¤sst in der Luft hÃ¤ngende Blops ein StÃ¼ck runterfallen.
+      Liefert zurÃ¼ck, ob sich nichts bewegt hat, nur unten oder auch
+      oben. Bei auchGraue = true, kommen auch Graue, die ganz Ã¼ber
+      dem Spielfeld hÃ¤ngen. */
   int rutschNach(bool auchGraue);
   public:
-  /** Kümmert sich um hin- und hergeben von Reihen. */
+  /** KÃ¼mmert sich um hin- und hergeben von Reihen. */
   void rueberReihenSchritt();
   protected:
-  /** Prüft, ob ein Reihenbekommen sinnvoll wäre und initiiert es ggf.
-      (Unterhält sich auch mit dem anderen Spieler). Liefert true,
-      wenn es jetzt grad nicht möglich war, eine Reihe zu bekommen,
-      aber nur weil der andere Spieler noch damit beschäftigt war,
+  /** PrÃ¼ft, ob ein Reihenbekommen sinnvoll wÃ¤re und initiiert es ggf.
+      (UnterhÃ¤lt sich auch mit dem anderen Spieler). Liefert true,
+      wenn es jetzt grad nicht mÃ¶glich war, eine Reihe zu bekommen,
+      aber nur weil der andere Spieler noch damit beschÃ¤ftigt war,
       von einer vorigen Reihe sein Spielfeld runterzuschieben. Unter
-      manchen Umständen wird dann später nochmal probiert, eine
+      manchen UmstÃ¤nden wird dann spÃ¤ter nochmal probiert, eine
       Reihe zu bekommen. */
   bool bekommVielleichtReihe();
 
 
   /***** Variablen, die die ganze Zeit konstant sind *****/
-  
-	
+
+
   /** true, wenn rechter von den beiden Spielern */
   bool mRechterSpieler;
 
-  /***** Variablen, die sich häufig ändern *****/
+  /***** Variablen, die sich hÃ¤ufig Ã¤ndern *****/
 
-  /** Text, der grade angezeigt wird (falls das Spiel nicht läuft) */
+  /** Text, der grade angezeigt wird (falls das Spiel nicht lÃ¤uft) */
   FontStr mText;
   /** True, wenn die Schrift von mText klein sein soll. */
   bool mTextKlein;
@@ -212,9 +212,9 @@ public:
   int mTextX0,mTextX1;
   /** Text, der grade blinkt */
   Str mMessageText;
-  /** Blink-Zeitzähler. */
+  /** Blink-ZeitzÃ¤hler. */
   int mMessageZeit;
-		
+
   /** _die_ Spielfelddaten */
   BlopGitter mDaten;
   /** Alle Fall-Daten (Pointer, damit "mFall = mNaechsterFall" keine Daten rumschieben muss) */
@@ -227,10 +227,10 @@ public:
   bool mInfoBlopActive[infoblop_anz];
   /** Zeit innerhalb des Levels */
   int mZeit;
-  /** Höhe in Pixeln vom Rand, der mit der Zeit runterkommt,
+  /** HÃ¶he in Pixeln vom Rand, der mit der Zeit runterkommt,
       damit der Level nicht so ewig geht */
   int mHetzrandYPix;
-  /** Höhe in Feldern vom Rand */
+  /** HÃ¶he in Feldern vom Rand */
   int mHetzrandY;
   /** True, wenn das Fall grade frisch aufgetaucht ist. Der KI-Player will
       das wissen. */
@@ -242,7 +242,7 @@ public:
   /** True, wenn wir so lange probieren, eine Reihe zu bekommen, bis
       der andere Spieler sagt, dass wir wirklich keine bekommen. */
   bool mWillHartnaeckigReihe;
-  /** Aktuelle Pos. der Reihe beim Rüberrutschen. */
+  /** Aktuelle Pos. der Reihe beim RÃ¼berrutschen. */
   int mRestRueberReihe;
   /** true, wenn grade schon was geplatzt ist.
       Wird auf false gesetzt, wenn ein fallendes aufkommt und auf true, wenn
@@ -251,13 +251,13 @@ public:
   /** Anzahl der Grauen, die darauf warten, runterzukommen */
   int mGrauAnz;
   int mGrasAnz;
-  /** != 0 während des Reihen hin und hergebens. Um so viele Pixel ist das
+  /** != 0 wÃ¤hrend des Reihen hin und hergebens. Um so viele Pixel ist das
       gesamte Spielfeld nach oben verschoben. */
   int mHochVerschiebung;
 
 
   /* Die folgenden Variablen geben an, was von malUpdate() neu gemalt werden
-     soll. Sie sollten nur von setUpdateRect() u.ae. geändert werden. */
+     soll. Sie sollten nur von setUpdateRect() u.ae. geÃ¤ndert werden. */
   bool mUpdateBlop[grx][gry + 2];  // welche einzelnen Blops neu malen (inkl. Hexmodus-Unterrand)
   bool mUpdateAlles;   // true heisst: alles neu malen
   bool mUpdateNaechstesFall;
@@ -267,63 +267,63 @@ public:
      an Position x,y verbinden wuerde.
      Wird von createStartDist() verwendet. */
   int blopVerbindungen(const Blop & b, int x, int y);
- 
+
   /* Startdist aus Leveldaten auslesen und ins Spielfeld schreiben */
   void createStartDist();
-	
+
  public:
   /** Schaltet die Spielfeld-Anzeige aus, damit "Loading level"
       angezeigt werden kann... */
   void ladeLevelModus();
-  /** Initialisiert alles für's Spiel. Schaltet die Spielfeldanzeige an.
-      Muss in einer Gleichzeit aufgerufen werden, für die init-Events. 
+  /** Initialisiert alles fÃ¼r's Spiel. Schaltet die Spielfeldanzeige an.
+      Muss in einer Gleichzeit aufgerufen werden, fÃ¼r die init-Events.
       Danach muss noch einmal animiere() aufgerufen werden, damit alle
       Blops wissen, wie sie aussehen, und damit die Grafik gemalt wird. */
   void startLevel();
   /** Spiel abbrechen (sofort, ohne Animation; oder die
       Animation ist schon vorbei). */
   void stopLevel();
-  
-  
+
+
   /***** Funktionen, die einmal pro Spielschritt aufgerufen werden *****/
 
-  /** Um Fall kümmern. (Aber nicht darum, neues Fall zu erzeugen). */
+  /** Um Fall kÃ¼mmern. (Aber nicht darum, neues Fall zu erzeugen). */
   void fallSchritt();
-  
-  /** kümmert sich ggf. um blinkendes Message */
+
+  /** kÃ¼mmert sich ggf. um blinkendes Message */
   void blinkeMessage();
-  
-  /** Sorgt dafür, dass bei Spielende bei geeigneter Gelegenheit auch in diesem
+
+  /** Sorgt dafÃ¼r, dass bei Spielende bei geeigneter Gelegenheit auch in diesem
       Spielfeld das Spiel beendet wird */
   void testeSpielende();
 
   /** Bewegt den Hetzrand eins nach unten. Testet auch, ob dabei
-      was überdeckt wird. */
+      was Ã¼berdeckt wird. */
   void bewegeHetzrand();
-  
-  /** Sendet sich selbst (ggf.) zufällige Graue */
+
+  /** Sendet sich selbst (ggf.) zufÃ¤llige Graue */
   void zufallsGraue();
- 
-  /** Zusammenhangskomponenten bestimmen und ggf. Explosionen auslösen */
+
+  /** Zusammenhangskomponenten bestimmen und ggf. Explosionen auslÃ¶sen */
   void testeFlopp();
- 
+
   /** Ein Schritt vom Spiel.
       Animationen wird *nicht* gemacht. Dazu muss animiere() aufgerufen werden.
       (Weil alle Animationen innerhalb einer eigenen Gleichzeit
       stattfinden sollen.)
       spielSchritt() sollte innerhalb einer Gleichzeit aufgerufen
-      werden für evtl. auftretende Events. */
+      werden fÃ¼r evtl. auftretende Events. */
   void spielSchritt();
-  /** Führt alle Animationen durch.
+  /** FÃ¼hrt alle Animationen durch.
       Sollte innerhalb einer Gleichzeit aufgerufen werden.
-      ZÃ¤hlt auch die Gras-Blobs neu durch. */
+      ZÃƒÂ¤hlt auch die Gras-Blobs neu durch. */
   void animiere();
-  
-  
-  
-  
-  
-  /** Führt eine der nachfolgenden Tasten-Routinen aus.
+
+
+
+
+
+  /** FÃ¼hrt eine der nachfolgenden Tasten-Routinen aus.
       (t = taste_*). */
   void taste(int t);
   /** Bewegt das Fall eins nach links */
@@ -332,7 +332,7 @@ public:
   void tasteRechts();
   /** Dreht das Fall */
   void tasteDreh();
-  /** Ändert die Fallgeschwindigkeit vom Fall */
+  /** Ã„ndert die Fallgeschwindigkeit vom Fall */
   void tasteFall();
 
  public:
@@ -341,12 +341,12 @@ public:
   void empfangeGraue(int g);
   int getGrauAnz() const;
   int getGrasAnz() const;
-  /** liefert zurück, ob wir dem anderen
-      Spieler eine Reihe geben (er hat Höhe h); Antwort ist
+  /** liefert zurÃ¼ck, ob wir dem anderen
+      Spieler eine Reihe geben (er hat HÃ¶he h); Antwort ist
       eine der Konstanten bewege_reihe_xxx */
   int bitteUmReihe(int h);
   /** gibt einen Stein an den anderen Spieler
-      rüber; Blop wird in s zurückgeliefert */
+      rÃ¼ber; Blop wird in s zurÃ¼ckgeliefert */
   void gebStein(Blop & s);
 };
 

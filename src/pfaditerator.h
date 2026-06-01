@@ -27,15 +27,15 @@ Modified 2001,2002,2004,2006,2008,2011 by the cuyo developers
 
 
 /** Iteriert durch alle Pfade, an denen sich eine
-    Daten-Datei befinden könnte. Throwt selbständig, wenn
+    Daten-Datei befinden kÃ¶nnte. Throwt selbstÃ¤ndig, wenn
     die Datei gar nicht existiert.
-    Wenn der übergebene Dateiname schon ein absoluter Pfad ist,
+    Wenn der Ã¼bergebene Dateiname schon ein absoluter Pfad ist,
     wird nicht iteriert.
     Bei auch_gz = true ist die Fehlerausgabe etwas anders.
     Bei setzDefault = true wird der Pfad, in dem die Datei gefunden
     wurde, als default-Pfad gespeichert, d. h. als der Pfad, in dem
-    später als erstes gesucht wird. Passiert hauptsächlich (nur?)
-    beim Parsen der Haupt-Level-Datei main.ld oder einer übergebenen
+    spÃ¤ter als erstes gesucht wird. Passiert hauptsÃ¤chlich (nur?)
+    beim Parsen der Haupt-Level-Datei main.ld oder einer Ã¼bergebenen
     ld-Datei.
 Verwendung:
   for (PfadIterator pi("pics/miez.xpm"); !test_ex(pi.pfad()); ++pi);
@@ -48,7 +48,7 @@ public:
   PfadIterator(Str dat, bool auch_gz = false, bool setzDefault = false);
   ~PfadIterator();
   
-  /** Nächster Pfad */
+  /** NÃ¤chster Pfad */
   PfadIterator & operator++();
   
   /** Aktueller Pfad */
@@ -61,7 +61,7 @@ public:
       gefunden wird. */
   bool mSetzDefault;
   /** true, wenn wir (was nicht von PfadIterator verwaltet wird, sondern
-      von ladXPM), alternativ auch nach .gz suchen. Das hat nur Einfluß auf
+      von ladXPM), alternativ auch nach .gz suchen. Das hat nur EinfluÃŸ auf
       die Fehlermeldung von ++(). */
   bool mAuch_gz;
   /** true, wenn von vornerein ein absoluter Pfad angegeben wurde.

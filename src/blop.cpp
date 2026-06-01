@@ -25,7 +25,7 @@ Modified 2001-2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 #include "variable.h"
 #include "code.h"
 #include "knoten.h"
-#include "cuyo.h" // Um Punkte senden zu können
+#include "cuyo.h" // Um Punkte senden zu kÃ¶nnen
 #include "spielfeld.h"
 #include "aufnahme.h"
 
@@ -34,7 +34,7 @@ Modified 2001-2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 
 
 /** Erzeugt einen uninitialisierten Blop (der noch nicht verwendet
-    werden kann, aber dafür auch keine Fehler hervorruft, wenn irgend
+    werden kann, aber dafÃ¼r auch keine Fehler hervorruft, wenn irgend
     was anderes nicht initialisiert ist). Das Uninitialisiert sein
     eines Blops erkennt man daran, dass mDaten 0 ist...
     *und* mBild uninitialisiert ist. Wenn mBild initialisiert ist,
@@ -81,13 +81,13 @@ Blop::Blop(int s, int v /*=-1*/):
   mDaten[spezvar_kind] = s;
   mDaten[spezvar_version] =
     (v==-1 ? Aufnahme::rnd(ld->mSorten[s]->getVersions()) : v);
-  
-  /* In Zukunft soll das mal nicht mehr möglich sein:
+
+  /* In Zukunft soll das mal nicht mehr mÃ¶glich sein:
   if (gGleichZeit) {
     print_to_stderr("Neuer Blop in Gleichzeit\n");
   }
   */
-  
+
   scheduleEvent(event_init);
 }
 
@@ -116,18 +116,18 @@ Blop::~Blop() {
 }
 
 
-/** Tut, was man erwartet. Tut *nicht* für reine Bildstapelblops. */
+/** Tut, was man erwartet. Tut *nicht* fÃ¼r reine Bildstapelblops. */
 Blop & Blop::operator=(const Blop & b) {
   CASSERT(b.mDaten);
   CASSERT(b.mDatenLaenge == ld->mLevelKnoten->getDatenLaenge());
-  
-  /* Innerhalb einer Gleichzeit Blops rumschieben führt zu Bugs
+
+  /* Innerhalb einer Gleichzeit Blops rumschieben fÃ¼hrt zu Bugs
      in Zukunfts-Zuweisungen... */
   CASSERT(!gGleichZeit);
-    
+
   if (!mDaten || mDatenLaenge != ld->mLevelKnoten->getDatenLaenge()) {
     /* Wir wechseln wohl grad in einen neuen Level. Zumindest
-       ändert sich unsere Datenlänge. Oder wir waren noch überhaupt
+       Ã¤ndert sich unsere DatenlÃ¤nge. Oder wir waren noch Ã¼berhaupt
        nicht initialisiert. */
     if (mDaten)
       delete[] mDaten;
@@ -143,40 +143,40 @@ Blop & Blop::operator=(const Blop & b) {
 }
 
 
-/** kopiert die Daten von b. Erwartet, dass die Datenlängen schon
-    übereinstimmen. */
+/** kopiert die Daten von b. Erwartet, dass die DatenlÃ¤ngen schon
+    Ã¼bereinstimmen. */
 void Blop::kopiere(const Blop & b) {
   /* Daten kopieren */
   for (int i = 0; i < mDatenLaenge; i++)
     mDaten[i] = b.mDaten[i];
-    
+
   mZeitNummerDatenAlt = b.mZeitNummerDatenAlt;
   if (gGleichZeit && mZeitNummerDatenAlt == gAktuelleZeitNummerDatenAlt) {
-    /* mDatenAlt[] wird grad benutzt. Da müssen wir das wohl
+    /* mDatenAlt[] wird grad benutzt. Da mÃ¼ssen wir das wohl
        mitkopieren. */
     for (int i = 0; i < mDatenLaenge; i++)
       mDatenAlt[i] = b.mDatenAlt[i];
   }
-  
+
   mZeitNummerLeereStapel = b.mZeitNummerLeereStapel;
   if (mZeitNummerLeereStapel < gAktuelleZeitNummerLeereStapel) {
     /* Bildstapel kopieren; aber nur, wenn er nicht sowieso
        frisch initialisiert werden muss. */
     mBild = b.mBild;
   }
-  
-  /* BildAlt sollte nach einem Kopieren nicht mehr benötigt werden; 	 
-     also brauchen wir es nicht zu kopieren. Aber vielleicht ist 	 
-     unser mBildAlt noch von einem vorigen Level, und die Stapelgröße 	 
-     stimmt noch nicht. Deshalb neuen Bildstapel erzeugen. 	 
-     Der neue Stapel hat übrigens mAnz = -1, so dass - falls 	 
-     über neumalen entschieden wird - auf jeden Fall neu gemalt wird. */
-  mBildAlt = BildStapel(); 	 
+
+  /* BildAlt sollte nach einem Kopieren nicht mehr benÃ¶tigt werden;
+     also brauchen wir es nicht zu kopieren. Aber vielleicht ist
+     unser mBildAlt noch von einem vorigen Level, und die StapelgrÃ¶ÃŸe
+     stimmt noch nicht. Deshalb neuen Bildstapel erzeugen.
+     Der neue Stapel hat Ã¼brigens mAnz = -1, so dass - falls
+     Ã¼ber neumalen entschieden wird - auf jeden Fall neu gemalt wird. */
+  mBildAlt = BildStapel();
 
 
   mKettenGroesse = b.mKettenGroesse;
 
-  
+
   unscheduleEvent();
   if (b.mScheduleEventNr != event_keins)
     scheduleEvent(b.mScheduleEventNr);
@@ -184,11 +184,11 @@ void Blop::kopiere(const Blop & b) {
 
 
 /** Verwandelt einen uninitialisierten Blop in einen Bildstapelblop;
- *  oder erzeugt den bildstapel neu (für Stapelhöhenänderungen bei
+ *  oder erzeugt den bildstapel neu (fÃ¼r StapelhÃ¶henÃ¤nderungen bei
  *  Levelwechsel */
 void Blop::erzeugeBildstapel() {
   CASSERT(!mDaten);
-  
+
   mBild = BildStapel();
   mBildAlt = BildStapel();
   /* mBild muss noch "leer" gemacht werden. (im Moment hat es noch -1
@@ -201,8 +201,8 @@ void Blop::erzeugeBildstapel() {
 
 
 /** Setzt Besitzer und Besitzer-Informationen. Braucht nur am Anfang einmal
-    aufgerufen zu werden. Muss auch für den Global-Blop aufgerufen werden;
-    sonst darf kein Code ausgeführt werden. */
+    aufgerufen zu werden. Muss auch fÃ¼r den Global-Blop aufgerufen werden;
+    sonst darf kein Code ausgefÃ¼hrt werden. */
 void Blop::setBesitzer(BlopBesitzer * bes /*= 0*/,
     ort_absolut ort /* = ort_absolut(absort_nirgends)*/) {
   mFreilaufend = false;
@@ -214,17 +214,17 @@ void Blop::setBesitzer(BlopBesitzer * bes /*= 0*/,
 
 
 /** malt den Blop; xx und yy sind in Pixeln angegeben;
-    der Hintergrund wird vorher gelöscht. */
+    der Hintergrund wird vorher gelÃ¶scht. */
 void Blop::malen(int xx, int yy, bool apply_mirror /*=true*/) const {
   /* Ggf. gelazyten initStapel()-Aufruf nachholen */
   braucheLeereStapel();
 
   try { // Um die Fehlermeldung zu verbessern...
-    
+
     //if (mX == 0 && mY == 19)
     //  mBild.print();
 
-    /* Der Bildstapel soll sich gefälligst selbst malen */
+    /* Der Bildstapel soll sich gefÃ¤lligst selbst malen */
     mBild.malen(xx, yy, apply_mirror);
 
   } catch (Fehler fe) {
@@ -241,7 +241,7 @@ void Blop::malen(int xx, int yy, bool apply_mirror /*=true*/) const {
 
 
 
-/** liefert die Art zurück */
+/** liefert die Art zurÃ¼ck */
 int Blop::getArt() const {
   CASSERT(mDaten);
   if (mDaten[spezvar_kind] >= 0)
@@ -251,8 +251,8 @@ int Blop::getArt() const {
 }
 
 
-/** liefert die Farbe zurück, aber nur, wenns wirklich ein farbiges
-    Blop ist (sonst wird keine_farbe zurückgeliefert) */
+/** liefert die Farbe zurÃ¼ck, aber nur, wenns wirklich ein farbiges
+    Blop ist (sonst wird keine_farbe zurÃ¼ckgeliefert) */
 int Blop::getFarbe() const {
   CASSERT(mDaten);
   if (mDaten[spezvar_kind] >= 0)
@@ -261,7 +261,7 @@ int Blop::getFarbe() const {
     return keine_farbe;
 }
 
-/** liefert die Version zurück. */
+/** liefert die Version zurÃ¼ck. */
 int Blop::getVersion() const {
   CASSERT(mDaten);
   return mDaten[spezvar_version];
@@ -276,7 +276,7 @@ bool Blop::getAmPlatzen() const {
 
 
 
-/** Führt die ganzen Animationen durch (Codeanimationen und platzen).
+/** FÃ¼hrt die ganzen Animationen durch (Codeanimationen und platzen).
     Sollte innerhalb einer Gleichzeit aufgerufen werden. */
 void Blop::animiere() {
   CASSERT(gGleichZeit);
@@ -284,26 +284,26 @@ void Blop::animiere() {
   /* Wenn animiert wird, sollten keine anderen Events ausstehen. */
   CASSERT(mScheduleEventNr == event_keins);
 
-  /* Ggf. gelazyten initStapel()-Aufruf nachholen. Man könnte genau
-     untersuchen, wann während animiere() dieser Aufruf benötigt wird,
-     aber irgend wann wird er sowieso in jedem Spielschritt benötigt,
-     also macht es keinen Sinn, sich Mühe zu geben. */
+  /* Ggf. gelazyten initStapel()-Aufruf nachholen. Man kÃ¶nnte genau
+     untersuchen, wann wÃ¤hrend animiere() dieser Aufruf benÃ¶tigt wird,
+     aber irgend wann wird er sowieso in jedem Spielschritt benÃ¶tigt,
+     also macht es keinen Sinn, sich MÃ¼he zu geben. */
   braucheLeereStapel();
-  
+
   try { // Um ggf. die Fehlermeldung zu verbessern...
 
     CASSERT(mDaten);
 
     /* Erst mal ein paar Initialisierungen. Muss auch gemacht werden,
-       wenn der Blop nix von animieren weiß, weil der Änderungswunsch
+       wenn der Blop nix von animieren weiÃŸ, weil der Ã„nderungswunsch
        initialisiert werden soll. Und vielleicht wollen ja Nachbarn
        was mit diesem Blop tun. */
     initSchritt();
 
-    
+
     /* Normale (sorteneigene) Animation */
 
-    /* Wenn die Sorte gewechselt hat, müssen wir evtl. noch ein busy-Reset
+    /* Wenn die Sorte gewechselt hat, mÃ¼ssen wir evtl. noch ein busy-Reset
        verschicken. */
     if (mDaten[spezvar_kind] != mDaten[spezvar_kind_beim_letzten_draw_aufruf]
         && mDaten[spezvar_kind_beim_letzten_draw_aufruf] != -1) {
@@ -317,12 +317,12 @@ void Blop::animiere() {
     }
     mDaten[spezvar_kind_beim_letzten_draw_aufruf] = mDaten[spezvar_kind];
 
-    
-    /* Prüfen, ob überhaupt Mal-Code existiert. Das muss bei der
+
+    /* PrÃ¼fen, ob Ã¼berhaupt Mal-Code existiert. Das muss bei der
        nix-Sorte nicht sein. */
     Code * mc = getSorte()->getEventCode(event_draw);
-    if (mc) {    
-      /* Bei diesem eval werden die Bildchen neu in mBild eingefügt...
+    if (mc) {
+      /* Bei diesem eval werden die Bildchen neu in mBild eingefÃ¼gt...
          Das ist beim Global-Blop aber nicht erlaubt. */
       mMalenErlaubt = true;
       mc->eval(*this);
@@ -335,25 +335,25 @@ void Blop::animiere() {
 
 
     /* Animation des Platzens */
-    
-    /* Zunächst: Leere Blops platzen nicht. (Wenn ein Blop während eines
+
+    /* ZunÃ¤chst: Leere Blops platzen nicht. (Wenn ein Blop wÃ¤hrend eines
        Cual-Programms mal ganz kurz das leere Blop ist, dann normalerweise
        so kurz, dass die nachfolgenden Zeilen es nicht merken. */
     if (mDaten[spezvar_kind] == blopart_keins)
       mDaten[spezvar_am_platzen] = 0;
-    
+
     if (mDaten[spezvar_am_platzen] > 0) {
       mDaten[spezvar_am_platzen]++;
       if (mDaten[spezvar_am_platzen] > ld->mExplosionBild.anzBildchen()) {
-        /* Letztes Platz-Bildchen. Im nächsten Schritt in
+        /* Letztes Platz-Bildchen. Im nÃ¤chsten Schritt in
            nichts verwandeln. */
         setKindIntern(blopart_keins);
-	/* Wenn der Blop sich als Gras verhält, dann soll er das nicht
+	/* Wenn der Blop sich als Gras verhÃ¤lt, dann soll er das nicht
 	   mehr tun, nachdem er geplatzt ist. */
 	mDaten[spezvar_am_platzen] = 0;
       }
     } // if Blop ist am platzen
-    
+
   } catch (Fehler fe) {
     throw Fehler("%s, during animation:\n%s",
                  toString().data(), fe.getText().data());
@@ -362,7 +362,7 @@ void Blop::animiere() {
 
 
 
-/** Führt den Code des angegebenen Events aus (falls Code zu diesem
+/** FÃ¼hrt den Code des angegebenen Events aus (falls Code zu diesem
     Event existiert. Sollte innerhalb einer Gleichzeit aufgerufen
     werden.
     Die Event-Nummern sind in sorte.h definiert. */
@@ -374,14 +374,14 @@ void Blop::execEvent(int evtnr) {
 
     CASSERT(!mFreilaufend);
     /* Wenn ein Event aufgerufen wird, sollte kein anderes Event ausstehen.
-       (mScheduleEventNr wird gelöscht, _bevor_ das entsprechende Event gesendet wird.) */
+       (mScheduleEventNr wird gelÃ¶scht, _bevor_ das entsprechende Event gesendet wird.) */
     CASSERT(mScheduleEventNr == event_keins);
 
     CASSERT(mDaten);
 
     Code * ec = getSorte()->getEventCode(evtnr);
     if (ec) {
-      /* Während Events sollen Mal-Versuche zu throw führen. */
+      /* WÃ¤hrend Events sollen Mal-Versuche zu throw fÃ¼hren. */
       mMalenErlaubt = false;
       ec->eval(*this);
     }
@@ -394,7 +394,7 @@ void Blop::execEvent(int evtnr) {
 
 
 
-/** Startet den Platzvorgang. Sollte nicht für leere Blops aufgerufen
+/** Startet den Platzvorgang. Sollte nicht fÃ¼r leere Blops aufgerufen
     werden. */
 void Blop::lassPlatzen() {
   CASSERT(mDaten);
@@ -405,40 +405,40 @@ void Blop::lassPlatzen() {
 }
 
 
-/** Teilt einem Farbblop die (neue) Größe seiner Kette mit. */
+/** Teilt einem Farbblop die (neue) GrÃ¶ÃŸe seiner Kette mit. */
 void Blop::setKettenGroesse(int anz) {
   CASSERT(mDaten);
 
-  /* Kettengröße abspeichern, für den Fall, dass sie als spezconst
+  /* KettengrÃ¶ÃŸe abspeichern, fÃ¼r den Fall, dass sie als spezconst
      abgefragt wird */
   mKettenGroesse = anz;
 }
 
 
 
-/** Liefert true, wenn der Blop sich seit dem letzten Aufruf von 	 
-    takeUpdaten() verändert hat und deshalb neu gezeichnet werden muss.
-    Liefert auf jeden Fall true, wenn der Blop zwischendrin kopiert wurde 
-    (mit = oder copy-Constructor). */ 	 
-bool Blop::takeUpdaten() { 	 
-  	 
-  /* Ggf. gelazyten initStapel()-Aufruf nachholen */ 	 
-  braucheLeereStapel(); 	 
-  	 
-  if (mBild == mBildAlt) 	 
-    return false; 	 
-  mBildAlt = mBild; 	 
-  return true; 	 
+/** Liefert true, wenn der Blop sich seit dem letzten Aufruf von
+    takeUpdaten() verÃ¤ndert hat und deshalb neu gezeichnet werden muss.
+    Liefert auf jeden Fall true, wenn der Blop zwischendrin kopiert wurde
+    (mit = oder copy-Constructor). */
+bool Blop::takeUpdaten() {
+
+  /* Ggf. gelazyten initStapel()-Aufruf nachholen */
+  braucheLeereStapel();
+
+  if (mBild == mBildAlt)
+    return false;
+  mBildAlt = mBild;
+  return true;
 }
 
 
 
-/***** Funktionen, die nix verändern *****/
+/***** Funktionen, die nix verÃ¤ndern *****/
 
 
 
 
-/** Liefert true, wenn wir uns mit b verbinden wollen. Auch hier dürfen
+/** Liefert true, wenn wir uns mit b verbinden wollen. Auch hier dÃ¼rfen
     wir allerdings nur die alten Var-Werte von b lesen. Vermutlich liefert
     es das beste Ergebnis, wenn wir von uns auch den alten Wert nehmen. */
 bool Blop::verbindetMit(const Blop & b) const {
@@ -456,7 +456,7 @@ Sorte * Blop::getSorte(bool vergangenheit /*= false*/) const {
 }
 
 /** Fragt beim Besitzer an, in welche Richtungen dieser Blop
-    verbunden werden kann und liefert das zurück. */
+    verbunden werden kann und liefert das zurÃ¼ck. */
 int Blop::getVerbindungen() const {
   CASSERT(mDaten);
   if (mBesitzer) {
@@ -472,20 +472,20 @@ bool Blop::verbindetMitRand(int seite) const {
   return getSorte()->getVerbindetMitRand(seite);
 }
 
-/** Liefert zurück, wie viele Punkte dieser Stein zur Kettengröße
-    beiträgt (normalerweise 1). */
+/** Liefert zurÃ¼ck, wie viele Punkte dieser Stein zur KettengrÃ¶ÃŸe
+    beitrÃ¤gt (normalerweise 1). */
 int Blop::getKettenBeitrag() const {
   CASSERT(mDaten);
   return mDaten[spezvar_gewicht];
 }
 
-/** Liefert zurück, ob ein bestimmtes Platzverhalten vorliegt */
+/** Liefert zurÃ¼ck, ob ein bestimmtes Platzverhalten vorliegt */
 bool Blop::getVerhalten(int verhalten) const {
   return (mDaten[spezvar_verhalten] & verhalten)==verhalten;
 }
 
 
-/** Liefert zurück, welchem Spieler (0 oder 1) der Blop gehoert oder
+/** Liefert zurÃ¼ck, welchem Spieler (0 oder 1) der Blop gehoert oder
     2 bei globalblop */
 int Blop::getSpieler() const {
   switch (mOrt.art) {
@@ -505,7 +505,7 @@ int Blop::getSpieler() const {
 
 
 /** Liefert einen String der Art "Blop Drachen at x,y".
-    Für Fehlermeldungen. */
+    FÃ¼r Fehlermeldungen. */
 Str Blop::toString() const {
   return _sprintf("Blop %s at %s", getSorte()->getName().data(),
     mOrt.toString().data());
@@ -540,11 +540,11 @@ const ort_absolut & Blop::getOrt() const {
    werden. */
 void Blop::initSchritt() {
   /* Erst mal die alten Variablen-Werte merken...
-     (Eigentlich wäre es ja sauberer, mDaten nicht direkt zu ändern,
-     sondern setVariable() zu verwenden. Das würde dann selbst
+     (Eigentlich wÃ¤re es ja sauberer, mDaten nicht direkt zu Ã¤ndern,
+     sondern setVariable() zu verwenden. Das wÃ¼rde dann selbst
      merkeAlteVarWerte() aufrufen. Aber egal.) */
   merkeAlteVarWerte();
-  
+
   mDaten[spezvar_file] = 0;
   mDaten[spezvar_pos] = 0;
   mDaten[spezvar_quarter] = viertel_alle;
@@ -554,7 +554,7 @@ void Blop::initSchritt() {
 
 
 
-/* Default-Werte werden hier benötigt... */
+/* Default-Werte werden hier benÃ¶tigt... */
 extern int spezconst_default[spezconst_anz];
 
 
@@ -598,14 +598,14 @@ int Blop::getSpezConst(int vnr, bool vergangenheit /*= false*/) const {
       return r;
   }
 
-  /* Wir haben keinen Besitzer oder der Besitzer weigert sich, uns 
+  /* Wir haben keinen Besitzer oder der Besitzer weigert sich, uns
      was mitzuteilen? Dann Default-Wert. */
   return spezconst_default[-vnr-1];
 }
 
 
 /** High-Level: Wird benutzt, wenn eine Variable im cual-Programm steht.
-    Kümmert sich auch um all das @()-Zeug und die Zeitverzögerung. */
+    KÃ¼mmert sich auch um all das @()-Zeug und die ZeitverzÃ¶gerung. */
 int Blop::getVariable(const Variable & v) {
   if (v.Ort_hier())
     return getVariable(v.getNummer());
@@ -614,7 +614,7 @@ int Blop::getVariable(const Variable & v) {
     if (ziel.korrekt())
       return ziel.finde().getVariableVergangenheit(v.getNummer());
     else  /* Es ist ein outside-Blob,
-             also den Default unabhängig von der Default-Art nehmen. */
+             also den Default unabhÃ¤ngig von der Default-Art nehmen. */
       return v.getDefaultWert();
   }
 }
@@ -623,10 +623,10 @@ int Blop::getVariable(const Variable & v) {
 
 
 /** High-Level: Wird benutzt, wenn eine Variable im cual-Programm steht.
-    Kümmert sich auch um all das @()-Zeug und die Zeitverzögerung.
-    Und um irgend welche Range-Checks u. ä. */
+    KÃ¼mmert sich auch um all das @()-Zeug und die ZeitverzÃ¶gerung.
+    Und um irgend welche Range-Checks u. Ã¤. */
 void Blop::setVariable(const Variable & v, int wert, int op) {
-  /* Da will doch nicht jemand etwa eine Spezconst ändern?! */
+  /* Da will doch nicht jemand etwa eine Spezconst Ã¤ndern?! */
   if (v.getNummer() < 0)
     throw Fehler("The variable \"%s\" is read-only.",
                  v.toString().data());
@@ -648,10 +648,10 @@ void Blop::setVariable(const Variable & v, int wert, int op) {
     benutzen. */
 int Blop::getVariable(int vnr) const {
   CASSERT(mDatenLaenge == ld->mLevelKnoten->getDatenLaenge());
-  
+
   if (vnr < 0)
     return getSpezConst(vnr);
-  
+
   CASSERT(vnr < ld->mLevelKnoten->getDatenLaenge());
   return mDaten[vnr];
 }
@@ -666,7 +666,7 @@ void Blop::setVariable(int vnr, int wert, int op) {
 
 
 /** Noch low-Levler: Speichert alte Werte nicht ab, wie sich das
-    innerhalb einer Gleichzeit gehören würde. */
+    innerhalb einer Gleichzeit gehÃ¶ren wÃ¼rde. */
 void Blop::setVariableIntern(int vnr, int wert, int op) {
   CASSERT(mDatenLaenge == ld->mLevelKnoten->getDatenLaenge());
   CASSERT(vnr >= 0 && vnr < ld->mLevelKnoten->getDatenLaenge());
@@ -730,16 +730,16 @@ void Blop::setKindIntern(int wert) {
 
 /** Zeitverschobener Variablenzugriff: Fremdblops sollten immer diese
     Routinen verwenden. */
-/** Liefert den Wert der Variable zum Anfang der Gleichzeit zurück. */
+/** Liefert den Wert der Variable zum Anfang der Gleichzeit zurÃ¼ck. */
 int Blop::getVariableVergangenheit(int vnr) const {
   CASSERT(mDatenLaenge == ld->mLevelKnoten->getDatenLaenge());
-  
+
   if (vnr < 0)
     return getSpezConst(vnr,true);
-  
+
   CASSERT(vnr < ld->mLevelKnoten->getDatenLaenge());
-  
-  /* Wenn unsere Variablen in dieser Gleichzeit noch nicht geändert wurden,
+
+  /* Wenn unsere Variablen in dieser Gleichzeit noch nicht geÃ¤ndert wurden,
      wurden sie auch noch nicht nach mDatenAlt kopiert. Dann den Wert aus
      mDaten[] holen. */
   if (mZeitNummerDatenAlt == gAktuelleZeitNummerDatenAlt)
@@ -753,10 +753,10 @@ void Blop::setVariableZukunft(int vnr, int wert, int op) {
   CASSERT(gGleichZeit);
 
   if (gZZAnz >= (int) gZZ.size()) {
-    /* Nicht genug Speicher im ZZ-Array? Dann vergrößern. */
+    /* Nicht genug Speicher im ZZ-Array? Dann vergrÃ¶ÃŸern. */
     gZZ.resize(gZZ.size() * 2 + 16);
   }
-  
+
   gZZ[gZZAnz++] = tZZ(this, vnr, wert, op);
 }
 
@@ -766,11 +766,11 @@ void Blop::setVariableZukunft(int vnr, int wert, int op) {
 
 
 
-/** Speichert, falls nötig, die Variablenwerte in mDatenAlt, für
-    zeitverzögerten Variablenzugriff. Falls nötig bedeutet: Falls
+/** Speichert, falls nÃ¶tig, die Variablenwerte in mDatenAlt, fÃ¼r
+    zeitverzÃ¶gerten Variablenzugriff. Falls nÃ¶tig bedeutet: Falls
     sie in dieser Gleichzeit noch nicht gespeichert wurden.
     Wird von set[Bool]Variable(vnr) aufgerufen, bevor eine Variable
-    geändert wird. */
+    geÃ¤ndert wird. */
 void Blop::merkeAlteVarWerte() {
   CASSERT(gGleichZeit);
   if (mZeitNummerDatenAlt < gAktuelleZeitNummerDatenAlt) {
@@ -783,9 +783,9 @@ void Blop::merkeAlteVarWerte() {
 
 
 /** Schaut, ob noch ein Lazy-Evaluation-initStapel()-Aufruf aussteht
-    und führt ihn ggf. aus. (Siehe lazyLeereStapel().)
+    und fÃ¼hrt ihn ggf. aus. (Siehe lazyLeereStapel().)
     Ist zwar eigentlich nicht wirklich const, wird aber in Situationen
-    aufgerufen, wo man sich eigentlich const fühlen möchte. */
+    aufgerufen, wo man sich eigentlich const fÃ¼hlen mÃ¶chte. */
 void Blop::braucheLeereStapel() const {
   CASSERT(mBild.istInitialisiert());
   if (mZeitNummerLeereStapel < gAktuelleZeitNummerLeereStapel) {
@@ -801,9 +801,9 @@ void Blop::braucheLeereStapel() const {
 void Blop::speichereBild() {
   CASSERT(mDaten);
 
-  /* Ggf. gelazyten initStapel()-Aufruf nachholen. Eigentlich unnötig,
+  /* Ggf. gelazyten initStapel()-Aufruf nachholen. Eigentlich unnÃ¶tig,
      da das schon am Anfang von animiere() passiert sein sollte. Ich
-     fühl' mich aber wohler. */
+     fÃ¼hl' mich aber wohler. */
   braucheLeereStapel();
 
   if ((!mMalenErlaubt) || (!mOrt.bemalbar()))
@@ -842,16 +842,16 @@ void Blop::speichereBildFremd(Ort & ort, int ebene) {
 /********** Scheduled-Event-Verwaltung **********/
 
 
-/** Wie execEvent; wird aber nicht sofort ausgeführt, sondern erst
-    beim nächsten Aufruf von sendeGeschedulteEvents() */
+/** Wie execEvent; wird aber nicht sofort ausgefÃ¼hrt, sondern erst
+    beim nÃ¤chsten Aufruf von sendeGeschedulteEvents() */
 void Blop::scheduleEvent(int evtnr) {
-  /* Bisher ist es noch nicht möglich, mehrere Events für einen Blop
+  /* Bisher ist es noch nicht mÃ¶glich, mehrere Events fÃ¼r einen Blop
    * zu schedulen. */
   CASSERT(mScheduleEventNr == event_keins);
-  
+
   /* Eigentlich gibt es keinen Grund, innerhalb einer Gleichzeit zu verbieten, ein
-   * Event für später zu schedulen. Bisher (2014) sollte das aber nicht vorkommen, und
-   * wenn doch, dann heißt das, dass irgend was anderes falsch ist. */
+   * Event fÃ¼r spÃ¤ter zu schedulen. Bisher (2014) sollte das aber nicht vorkommen, und
+   * wenn doch, dann heiÃŸt das, dass irgend was anderes falsch ist. */
   CASSERT(!gGleichZeit);
 
   mScheduleEventNr = evtnr;
@@ -860,7 +860,7 @@ void Blop::scheduleEvent(int evtnr) {
 }
 
 
-/** Löscht diesen Blop aus gWEListe (falls nötig) */
+/** LÃ¶scht diesen Blop aus gWEListe (falls nÃ¶tig) */
 void Blop::unscheduleEvent() {
   if (mScheduleEventNr != event_keins) {
     gSEListe[mSEPos] = 0;
@@ -874,11 +874,11 @@ std::vector<Blop *> Blop::gSEListe;
 
 /** Ruft alle geschedulten Events aus. */
 void Blop::sendeGeschedulteEvents() {
-  /* Um möglichst kurze gleichzeiten zu haben, könnte man jede Event-Sorte in einer
-     eigenen Gleichzeit ausführen. Bisher weiß ich aber noch nicht, in welcher Reihenfolge
-     ich das machen wollen würde. Das einzige, was wirklich logisch erscheint, ist, init-Events
-     vor allen anderen auszuführen. */
-  
+  /* Um mÃ¶glichst kurze gleichzeiten zu haben, kÃ¶nnte man jede Event-Sorte in einer
+     eigenen Gleichzeit ausfÃ¼hren. Bisher weiÃŸ ich aber noch nicht, in welcher Reihenfolge
+     ich das machen wollen wÃ¼rde. Das einzige, was wirklich logisch erscheint, ist, init-Events
+     vor allen anderen auszufÃ¼hren. */
+
   beginGleichzeitig();
   for (int i = 0; i < (int) gSEListe.size(); i++)
     if (gSEListe[i] && gSEListe[i]->mScheduleEventNr == event_init) {
@@ -909,7 +909,7 @@ void Blop::playSample(int nr) const {mOrt.playSample(nr);}
 bool Blop::gGleichZeit = false;
 long Blop::gAktuelleZeitNummerDatenAlt = 0;
 long Blop::gAktuelleZeitNummerLeereStapel = 0;
-/** Liste Zukunfts-Zuweisungen, die sich während einer Gleichzeit
+/** Liste Zukunfts-Zuweisungen, die sich wÃ¤hrend einer Gleichzeit
     ansammeln. */
 std::vector<Blop::tZZ> Blop::gZZ;
 int Blop::gZZAnz;
@@ -917,17 +917,17 @@ int Blop::gZZAnz;
 
 
 
-/** Wenn es für den Cual-Programmierer so aussehen soll, als würden Dinge
-    gleichzeitig passieren (d. h. @ greift zeitverzögert zu), dann sollte
+/** Wenn es fÃ¼r den Cual-Programmierer so aussehen soll, als wÃ¼rden Dinge
+    gleichzeitig passieren (d. h. @ greift zeitverzÃ¶gert zu), dann sollte
     man erst beginGleichzeitig() aufrufen, dann die ganzen Blop-Programm-
     aufrufe, und dann endGleichzeitig().
     */
 void Blop::beginGleichzeitig() {
   CASSERT(!gGleichZeit);
   gGleichZeit = true;
-  
+
   gAktuelleZeitNummerDatenAlt++;
-  
+
   /* Bis jetzt gibt's noch keine Zukunftszuweisungen: */
   gZZAnz = 0;
 }
@@ -937,8 +937,8 @@ void Blop::beginGleichzeitig() {
 void Blop::endGleichzeitig() {
   CASSERT(gGleichZeit);
   gGleichZeit = false;
-  
-  /* Zukunftszuweisungen durchführen */
+
+  /* Zukunftszuweisungen durchfÃ¼hren */
   for (int i = 0; i < gZZAnz; i++) {
     const tZZ & zz = gZZ[i];
     zz.mBlop->setVariableIntern(zz.mVNr, zz.mWert, zz.mOperation);
@@ -954,10 +954,10 @@ void Blop::abbruchGleichzeitig() {
 }
 
 
-/** Tut so, als würde es initStapel() für alle Blops aufrufen (d. h. die
-    Grafiken löschen. In Wirklichkeit passiert das mit Lazy-Evaluation,
+/** Tut so, als wÃ¼rde es initStapel() fÃ¼r alle Blops aufrufen (d. h. die
+    Grafiken lÃ¶schen. In Wirklichkeit passiert das mit Lazy-Evaluation,
     d. h. erst dann, wenn's wirklich gebraucht wird.
-    Gebraucht wird's natürlich, wenn ein Blop animiert wird. Aber auch,
+    Gebraucht wird's natÃ¼rlich, wenn ein Blop animiert wird. Aber auch,
     wenn ein Nachbarblop etwas auf diesen Blop malt. */
 void Blop::lazyLeereStapel() {
   /* Wenn ein Blop sieht, dass seine mZeitNummerLeereStapel-Variable
@@ -974,10 +974,10 @@ void Blop::lazyLeereStapel() {
 
 
 
-/***** Für globales Animationszeug *****/
+/***** FÃ¼r globales Animationszeug *****/
 
 
-/** Der Blop, der ld->mGlobalCode ausführt. Wird am Ende von
+/** Der Blop, der ld->mGlobalCode ausfÃ¼hrt. Wird am Ende von
     LevelDaten::ladLevel() initialisiert. */
 Blop Blop::gGlobalBlop;
 

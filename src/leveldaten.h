@@ -43,13 +43,13 @@ class Fehler;
 
 /***** Konstanten, die irgend was einstellen *****/
 
-/* Konstanten, die mit dem Layout zusammenhängen: siehe layout.h */
+/* Konstanten, die mit dem Layout zusammenhÃ¤ngen: siehe layout.h */
 
 #define max_spielerzahl 2
 
 #define max_farben_zahl 200 // Max. Anzahl der Farben in einem Level
 
-/* Wofür gibt es wie viele Punkte */
+/* WofÃ¼r gibt es wie viele Punkte */
 #define punkte_fuer_normales 1
 #define punkte_fuer_graues 0
 #define punkte_fuer_gras 20
@@ -68,11 +68,11 @@ class Fehler;
 #define PlatzAnzahl_undefiniert (-1)
 
 
-/* Zur Übergabe an laden(), um den Titel-Level zu laden */
+/* Zur Ãœbergabe an laden(), um den Titel-Level zu laden */
 #define level_titel (-1)
 
 
-/* Für die codes in startdist */
+/* FÃ¼r die codes in startdist */
 #define distkey_leer (-1)
 #define distkey_gras (-2)
 #define distkey_grau (-3)
@@ -95,8 +95,8 @@ enum LDTeil {
 
 
 
-/** Array, das alle Sorten eines Levels enthält. Das Hauptfeature dieser Klasse ist, dass
-    Sorten automatisch gelöscht werden können, und zwar:
+/** Array, das alle Sorten eines Levels enthÃ¤lt. Das Hauptfeature dieser Klasse ist, dass
+    Sorten automatisch gelÃ¶scht werden kÃ¶nnen, und zwar:
     - nur die, die auch ins Array geschrieben wurden
     - nur die, die nicht Kopien sind. */
 
@@ -104,51 +104,51 @@ class SortenArray {
   /** Die eigentliche Liste der Sorten (alles indizes sind um blopart_min_sorte verschoben) */
   Sorte * mSorten[max_farben_zahl - blopart_min_sorte];
   /** Welche der mSorten-Pointer sind Kopien von anderen Pointern, und
-   *  welche sind Originale? (Nur originale müssen gelöscht werden) */
+   *  welche sind Originale? (Nur originale mÃ¼ssen gelÃ¶scht werden) */
   bool mOriginale[max_farben_zahl - blopart_min_sorte];
 
   /** Laenge des positiven Teils des Arrays; -1 = array leer */
   int mLaenge;
-  
+
  public:
   SortenArray();
-   
+
   /** Sorte auslesen */
   Sorte * operator[](int nr) const;
-  
-  /** Länge des Arrays ändern (genauer gesagt: Länge des positiven Teils);
+
+  /** LÃ¤nge des Arrays Ã¤ndern (genauer gesagt: LÃ¤nge des positiven Teils);
    *  sollte nur aufgerufen werden, wenn das Array leer ist. */
   void setLaenge(int l);
-  
-  /** Sorte in das Array einfügen; normalerweise wird die Sorte dann
-      von loeschen() gelöscht; aber nicht, wenn istOriginal = false ist;
+
+  /** Sorte in das Array einfÃ¼gen; normalerweise wird die Sorte dann
+      von loeschen() gelÃ¶scht; aber nicht, wenn istOriginal = false ist;
       dann wird davon ausgegangen, dass der Pointer nur eine Kopie ist. */
   void neueSorte(int nr, Sorte * s, bool istOriginal = true);
-  
+
   void loeschen();
 }; // class SortenArray
 
 
 
-/** (Einziges globales) Objekt enthält alle Informationen über
+/** (Einziges globales) Objekt enthÃ¤lt alle Informationen Ã¼ber
     den aktuellen Level.
-    
+
     Das Parsen der ld-Dateien:
     - Beim Aufruf des constructors von LevelDaten() wird ladLevelSummary()
       aufgerufen.
     - ladLevelSummary() bzw ladLevel  sucht die richtige Datei und erzeugt ein
       DatenDatei-Objekt
-    - Der Constructor davon öffnet die Datei und ruft parse() auf.
+    - Der Constructor davon Ã¶ffnet die Datei und ruft parse() auf.
     - parse() ruft den bison-Parser auf. Der erzeugt folgendes:
       - Einen Baum aus Knoten: DefKnoten, ListenKnoten, WortKnoten
-      - Jeder DefKnoten enthält noch eine Liste von Codeen (die
+      - Jeder DefKnoten enthÃ¤lt noch eine Liste von Codeen (die
         in der level.descr in << >> definiert wurden)
       - Codeen sind auch wieder baumartig
     - Wenn in einem Code ein Name eines anderen Codes vorkommt,
-      wird das schon beim Parsen aufgelöst, indem in den CodeSpeichern
-      der darüberliegenden DefKnoten nachgeschaut wird
-      
-    
+      wird das schon beim Parsen aufgelÃ¶st, indem in den CodeSpeichern
+      der darÃ¼berliegenden DefKnoten nachgeschaut wird
+
+
     @author Immi
 */
 
@@ -156,66 +156,66 @@ class SortenArray {
 class LevelDaten {
   friend class Sorte;
   friend int yyparse();
-	
+
  public:
   LevelDaten(const Version & version);
   ~LevelDaten();
-  
-  /** Läd die Levelconf (neu). Wird vom Konstruktor aufgerufen.
-      Und, wenn sich Einstellungen verändert haben.
-      Eine Vorbedingung ist also, daß niemand grad auf irgendwelche Daten
-      dieses Objekts angewiesen ist, insbesondere also, daß grad kein
-      Spiel läuft.
+
+  /** LÃ¤d die Levelconf (neu). Wird vom Konstruktor aufgerufen.
+      Und, wenn sich Einstellungen verÃ¤ndert haben.
+      Eine Vorbedingung ist also, daÃŸ niemand grad auf irgendwelche Daten
+      dieses Objekts angewiesen ist, insbesondere also, daÃŸ grad kein
+      Spiel lÃ¤uft.
       Bei aufJedenFall=false wird nur dann wirklich neu geladen,
       wenn version!=mVersion.
       Bei ldteil=ldteil_summary wird am Ende noch der inhalt aller in
-      global= aufgeführten Dateien nach ldteil_level geladen. */
+      global= aufgefÃ¼hrten Dateien nach ldteil_level geladen. */
   void ladLevelSummary(bool aufJedenFall, const Version & version);
 
  protected:
-  /** Läd den level-spezifischen Teil */
+  /** LÃ¤d den level-spezifischen Teil */
   void ladLevelConfig();
  public:
-  
-  /** Wird während des Parsens (d. h. innerhalb von ladLevel*()) von
-      DefKnoten aufgerufen, wenn ein neuer Level gefunden wurde. Fügt
+
+  /** Wird wÃ¤hrend des Parsens (d. h. innerhalb von ladLevel*()) von
+      DefKnoten aufgerufen, wenn ein neuer Level gefunden wurde. FÃ¼gt
       den Level in die Liste der Level ein. ladLevelSummary() kann sich
-      danach immernoch entscheiden, ob es die Liste wieder löscht und
+      danach immernoch entscheiden, ob es die Liste wieder lÃ¶scht und
       durch die "level=..."-Liste ersetzt. */
   void levelGefunden(Str lna);
 
   /* Gibt Speicher frei */
   void entladLevel();
-  
-  /** füllt alle Daten in diesem Objekt für Level nr aus; throwt bei Fehler */
+
+  /** fÃ¼llt alle Daten in diesem Objekt fÃ¼r Level nr aus; throwt bei Fehler */
   void ladLevel(int nr);
 
   /** Darf nur aufgerufen werden, wenn nr schon der letzte Level war.
-      Erneuert alles, was seitdem vergessen worden sein könnte. */
+      Erneuert alles, was seitdem vergessen worden sein kÃ¶nnte. */
   void erneuerLevel(int nr);
 
-  /** Sollte am Anfang des Levels aufgerufen werden; kümmert sich
+  /** Sollte am Anfang des Levels aufgerufen werden; kÃ¼mmert sich
       um den Global-Blop */
   void startLevel() const;
-  
+
   /** Sollte einmal pro Spielschritt aufgerufen werden (bevor
-      Spielfeld::spielSchritt() aufgerufen wird). Kümmert sich 
+      Spielfeld::spielSchritt() aufgerufen wird). KÃ¼mmert sich
       um den Global-Blop */
   void spielSchritt() const;
 
-  /** Liefert zurück, wie viele Level es gibt. */
+  /** Liefert zurÃ¼ck, wie viele Level es gibt. */
   int getLevelAnz() const;
 
-  /** Lifert zurück, ob die Level der Reihe nach gespielt werden müssen */
+  /** Lifert zurÃ¼ck, ob die Level der Reihe nach gespielt werden mÃ¼ssen */
   int getAngeordnet() const;
 
-  /** Liefert den Namen von Level nr zurück. Liefert "???" bei Fehler. */
+  /** Liefert den Namen von Level nr zurÃ¼ck. Liefert "???" bei Fehler. */
   Str getLevelName(int nr) const;
 
-  /** Liefert den internen Namen von Level nr zurück. */
+  /** Liefert den internen Namen von Level nr zurÃ¼ck. */
   Str getIntLevelName(int nr) const;
 
-  /** Liefert die Nummer des Levels mit dem angegebenen internen Namen zurück,
+  /** Liefert die Nummer des Levels mit dem angegebenen internen Namen zurÃ¼ck,
       oder 0, wenn der Level nicht existiert. */
   int getLevelNr(Str na) const;
 
@@ -233,16 +233,16 @@ class LevelDaten {
 
   /** Setzt AutoColor::gGame */
   void setSchriftFarbe(Color f);
-  
+
   /** Liefert true, wenn die angegebene Spalte vom angegebenen Spieler verschoben ist
       (wegen Hex-Modus) */
   bool getHexShift(bool rechts, int x) const;
 
  protected:
-   
-  /** Läd ein paar Sorten. Wird mehrfach von ladLevel() aufgerufen. */
+
+  /** LÃ¤d ein paar Sorten. Wird mehrfach von ladLevel() aufgerufen. */
   void ladSorten(const Str & ldKeyWort, int blopart);
-   
+
  /** Die Objekte, mit denen man auf die Dateien zugreift. Hier stehen nur
      Pointer drauf, damit diese .h-Datei nicht so viel includen muss. */
   DatenDatei * mLevelConf[ldteile_anzahl];
@@ -253,11 +253,11 @@ class LevelDaten {
   std::set<Str> mLevelCache;
   /** Liste der internen Levelnamen. */
   std::vector<Str> mIntLevelNamen;
-  /** True falls die Level der Reihe nach gespielt werden müssen. */
+  /** True falls die Level der Reihe nach gespielt werden mÃ¼ssen. */
   bool mAngeordnet;
 
   Version mVersion;
-  
+
  public:
 
   /* Die ganzen nachfolgenden Variablen werden von ladLevel() gesetzt.
@@ -270,13 +270,13 @@ class LevelDaten {
   int mLevelNummer; /* Nummer des geladenen Levels */
   int mSpielerZahl;
   /** Interner Level-Name vom aktuellen Level. (Wird von Aufnahme
-      benötigt.) */
+      benÃ¶tigt.) */
   Str mIntLevelName;
   Str mLevelName;
   Str mLevelAutor;
   /** Der Knoten zum aktuellen Level. */
   DefKnoten * mLevelKnoten;
-  /** Beschreibungstext für den Level */
+  /** Beschreibungstext fÃ¼r den Level */
   Str mBeschreibung;
   Color mHintergrundFarbe;
   bool mMitHintergrundbildchen;
@@ -294,23 +294,23 @@ class LevelDaten {
      PlatzAnzahlen vorkommen. */
   bool mPlatzAnzahlAndere;
   Str mMusik;
-  
+
   /** Max. Anzahl der Bilder, die ein Blop gleichzeitig malt. Wird
-      (ggf.) von den Sorten erhöht, wenn man sie lädt. */
+      (ggf.) von den Sorten erhÃ¶ht, wenn man sie lÃ¤dt. */
   int mStapelHoehe;
   /** Anzahl der Bilder, die Blops auf Nachbarfelder malen. Der Einfachheit
-      halber wird das hier für alle Sorten aufsummiert, statt alles schön
+      halber wird das hier fÃ¼r alle Sorten aufsummiert, statt alles schÃ¶n
       nach relativen Koordinaten zu trennen, etc.
-      Wird auch von den Sorten erhöht, wenn man sie lädt. */
+      Wird auch von den Sorten erhÃ¶ht, wenn man sie lÃ¤dt. */
   int mNachbarStapelHoehe;
-  
+
   /***** Die Sorten *****/
  public:
   /** Die ganzen Sorte-Objekte */
   SortenArray mSorten;
   int mAnzFarben;
   int mVerteilungSumme[anzahl_wv];
-  int mKeineGrauenW;    /** Zählt nicht zu mGrauSumme */
+  int mKeineGrauenW;    /** ZÃ¤hlt nicht zu mGrauSumme */
 
   /***** Hetzrand *****/
   Color hetzrandFarbe;
@@ -322,26 +322,26 @@ class LevelDaten {
 
   /***** Gras *****/
   ListenKnoten * mAnfangsZeilen;
-  int mDistKeyLen; /** Länge der distKeys. 0, wenn es noch keinen gab. */
+  int mDistKeyLen; /** LÃ¤nge der distKeys. 0, wenn es noch keinen gab. */
 
 
   /***** KI-Player-Nutzen-Funktion *****/
-  /** Zusatzpunkte für beide Blops gleiche Farbe & Senkrecht*/
+  /** Zusatzpunkte fÃ¼r beide Blops gleiche Farbe & Senkrecht*/
   int mKINEinfarbigSenkrecht;
-  /** Vorfaktor vor Bewertung der Blop-Höhe */
+  /** Vorfaktor vor Bewertung der Blop-HÃ¶he */
   int mKINHoehe;
-  /** Punkte für Blob mit gleicher Farbe benachbart */
+  /** Punkte fÃ¼r Blob mit gleicher Farbe benachbart */
   int mKINAnFarbe;
-  /** Punkte für Blob mit Gras benachbart */
+  /** Punkte fÃ¼r Blob mit Gras benachbart */
   int mKINAnGras;
-  /** Punkte für Blob mit Grauem benachbart */
+  /** Punkte fÃ¼r Blob mit Grauem benachbart */
   int mKINAnGrau;
-  /** Punkte für Blob zwei über gleicher Farbe */
+  /** Punkte fÃ¼r Blob zwei Ã¼ber gleicher Farbe */
   int mKINZweiUeber;
-	
+
   /***** Sonderfeatures *****/
   bool mSpiegeln;
-  int mNachbarschaft; // Default-Wert für die Sorten
+  int mNachbarschaft; // Default-Wert fÃ¼r die Sorten
   /** true bei Sechseckraster. Wird direkt aus mNachbarschaft bestimmt. */
   bool mSechseck;
   /* Nur fuer Sechseckraster: Welche(r) Spieler ist links-rechts gespiegelt? */
@@ -352,7 +352,7 @@ class LevelDaten {
 
  protected:
 
-  bool mSammleLevel; /* Bestimmt, ob levelGefunden überhaupt was tun soll. */
+  bool mSammleLevel; /* Bestimmt, ob levelGefunden Ã¼berhaupt was tun soll. */
 
 };
 

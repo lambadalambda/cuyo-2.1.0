@@ -29,3 +29,9 @@
 /data/used_sounds
 /data/used_levels
 /data/cuyo
+
+# macOS app bundle output
+/Cuyo.app
+
+# macOS metadata
+.DS_Store

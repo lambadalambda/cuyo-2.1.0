@@ -44,7 +44,7 @@ SDLKey mTasten[2][4];
     Mehr-Spieler-Modus */
 std::set<Str> mGewonneneLevel[2];
 
-/** Geschwindigkeit des KI-Players, so wie man's einstellen möchte */
+/** Geschwindigkeit des KI-Players, so wie man's einstellen mÃ¶chte */
 int mKIGeschwLog;
 /** Die Zahl, an der der KI-Player interessiert ist. */
 double mKIGeschwLin;
@@ -62,7 +62,7 @@ int mDifficulty;
 
 
 
-/** Lädt die Preferences aus wo-auch-immer-sie-abgespeichert-werden
+/** LÃ¤dt die Preferences aus wo-auch-immer-sie-abgespeichert-werden
 in die Variablen. */
 void liesPreferences();
 
@@ -110,7 +110,7 @@ bool getLevelGewonnen(bool sp2, int lnr) {
 /** sp2: true bei zweispielermodus */
 void schreibGewonnenenLevel(bool sp2, const Str intlena) {
   if (mGewonneneLevel[sp2].find(intlena)==mGewonneneLevel[sp2].end()) {
-    /* Level war bisher noch nie gewonnen; also in Liste einfügen */
+    /* Level war bisher noch nie gewonnen; also in Liste einfÃ¼gen */
     mGewonneneLevel[sp2].insert(intlena);
     schreibPreferences();
   }
@@ -132,7 +132,7 @@ bool getTaste(SDLKey k, int & sp, int & t) {
 
 
 
-/** Liefert den Namen und Pfad der Prefs-Datei zurück
+/** Liefert den Namen und Pfad der Prefs-Datei zurÃ¼ck
     ($HOME/.cuyo) */
 Str getPrefsName() {
   char * ho = getenv("HOME");
@@ -152,7 +152,7 @@ Str getPrefsName() {
 
 
 
-/** Lädt die Preferences aus wo-auch-immer-sie-abgespeichert-werden
+/** LÃ¤dt die Preferences aus wo-auch-immer-sie-abgespeichert-werden
 in die Variablen. */
 void liesPreferences() {
 	

@@ -390,8 +390,8 @@ let rules = List.concat [
     (* dungeon
 
        Damit niemand denkt, das Ausschalten von antialiasing (~aa:None)
-       sei aus Angst vor der Rechenzeit geschehen: Es ist vˆllig normal,
-       daﬂ sich die Graphiken ¸berlappen, so daﬂ antialiasing gegen
+       sei aus Angst vor der Rechenzeit geschehen: Es ist v√∂llig normal,
+       da√ü sich die Graphiken √ºberlappen, so da√ü antialiasing gegen
        irgendeine feste Farbe immer falsch ist.
     *)
     (let farben31 =
@@ -499,7 +499,7 @@ let rules = List.concat [
           "dungeon.inc"; "dungeon_boden.inc"; "cuyopov.inc"],
         ["povray +FP -D -w1 -h1 mdEgoHaare.pov"]];
 
-      (* Um sich die Pr‰gung auf den Goldm¸nzen anzusehen: *)
+      (* Um sich die Pr√§gung auf den Goldm√ºnzen anzusehen: *)
       xpm_of_pov 10 5 "mdGoldM" (includes "Gold");
       pov_fill2 "mdGold" "mdGold" "Version" "-1" "M";
 
@@ -508,7 +508,7 @@ let rules = List.concat [
         "BodenPflanze" (num_anim 1 1 5);
       pov_fill2 "mdBoden" "mdBoden" "BodenVersion" "-1" "P";
 
-      (* Um sich die Bl‰tter der B‰ume anzusehen: *)
+      (* Um sich die Bl√§tter der B√§ume anzusehen: *)
       xpm_of_pov 15 15 "mdHolzB" (includes "Holz");
       pov_fill2 "mdHolz" "mdHolz" "Version" "-1" "B";
 

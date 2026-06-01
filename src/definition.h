@@ -53,18 +53,18 @@ public:
 /* Default-Arten. Sagen im wesentlichen aus, wann der Default genommen wird. */
 enum {
   da_nie,        /* gar kein Default */
-  da_keinblob,   /* nur für outside-Blobs */
+  da_keinblob,   /* nur fÃ¼r outside-Blobs */
   da_init,
-  da_kind,       /* wenn kind geändert wird */
+  da_kind,       /* wenn kind geÃ¤ndert wird */
   da_event
 };
 
-/** Variablen-Definition. Nicht nur für benutzer-definierte
-    Variablen gibt es eine Variablen-Definition, sondern auch für
+/** Variablen-Definition. Nicht nur fÃ¼r benutzer-definierte
+    Variablen gibt es eine Variablen-Definition, sondern auch fÃ¼r
     fast alle automatisch definierten Spezial-Dinge.
 
 
-   Überblick über die ganzen Variablen- und Konstanten-Arten:
+   Ãœberblick Ã¼ber die ganzen Variablen- und Konstanten-Arten:
 
    Normale (benutzerdefinierte) Variablen:
      spezvar_anz <= mNummer
@@ -82,7 +82,7 @@ enum {
      Belegt keinen Platz in Blop::mDaten.
 
    Unsichtbare Variablen:
-     Dafür gibt es keine VarDefinition. Hat aber auch eine Nummer
+     DafÃ¼r gibt es keine VarDefinition. Hat aber auch eine Nummer
      und belegt Platz in Blop::mDaten.
 
 */

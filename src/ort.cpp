@@ -37,7 +37,7 @@ inline bool rechts_ok(bool rechts) {
 
 /** Darf finde() benutzt werden? Normalerweise werden
     Orte von reine Bildstapelblops als inkorrekt angesehen.
-    mit willNurMalen = true kann das geändert werden. */
+    mit willNurMalen = true kann das geÃ¤ndert werden. */
 bool ort_absolut::korrekt(bool willNurMalen /*= false*/) {
   bool ret;
   switch (art) {
@@ -51,8 +51,8 @@ bool ort_absolut::korrekt(bool willNurMalen /*= false*/) {
       break;
     case absort_fall:
       ret = (rechts_ok(rechts) && (x==(x & 1)) && (y>=0) && (y<=1)
-	     // Die Bedingung "rechts_ok(rechts)" ist Voraussetzung dafür,
-	     // daß der nächste Test überhaupt gemacht werden darf.
+	     // Die Bedingung "rechts_ok(rechts)" ist Voraussetzung dafÃ¼r,
+	     // daÃŸ der nÃ¤chste Test Ã¼berhaupt gemacht werden darf.
 	     ? (y>0) || (x<Cuyo::getSpielfeld(rechts)->getFallAnz()) : false);
       break;
     case absort_semiglobal:
@@ -63,7 +63,7 @@ bool ort_absolut::korrekt(bool willNurMalen /*= false*/) {
       break;
     case absort_info:
       /* Auf Info-Blops kann man noch nicht von Cual-Code aus zugreifen. Also vermute ich, dass es ok ist,
-         hier einfach false zurückzuliefern -Immi */
+         hier einfach false zurÃ¼ckzuliefern -Immi */
     case absort_nirgends:
       ret = false;
       break;
@@ -253,14 +253,14 @@ ort_absolut Ort::berechne(ort_absolut vonhieraus, Blop & fuer_code) {
         int dx = mXKoord->eval(fuer_code);
         int dy = mYKoord->eval(fuer_code);
 
-        /* Spiegeln für den Himmel-Level:
+        /* Spiegeln fÃ¼r den Himmel-Level:
            (User will y nach unten eingeben; intern ist y nach oben.)
 
            Anpassung an die Hex-Koordinaten:
            Intern sind die relativen Koordinaten bei ungeradem dx
-           so gespeichert, dass dy = 0 leicht schräg nach oben bedeutet.
-           D. h. Für die geraden Spalten stimmt's,
-           für die ungeraden muss noch verschoben werden.
+           so gespeichert, dass dy = 0 leicht schrÃ¤g nach oben bedeutet.
+           D. h. FÃ¼r die geraden Spalten stimmt's,
+           fÃ¼r die ungeraden muss noch verschoben werden.
            Wenn dieses Spiefeld ge-hexflipt ist, "ungerade" durch "gerade" ersetzen.
         */
 

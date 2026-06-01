@@ -25,8 +25,8 @@ Modified 2002,2006,2008,2010,2011 by the cuyo developers
 
 #include "bilddatei.h"
 
-/** Zeigt die Punkte eines Spielers hübsch an. Achtung: Erst _nach_
-    ld-Datei-Laden erzeugen. (Weil erst dann die nötigen Bildchen
+/** Zeigt die Punkte eines Spielers hÃ¼bsch an. Achtung: Erst _nach_
+    ld-Datei-Laden erzeugen. (Weil erst dann die nÃ¶tigen Bildchen
     geladen werden.) */
 class Punktefeld {
 public:
@@ -48,7 +48,7 @@ private:
       weil sonst das log-Zeugs durcheinander kommt. Schade eigentlich. Dann
       machen wir uns halt unseren eigenen. */
   static unsigned int gRandSeed;
-  /** True, wenn sich was geändert hat, d. h. wenn der Bildschirminhalt
+  /** True, wenn sich was geÃ¤ndert hat, d. h. wenn der Bildschirminhalt
       nicht aktuell ist */
   bool mUpdateNoetig;
 

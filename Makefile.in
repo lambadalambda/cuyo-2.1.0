@@ -37,7 +37,7 @@
 # Die Daten sollen jetzt nicht mehr nach /usr/share/cuyo, sondern
 # nach /usr/share/games/cuyo
 # Erst mal noch auskommentiert, weil man das in jede einzelne Makefile.am
-# schreiben müsste, was irgendwie doof ist.
+# schreiben mÃ¼sste, was irgendwie doof ist.
 # pkgdatadir = $(datadir)/games/@PACKAGE@
 VPATH = @srcdir@
 am__make_dryrun = \
@@ -256,11 +256,12 @@ SUBDIRS = src data docs icons po
 
 # Damit die GNU-Dateien nicht notwendig sind:
 # AUTOMAKE_OPTIONS = foreign 
-EXTRA_DIST = autogen.sh sdl.m4
+EXTRA_DIST = autogen.sh sdl.m4 macos/build-app.sh
+APP_BUNDLE = Cuyo.app
 
 # aclocal soll mit -I . aufgerufen werden. Auch, wenn es automatisch von
 # make aufgerufen wird. Automake macht das aber ohne "-I ."; deshalb manuell
-# setzen. (Dadurch, dass hier ACLOCAL gesetzt wird, lässt automake die sonst
+# setzen. (Dadurch, dass hier ACLOCAL gesetzt wird, lÃ¤sst automake die sonst
 # automatisch generierte Zeile "ACLOCAL = @ACLOCAL@" weg.
 ACLOCAL_AMFLAGS = -I .
 CLEANFILES = config.h.in~
@@ -319,6 +320,10 @@ $(srcdir)/config.h.in: @MAINTAINER_MODE_TRUE@ $(am__configure_deps)
 
 distclean-hdr:
 	-rm -f config.h stamp-h1
+
+.PHONY: app
+app: all
+	$(SHELL) $(srcdir)/macos/build-app.sh "$(APP_BUNDLE)" "$(top_builddir)/src/cuyo"
 
 # This directory's subdirectories are mostly independent; you can cd
 # into them and run `make' without going through this Makefile.

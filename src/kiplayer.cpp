@@ -33,7 +33,7 @@ KIPlayer::KIPlayer(Spielfeld * sp): mSp(sp) {
 KIPlayer::~KIPlayer(){
 }
 
-/** Teilt der KI mit, dass ein neuer Level anfängt. (Initialisiert
+/** Teilt der KI mit, dass ein neuer Level anfÃ¤ngt. (Initialisiert
     alles.) */
 void KIPlayer::startLevel() {
   /* Tja, also. So richtig viel zum Initialisieren gibt's nich. */
@@ -48,7 +48,7 @@ void KIPlayer::spielSchritt(){
   if (fall == fallmodus_neu) {
     /* Ein neuer Stein kommt. Wo wollen wir ihn denn hin haben? */
 		
-    /* Die Menge der Züge mit bester Bewertung raussuchen */
+    /* Die Menge der ZÃ¼ge mit bester Bewertung raussuchen */
     int bestx[grx * 4], bestr[grx * 4];
     int bestanz = 0;
     int bestbew = -0x7fff;
@@ -101,7 +101,7 @@ void KIPlayer::spielSchritt(){
 
 
 
-/** Liefert zurück, wie gut ein Blop der Farbe f in Spalte y wäre,
+/** Liefert zurÃ¼ck, wie gut ein Blop der Farbe f in Spalte y wÃ¤re,
     um dy nach oben verschoben. */
 int KIPlayer::bewerteBlop(int x, int dy, int f) {
 
@@ -109,7 +109,7 @@ int KIPlayer::bewerteBlop(int x, int dy, int f) {
     return -0x6666;
 
   /* Richtige y-Koordinate suchen. (getFeldArt liefert auch oberhalb
-     des Spielfelds blopart_keins zurück.) */
+     des Spielfelds blopart_keins zurÃ¼ck.) */
   int y = gry - 1;
   while (mDaten->getFeldArt(x, y) != blopart_keins)
     y--;
@@ -133,7 +133,7 @@ int KIPlayer::bewerteBlop(int x, int dy, int f) {
 	ret += ld->mKINAnGrau;
     }
 	
-  /* Zwei über was von der gleichen Farbe? */
+  /* Zwei Ã¼ber was von der gleichen Farbe? */
   if (mDaten->koordOK(x, y + 2))
     if (mDaten->getFeld(x, y + 2).getFarbe() == f)
       ret += ld->mKINZweiUeber;
@@ -141,14 +141,14 @@ int KIPlayer::bewerteBlop(int x, int dy, int f) {
   return ret;
 }
 
-/** Liefert zurück, wie gut das Fallende bei x in Richtung r
-    wäre. (r = Anzahl der Dreh-Tastendrücke) */
+/** Liefert zurÃ¼ck, wie gut das Fallende bei x in Richtung r
+    wÃ¤re. (r = Anzahl der Dreh-TastendrÃ¼cke) */
 int KIPlayer::bewerteZweiBlops(int x, int r) {
   const Blop * fall = mSp->getFall();
   int f0 = fall[0].getFarbe();
   int f1 = fall[1].getFarbe();
 
-  /* Für Level, bei denen die Farbe sich beim Drehen ändert...: */
+  /* FÃ¼r Level, bei denen die Farbe sich beim Drehen Ã¤ndert...: */
   //for (int i = 0; i < r; i++) {
   //  f0 = ld->mDrehWechsel[f0];
   //  f1 = ld->mDrehWechsel[f1];

@@ -31,7 +31,7 @@ class Str;
 
 
 /* Versucht die Datei na zu laden.
-   Versucht auﬂerdem, die Datei na.gz zu laden.
+   Versucht au√üerdem, die Datei na.gz zu laden.
    Liefert 0, wenn keine der Dateien existiert.
    Throwt, wenn's beim Laden einen Fehler gibt.
    (Falls die SDL-Lad-Routine verwendet wird, kann nicht versucht werden,

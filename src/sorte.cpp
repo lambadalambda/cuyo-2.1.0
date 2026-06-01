@@ -38,7 +38,7 @@ Modified 2001-2003,2005,2006,2008,2010,2011,2014 by the cuyo developers
 
 
 const char cEventNamen[event_anz][33] = {
-  "", /* Der Mal-Code heißt einfach "wuff" und nicht "wuff.draw" oder so. */
+  "", /* Der Mal-Code heiÃŸt einfach "wuff" und nicht "wuff.draw" oder so. */
   "init", "turn", "land", "changeside", "connect",
   "row_up", "row_down",
   "keyleft", "keyright", "keyturn", "keyfall"
@@ -60,7 +60,7 @@ void Sorte::setzeDefaults(DefKnoten * quelle) {
     mDatenDefaultArt[i] = quelle->getDefaultArt(i);
   }
 
-  /* Wenn behaviour nicht gesetzt (das heißt überschrieben) wurde,
+  /* Wenn behaviour nicht gesetzt (das heiÃŸt Ã¼berschrieben) wurde,
      tragen wir jetzt den Default nach. */
   if (mDatenDefaultArt[spezvar_verhalten]==da_nie) {
     mDatenDefaultArt[spezvar_verhalten] = da_kind;
@@ -90,7 +90,7 @@ void Sorte::setzeDefaults(DefKnoten * quelle) {
 
 
 /** Wird von Sorte() aufgerufen; ausgelagert, weil Sorte() langsam
-    lang und unübersichtlich wird */
+    lang und unÃ¼bersichtlich wird */
 void Sorte::ladeCualEvents(const Version & version) {
   /***** Mal-cual-Code laden. (Sonderbehandlung; nicht so wie die
          anderen Events.) *****/
@@ -128,7 +128,7 @@ void Sorte::ladeCualEvents(const Version & version) {
   }
 
   /* Den Leveldaten mitteilen, wie viele Bildchen unsere Blops
-     höchstens gleichzeitig malen. */
+     hÃ¶chstens gleichzeitig malen. */
   if (mEventCode[event_draw]) {
     int sh = mEventCode[event_draw]->getStapelHoehe(ld->mNachbarStapelHoehe);
     if (sh > ld->mStapelHoehe)
@@ -136,7 +136,7 @@ void Sorte::ladeCualEvents(const Version & version) {
   }
 
 
-  /***** Cual-Code für andere Events laden (optional) *****/
+  /***** Cual-Code fÃ¼r andere Events laden (optional) *****/
 
   /* i erst bei 1 los; 0 ist event_draw, der eine Sonderbehandlug ist. */
   for (int i = 1; i < event_anz; i++) {
@@ -159,10 +159,10 @@ void Sorte::ladeCualEvents(const Version & version) {
 
 
 
-/** Lädt die Sorte mit dem angegebenen Namen. Schaut auch in der
+/** LÃ¤dt die Sorte mit dem angegebenen Namen. Schaut auch in der
     entsprechenden Gruppe von mLevelConf[ldteil_level] nach, setzt die Gruppe
-    aber danach zurück. blopart muss nur angegeben werden, damit ein
-    paar Art-abhängige Defaults richtig gesetzt werden können.
+    aber danach zurÃ¼ck. blopart muss nur angegeben werden, damit ein
+    paar Art-abhÃ¤ngige Defaults richtig gesetzt werden kÃ¶nnen.
     Throwt Fehler, wenn erfolglos. */
 Sorte::Sorte(const Str & name, const Version & version, int blopart) {
 
@@ -173,7 +173,7 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
      in global.* */
   mName = picsEndungWeg(name);
 
-  /* Für die restlichen Variablen erst mal ein paar Defaults setzen */
+  /* FÃ¼r die restlichen Variablen erst mal ein paar Defaults setzen */
   /* Rand-Verbindung nur bei nix-Blop. */
   for (int i = 0; i < 4; i++)
     mVerbindetMitRand[i] = mBlopart == blopart_keins;
@@ -182,7 +182,7 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
   /* dito PlatzAnzahl */
   mPlatzAnzahl = ld->mPlatzAnzahlDefault;
   /* Keine Bildchen */
-  loeschBilder(); // Alte Bilder löschen
+  loeschBilder(); // Alte Bilder lÃ¶schen
   /* Keine Event-Programme */
   for (int i = 0; i < event_anz; i++)
     mEventCode[i] = 0;
@@ -200,8 +200,8 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
      es trotzdem den Namen "global"; das einzige, was dann passiert,
      ist, dass weiter unten der Cual-Code nicht geladen wird.) */
   if (name.isEmpty()) {
-    /* Für bessere Debug-Ausgaben setzen wir uns aber trotzdem noch
-       einen schönen Namen. */
+    /* FÃ¼r bessere Debug-Ausgaben setzen wir uns aber trotzdem noch
+       einen schÃ¶nen Namen. */
     switch (mBlopart) {
       case blopart_keins: mName = "nothing"; break;
       //case blopart_farbe: mName = "color"; break;
@@ -220,7 +220,7 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
   
   {
   
-    /* In den Unterabschnitt zu diesem Bildchen gehen. false heißt: Wenn's
+    /* In den Unterabschnitt zu diesem Bildchen gehen. false heiÃŸt: Wenn's
        den Abschnitt nicht gibt, nicht gleich throwen */
     DatenDateiPush ddp(*ld->mLevelConf[ldteil_level], name, version, false);
 
@@ -240,7 +240,7 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
      * behandeln? */
     if (mBlopart != blopart_global) {
 
-      /* Gibt es zu diesem Bildchen überhaupt einen Abschnitt in
+      /* Gibt es zu diesem Bildchen Ã¼berhaupt einen Abschnitt in
 	 der Config-Datei? */
       if (dd->existiertSquirrelKnoten()) {
 	/* OK, es gibt in der Gruppe mit diesem Namen einen pics-Eintrag;
@@ -252,7 +252,7 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
 	if (mNachbarschaft < 0 || mNachbarschaft > nachbarschaft_letzte)
           throw Fehler("%s","neighbours out of range");
 
-	/* dito PlatzAnzahl, aber irgendwo muß es definiert werden
+	/* dito PlatzAnzahl, aber irgendwo muÃŸ es definiert werden
            (im Gegensatz zu mNachbarschaft gibt es keinen Default) */
 	mPlatzAnzahl = dd->
 	  getZahlEintragMitDefault("numexplode", version, mPlatzAnzahl);
@@ -266,8 +266,8 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
           anz_bi = 0;
 	mBilddateien.resize(anz_bi);
 
-	/* Falls ein Throw während des Ladens der Bilder kommt, ist das Array
-           erst halb gefüllt. Damit es später richtig gelöscht werden kann,
+	/* Falls ein Throw wÃ¤hrend des Ladens der Bilder kommt, ist das Array
+           erst halb gefÃ¼llt. Damit es spÃ¤ter richtig gelÃ¶scht werden kann,
            sollten nicht existente Bilder 0-Pointer sein... */
 	for (int i = 0; i < anz_bi; i++)
           mBilddateien[i] = 0;
@@ -287,9 +287,9 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
 	    getZahlEintragMitDefault(cVerteilungsNamen[i], version,
 				     mVerteilung[i]);
 
-	/* Ende: In Config existiert Abschnitt für dieses Bildchen */
+	/* Ende: In Config existiert Abschnitt fÃ¼r dieses Bildchen */
       } else {
-	/* Kein Abschnitt in der Config für dieses Icon. Also direkt den Namen
+	/* Kein Abschnitt in der Config fÃ¼r dieses Icon. Also direkt den Namen
            als Bilddateinamen verwenden. (Und zwar den Namen _mit_ Endung.)
            Aber nur bei sorten, wo wir Bildchen erwarten. */
 	if (mBlopart != blopart_semiglobal) {
@@ -302,7 +302,7 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
 
     } // Ende von: kein Global-Blop
 
-    /* Was man für startdist so braucht. */
+    /* Was man fÃ¼r startdist so braucht. */
     Str distkey = dd->getWortEintragMitDefault("distkey", version, "");
     if (distkey!="") {
       mDistKey = ld->liesDistKey(distkey);
@@ -314,16 +314,16 @@ Sorte::Sorte(const Str & name, const Version & version, int blopart) {
       throw Fehler("illegal versions=%d for %s", mVersions, mName.data());
 
     /* Und jetzt nochmal PlatzAnzahl verwalten
-       - aber nur für per Default gewichtsplatzende */
+       - aber nur fÃ¼r per Default gewichtsplatzende */
     if ((mDatenDefault[spezvar_verhalten] & platzt_bei_gewicht)!=0) {
-      /* Prüfen, ob PlatzAnzahl inzwischen einen gültigen Wert hat */
+      /* PrÃ¼fen, ob PlatzAnzahl inzwischen einen gÃ¼ltigen Wert hat */
       if (mPlatzAnzahl==PlatzAnzahl_undefiniert)
         throw Fehler("numexplode undefined for %s",mName.data());
 
       ld->neue_PlatzAnzahl(mPlatzAnzahl);
     }
 
-    /* Wahrscheinlichkeiten überprüfen */
+    /* Wahrscheinlichkeiten Ã¼berprÃ¼fen */
     for (int i=0; i<anzahl_wv; i++) {
       if (mVerteilung[i]<0)
 	throw Fehler("%s must not be negative",cVerteilungsNamen[i]);
@@ -384,13 +384,13 @@ Sorte::~Sorte(){
 
 
 
-/** löscht die ganzen Bilder aus dem mBilddateien-Array */
+/** lÃ¶scht die ganzen Bilder aus dem mBilddateien-Array */
 void Sorte::loeschBilder() {
   for (int i = 0; i < (int) mBilddateien.size(); i++)
     if (mBilddateien[i])
       delete mBilddateien[i];
 		
-  /* Damit keine Pointer in der Luft hängen...: */
+  /* Damit keine Pointer in der Luft hÃ¤ngen...: */
   mBilddateien.clear();
 }
 

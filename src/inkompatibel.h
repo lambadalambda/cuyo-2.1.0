@@ -36,7 +36,7 @@
 
 
 #ifdef WIN32
-/* Ob das folgende die beste L�sung f�r Windows ist, wei� ich nicht.
+/* Ob das folgende die beste Lösung für Windows ist, weiß ich nicht.
    Aber es ist eine. */s
 #ifndef PKGDATADIR
 #define PKGDATADIR (PACKAGE"-"VERSION"\\data")

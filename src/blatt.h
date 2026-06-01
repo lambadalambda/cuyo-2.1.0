@@ -46,7 +46,7 @@ enum {
   anz_blattpics
 };
 
-/* Menüpunkte werden an verschiedenen Linien zentriert. Die Positionen
+/* MenÃ¼punkte werden an verschiedenen Linien zentriert. Die Positionen
    dieser Linien werden getrennt berechnet. Siehe BlattMenu::oeffnen */
 enum ZentrierLinie {
   zl_zentriert, zl_accel, zl_daten, zl_anzahl
@@ -67,7 +67,7 @@ public:
   virtual void mouseButtonEvent(bool , int , int ) {}
   virtual void mouseMotionEvent(bool , int , int  , int , int) {}
   virtual void anzeigen() = 0;
-  
+
   virtual void zeitSchritt() {}
 
  /* Global-Zeug */
@@ -95,10 +95,10 @@ class BlattSpiel: public Blatt {
   virtual void resizeEvent();
   virtual void anzeigen();
   virtual void zeitSchritt();
-  
+
   void randNeuMalen();
   void setPunkte(int sp, int pt);
- 
+
  private:
   void malInfos(int sp, int x);
 };
@@ -110,13 +110,13 @@ class BlattSpiel: public Blatt {
 class MenuEintrag;
 
 
-/* Konstanten für mausbereich.mEintrag */
+/* Konstanten fÃ¼r mausbereich.mEintrag */
 #define eintrag_keiner (-1)
 #define eintrag_scrollleiste (-2)
 
-/* Der einzige Subbereich, der für Tastatur-User existiert. */
+/* Der einzige Subbereich, der fÃ¼r Tastatur-User existiert. */
 #define subbereich_default 0
-/* Die folgenden Konstanten sind nur zur Übergabe von oder an
+/* Die folgenden Konstanten sind nur zur Ãœbergabe von oder an
    Funktionen und nicht zum Speichern in einem MausBereich. */
 #define subbereich_hyperaktiv (-2)
 #define subbereich_keiner (-1)
@@ -126,16 +126,16 @@ class MenuEintrag;
 struct MausBereich {
 
   int mEintrag;
-  /* Die Bedeutung von subbereich hängt von der Menüeintragart ab.
-     Subbereich ist nur für Maususer. Aus Sicht von Tastatur-Usern
-     gibt es nur den default-Subbereich. (Sobald eine Taste gedrückt
+  /* Die Bedeutung von subbereich hÃ¤ngt von der MenÃ¼eintragart ab.
+     Subbereich ist nur fÃ¼r Maususer. Aus Sicht von Tastatur-Usern
+     gibt es nur den default-Subbereich. (Sobald eine Taste gedrÃ¼ckt
      wird, sollte auch wieder dort hin geschaltet werden.) */
   int mSubBereich;
-  
+
   MausBereich(): mEintrag(eintrag_keiner) {}
   explicit MausBereich(int e): mEintrag(e), mSubBereich(subbereich_default) {}
   MausBereich(int e, int sb): mEintrag(e), mSubBereich(sb) {}
-  
+
   bool operator==(const MausBereich & m) const {
     if (mEintrag != m.mEintrag)
       return false;
@@ -149,7 +149,7 @@ struct MausBereich {
 
 class MenuEintragSubmenu;
 
-enum yneuwahl {   /* Zur Übergabe an calcScroll():
+enum yneuwahl {   /* Zur Ãœbergabe an calcScroll():
 		     wo (vertikal) soll der mWahl-Eintrag stehen? */
   ynw_mitte,
   ynw_oben,
@@ -158,52 +158,52 @@ enum yneuwahl {   /* Zur Übergabe an calcScroll():
 
 class BlattMenu: public Blatt {
   friend struct DrawDing;
-  friend class MenuEintrag;  /* Damit Menüpunkte doEscape() aufrufen können */
+  friend class MenuEintrag;  /* Damit MenÃ¼punkte doEscape() aufrufen kÃ¶nnen */
 
  protected:
-  /* Soll es auch dann eine Scrollleiste haben, wenn sie unnötig ist?
+  /* Soll es auch dann eine Scrollleiste haben, wenn sie unnÃ¶tig ist?
      (=> hat auch escape-button) */
   bool mImmerScrollleiste;
   std::vector<MenuEintrag*> mEintraege;
   std::vector<int> mEintraegeY;  /* relativ zu mY0.
 				    Geht eins weiter als mEintraege,
-				    so daß es auch die Gesamthöhe enthält. */
-  BlattMenu * mObermenu;    /* NULL für das Hauptmenü */
-  
-  /* Wenn der Eintrag, wo dies ein Untermenü ist, erfahren möchte, wenn
-     das Menü verlassen wird, sollte er sich mit setObereintrag() hier
+				    so daÃŸ es auch die GesamthÃ¶he enthÃ¤lt. */
+  BlattMenu * mObermenu;    /* NULL fÃ¼r das HauptmenÃ¼ */
+
+  /* Wenn der Eintrag, wo dies ein UntermenÃ¼ ist, erfahren mÃ¶chte, wenn
+     das MenÃ¼ verlassen wird, sollte er sich mit setObereintrag() hier
      eintragen. */
   MenuEintragSubmenu * mObereintrag;
 
-  /* Wenn was Hyperaktiv ist, kann mWahl trotzdem ein anderer Menüpunkt
-     sein: wenn sich die Maus über einem anderen Menüpunkt befindet.
-     (Tastendrücke gehen dann aber an den hyperaktiven Eintrag) */
+  /* Wenn was Hyperaktiv ist, kann mWahl trotzdem ein anderer MenÃ¼punkt
+     sein: wenn sich die Maus Ã¼ber einem anderen MenÃ¼punkt befindet.
+     (TastendrÃ¼cke gehen dann aber an den hyperaktiven Eintrag) */
   MausBereich mWahl;
-  /* True, wenn Button unten; wird (im Moment) nur für Scrollleistenpfeile
+  /* True, wenn Button unten; wird (im Moment) nur fÃ¼r Scrollleistenpfeile
      gebraucht. */
   bool mPress;
   int mHyperaktiv;  // eintrag_keiner wenn nix hyperaktiv ist
   Str mInfoText;
-  int mInfoW;       // negativ für "kein Scrollen", sonst Textbreite
+  int mInfoW;       // negativ fÃ¼r "kein Scrollen", sonst Textbreite
   int mInfoX;       /* current position of scrolling info text.
 		       Can be negative. In fact, the scrolling text is drawn
 		       twice: This is the left copy, the right one starts
 		       at mInfox+mInfoW. */
 
-  /* mX0 = x-Koordinate fürs alignen... getrennt nach 
-     mY0 = y-Koordinate vom oberen Rand von Menüpunkt 0
+  /* mX0 = x-Koordinate fÃ¼rs alignen... getrennt nach
+     mY0 = y-Koordinate vom oberen Rand von MenÃ¼punkt 0
      (evtl. weit oberhalb vom Bildschirm) */
   int mX0[zl_anzahl], mY0, mZeigVon, mZeigBis;
-  /* mAnimXX: Wie ohne Anim, aber tatsächliche Position während einer
+  /* mAnimXX: Wie ohne Anim, aber tatsÃ¤chliche Position wÃ¤hrend einer
      Scroll-Animation (im Gegensatz zu: Zielposition) */
   int mAnimY0, mAnimZeigVon, mAnimZeigBis;
   /* Aktuelle Scrollgeschwindigkeit */
   int mScrollGesch;
-  
+
   bool mRahmenUpdaten;
   bool mRaenderUpdaten;
   bool mInfozeileUpdaten;
-  
+
  public:
   explicit BlattMenu(bool immerscrollleiste = false);
   virtual ~BlattMenu();
@@ -211,7 +211,7 @@ class BlattMenu: public Blatt {
      sein soll. Schoener waers, obermenu direkt dem Konstruktor zu
      uebergeben. Das wuerde aber bedeuten, dass man gezwungen ist, in
      *jeder* Klasse, die von BlattMenu erbt, einen Konstruktor zu
-     schreiben. Liefert einfach this zurueck, damit man 
+     schreiben. Liefert einfach this zurueck, damit man
        (new BlattMenuXXX())->setObermenu(...)
      schreiben kann */
   BlattMenu * setObermenu(BlattMenu * obermenu);
@@ -227,52 +227,52 @@ class BlattMenu: public Blatt {
   virtual void anzeigen();
   virtual void zeitSchritt();
 
- protected:  
+ protected:
   virtual void doEscape();
   virtual void doReturn(bool durchMaus);
-    
+
   void menuLoeschen();
 
-  /* Ändert mWahl und kümmert sich drum, dass Graphik geupdatet wird */
+  /* Ã„ndert mWahl und kÃ¼mmert sich drum, dass Graphik geupdatet wird */
   void setWahl(MausBereich wahl);
   void setWahl(int eintrag, int subBereich = subbereich_default);
- 
-  /* Ändert mHyperaktiv und kümmert sich drum, dass Graphik geupdatet wird */
+
+  /* Ã„ndert mHyperaktiv und kÃ¼mmert sich drum, dass Graphik geupdatet wird */
   void setHyperaktiv(int ha);
 
-  /* Kümmert sich um mInfotext und mInfoY.
-     Wird aufgerufen, wenn sich mInfotext vielleicht ändern soll.
+  /* KÃ¼mmert sich um mInfotext und mInfoY.
+     Wird aufgerufen, wenn sich mInfotext vielleicht Ã¤ndern soll.
      Also unter anderem von setWahl() und setHyperaktiv() */
   void updateInfo();
 
-  /* Teilt dem Eintrag seinen neuen Subbereich mit. Der Eintrag kümmert
+  /* Teilt dem Eintrag seinen neuen Subbereich mit. Der Eintrag kÃ¼mmert
      sich dann um sein Graphik-Update */
   void updateEintrag(int e);
-  
+
   void sichtbaresUpdaten();
- 
+
   bool istScrollbar() const;
 
   void scrollleisteScroll(int sgn);
- 
+
   /* Gleicht mY0, mZeigVon und mZeigBis an mWahl an.
-     sprung = true => keine Animation, sondern direkt dort hin. */  
+     sprung = true => keine Animation, sondern direkt dort hin. */
   void setScrollZielHigh(yneuwahl = ynw_mitte, bool sprung = false);
-  
+
   /* Setzt mY0 und gleicht mZeigVon und mZeigBis an.
-     sprung = true => keine Animation, sondern direkt dort hin. */  
+     sprung = true => keine Animation, sondern direkt dort hin. */
   void setScrollZielLow(int neuy, bool sprung = false);
-  
+
   void scrollZeitSchritt();
-  
+
   /* Berechnet zeigVon und zeigBis aus Y0... mit oder ohne anim */
   void calcZeigVonBis(int y0, int & von, int & bis);
-  
+
  private:
   void navigiere(int d, int vorschlag = -1);
-  
+
   MausBereich getMausPos(int x, int y);
-  
+
   /* Wo befindet sich der Cursor aus Sicht von Tastatur-Usern? */
   int getTastenCursorPos();
 };
@@ -284,9 +284,9 @@ class BlattStartAt: public BlattMenu {
 
  public:
   BlattStartAt(): BlattMenu(true) {}  /* true: Scrollleiste immer da... und esc-Button */
- 
+
   virtual void oeffnen(bool durchMaus, int wahl = eintrag_keiner);
-    /* Hier wird der int ignoriert, da sich die Klasse selbst drum kümmert */
+    /* Hier wird der int ignoriert, da sich die Klasse selbst drum kÃ¼mmert */
  protected:
   virtual void doReturn(bool durchMaus);
 };
@@ -307,7 +307,7 @@ class BlattPrefs: public BlattMenu {
 
  public:
   BlattPrefs();
-  
+
  protected:
   virtual void doEscape();
 };

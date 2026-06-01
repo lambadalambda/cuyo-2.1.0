@@ -68,14 +68,14 @@ class ConfigDatei {
 
  protected:
   Str mName;
-  /** 0, wenn sich die Datei nicht öffnen ließ */
+  /** 0, wenn sich die Datei nicht Ã¶ffnen lieÃŸ */
   FILE * mDatei;
 	
   Str mAbschnitt;
   int mAbschnittPos;
 
 	
-  /** Liefert zurück, was für ein Zeilentyp die Zeile ist:
+  /** Liefert zurÃ¼ck, was fÃ¼r ein Zeilentyp die Zeile ist:
       leer, abschnitt, zuweisung. In a und b werden interessante
       Positionen abgespeichert... */
   int getZeilenTyp(const Str & z, int & a, int & b) const;
@@ -85,8 +85,8 @@ class ConfigDatei {
 
 
 
-/** Ändert den Abschnitt zeitweilig (so lange, bis das Objekt wieder
-		zerstört wird.) */
+/** Ã„ndert den Abschnitt zeitweilig (so lange, bis das Objekt wieder
+		zerstÃ¶rt wird.) */
 class ConfigAbschnittPush {
  public:
   ConfigAbschnittPush(ConfigDatei & c, const Str & name): mConf(c) {
