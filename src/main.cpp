@@ -27,7 +27,7 @@ Modified 2001,2002,2006-2008,2010,2011,2014 by the cuyo developers
 
 #if HAVE_GETOPT
 /* Laut man-page muss man <unistd.h> includen, wenn man getopt() verwenden
-   will. Laut gcc <getopt.h>. gcc sitzt am längeren Hebel... */
+   will. Laut gcc <getopt.h>. gcc sitzt am lï¿½ngeren Hebel... */
 //#include <unistd.h>
 #include <getopt.h>
 #endif
@@ -42,6 +42,10 @@ Modified 2001,2002,2006-2008,2010,2011,2014 by the cuyo developers
 #include "ui.h"
 #include "ui2cuyo.h"
 #include "version.h"
+
+#ifdef main
+#undef main
+#endif
 
 
 void hilfe() {
@@ -67,7 +71,7 @@ void aufrufFehler() {
 
 
 #if !HAVE_GETOPT
-/* selbstprogrammiertes getopt()... funkioniert sehr eingeschränkt. */
+/* selbstprogrammiertes getopt()... funkioniert sehr eingeschrï¿½nkt. */
 
 
 #error Version without getopt has never been tested
@@ -117,7 +121,7 @@ void scanVersion(char * liste) {
     char* ende;
     /* Suche das Ende des aktuellen Merkmals. */
     for (ende=liste; *ende!=0 && *ende!=','; ende++) {}
-    /* leere Merkmale werden unterdrückt */
+    /* leere Merkmale werden unterdrï¿½ckt */
     if (liste==ende)  /* Da *liste!=0, wissen wir jetzt *ende=','. */
       liste++;
     else {
@@ -135,7 +139,7 @@ void scanVersion(char * liste) {
 }
 
 /* Sucht, ob in den Optionen irgendwo --name=wert oder --name wert steht,
-   ruft dann verwalter(wert) auf und löscht diesen Teil aus den Optionen. */
+   ruft dann verwalter(wert) auf und lï¿½scht diesen Teil aus den Optionen. */
 void scanWertOption(int &argc, char *argv[], const char * name,
 		    optionsVerwalter* verwalter) {
   for (int i=1; i<argc; i++) {
@@ -172,7 +176,7 @@ void scanOptionen(int argc, char *argv[]) {
 
   /* Zuerst nach ---Optionen suchen (genauer: "--"-Optionen),
      damit das im Zweifelsfall eigene getopt() nicht durcheinander kommt.
-     Die gefundenen Optionen werden gelöscht. */
+     Die gefundenen Optionen werden gelï¿½scht. */
 
   Cuyo::mKommandoZeilenVersion = Version();
   scanWertOption(argc,argv,"--version",&scanVersion);
@@ -211,14 +215,14 @@ void scanOptionen(int argc, char *argv[]) {
     }
   }
 
-  /* Ist da noch ein Argument übrig? Dann ist das die übergebene
+  /* Ist da noch ein Argument ï¿½brig? Dann ist das die ï¿½bergebene
      ld-Datei. */
   if (optind < argc) {
     gDateiUebergeben = true;
     gLevelDatei = argv[optind++];
   }
   
-  /* Immer noch Argumente übrig? Das ist ein Fehler */
+  /* Immer noch Argumente ï¿½brig? Das ist ein Fehler */
   if (optind < argc) {
     print_to_stderr(_sprintf(_("%s: Too many arguments\n"), argv[0]));
     aufrufFehler();
@@ -244,7 +248,7 @@ int main(int argc, char *argv[])
        Verzeichnissen nach den Daten-Dateien zu suchen. */
     gCuyoPfad = nimmPfad(argv[0]);
     
-    /* Ist das hier noch nötig, da es im Moment vor jedem Level-Start
+    /* Ist das hier noch nï¿½tig, da es im Moment vor jedem Level-Start
        einzeln aufgerufen wird? Egal. */
     srand(time(0));
     

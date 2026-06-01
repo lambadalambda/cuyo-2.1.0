@@ -16,6 +16,10 @@
 /* Define to 1 if you have the <stdint.h> header file. */
 #undef HAVE_STDINT_H
 
+/* Define this to use SDL2_mixer through the local SDL_mixer compatibility
+   declarations. */
+#undef HAVE_SDL2_MIXER
+
 /* Define to 1 if you have the <stdlib.h> header file. */
 #undef HAVE_STDLIB_H
 

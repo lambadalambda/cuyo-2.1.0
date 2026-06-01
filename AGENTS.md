@@ -21,7 +21,7 @@ Port Cuyo 2.1.0 to build and run reliably on modern macOS while preserving the o
 - Build entry points: `./configure`, `make`, `make -C src run`, and `./autogen.sh` when regenerating Autotools files.
 - Build system: Autoconf, Automake, generated `configure`, generated `Makefile.in`, and package-specific macros in `sdl.m4` and `acinclude.m4`.
 - Compiler: C++ compiler accepted by Autoconf, currently using legacy flags from `configure.ac`.
-- Graphics/audio dependencies: SDL 1.2, SDL_mixer, and optionally `sdl12-compat` on modern macOS if native SDL 1.2 is unavailable.
+- Graphics/audio dependencies: SDL 1.2, SDL_mixer, and optionally `sdl12-compat` on modern macOS if native SDL 1.2 is unavailable. Current Homebrew builds may use `SDL2_mixer` as a fallback because SDL_mixer 1.2 is no longer packaged.
 - Compression dependency: zlib for `.xpm.gz` assets.
 - Parser generators: flex and bison for `src/scanner.ll` and `src/parser.yy`.
 - Translation tooling: gettext files under `po/`.

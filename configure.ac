@@ -20,7 +20,7 @@ dnl
 dnl Muss immer am Anfang stehen.
 AC_INIT(cuyo,[2.1.0], cuyo@karimmi.de)
 dnl Die angegebene Datei ist irgend eine; und nur dazu da, um an deren
-dnl Existenz rausfinden zu können, ob's das richtige Verzeichnis ist.
+dnl Existenz rausfinden zu kï¿½nnen, ob's das richtige Verzeichnis ist.
 AC_CONFIG_SRCDIR(src/cuyo.cpp)
 dnl these here make AM_PATH_SDL_CUYO less noisy
 AC_ARG_PROGRAM
@@ -30,7 +30,7 @@ AM_INIT_AUTOMAKE([foreign -Wall -Wno-portability])
 dnl Bernhard will das: (damit kaputte Automakes nix kaputt machen)
 AM_MAINTAINER_MODE
 
-dnl Sorgt dafür, dass defines nicht mit -D übergeben werden, sondern in
+dnl Sorgt dafï¿½r, dass defines nicht mit -D ï¿½bergeben werden, sondern in
 dnl config.h geschrieben werden. (Dazu muss vorher autoheader aufgerufen
 dnl werden, um config.h.in zu erzeugen.) Wenn man Automake benutzt, muss
 dnl man die AM_-Version dieses Makros verwenden. (Warum auch immer.)
@@ -83,7 +83,7 @@ dnl -------------------------------------------------------------------------
 AM_PROG_LEX
 dnl AM_PROG_LEX scheint einen Bug zu haben: Da taucht die Zeile
 dnl test -n "$LEX" || LEX=""$missing_dir/missing flex""
-dnl im configure-skript auf. Also mit zu vielen Anführungszeichen.
+dnl im configure-skript auf. Also mit zu vielen Anfï¿½hrungszeichen.
 dnl Aber die info-page von automake sagt sowieso, dass, wenn man
 dnl %noyywrap verwendet, man statt AM_PROG_LEX aufzurufen folgendes
 dnl tun soll:
@@ -107,9 +107,9 @@ dnl -------------------------------------------------------------------------
 
 dnl Gibt's die LibZ? Wenn ja, kann Cuyo komprimierte Bilddateien
 dnl laden. Wenn's die Lib gibt, wird:
-dnl - "-lz" an gcc übergeben (genauer: vor die autoconf-Variable @LIBS@ gehängt)
+dnl - "-lz" an gcc ï¿½bergeben (genauer: vor die autoconf-Variable @LIBS@ gehï¿½ngt)
 dnl - In config.h wird "#define HAVE_LIBZ 1" geschrieben
-dnl - Das "if HASLIBZ" in den Makefile.am ausgeführt
+dnl - Das "if HASLIBZ" in den Makefile.am ausgefï¿½hrt
 dnl AC_CHECK_LIB(z, gzopen)
 AC_CHECK_LIB(z, gzopen, [
   dnl "#define HAVE_LIBZ 1" in config.h schreiben (siehe auch acconfig.h)
@@ -129,7 +129,18 @@ if test -z "$SDL_LIBS"; then AC_MSG_ERROR([SDL is required to compile Cuyo])
 fi
 
 AC_CHECK_LIB(SDL_mixer,Mix_OpenAudio,[SDL_LIBS="$SDL_LIBS -lSDL_mixer"],
-		[AC_MSG_ERROR([SDL_mixer is required to compile Cuyo])],
+		[
+		AC_PATH_PROG(PKG_CONFIG, pkg-config, no)
+		if test "$PKG_CONFIG" != no && $PKG_CONFIG --exists SDL2_mixer; then
+		  SDL2_MIXER_CPPFLAGS=`$PKG_CONFIG --cflags SDL2_mixer`
+		  SDL2_MIXER_LIBS=`$PKG_CONFIG --libs SDL2_mixer`
+		  SDL_CPPFLAGS="$SDL_CPPFLAGS $SDL2_MIXER_CPPFLAGS"
+		  SDL_LIBS="$SDL_LIBS $SDL2_MIXER_LIBS"
+		  AC_DEFINE_UNQUOTED(HAVE_SDL2_MIXER, 1, [Define this to use SDL2_mixer through the local SDL_mixer compatibility declarations.])
+		else
+		  AC_MSG_ERROR([SDL_mixer or SDL2_mixer is required to compile Cuyo])
+		fi
+		],
                 [$SDL_LIBS])
 
 save_CPPFLAGS="$CPPFLAGS"

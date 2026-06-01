@@ -45,6 +45,12 @@ AC_ARG_ENABLE(sdltest, [  --disable-sdltest       Do not try to compile and run 
     SDL_CPPFLAGS=`$SDL_CONFIG $sdlconf_args --cflags`
     SDL_LIBS=`$SDL_CONFIG $sdlconf_args --libs`
     SDL_LIBS=${SDL_LIBS#-L/usr/lib }
+    case `uname -s` in
+      Darwin*)
+        SDL_CPPFLAGS="$SDL_CPPFLAGS -DSDL_MAIN_HANDLED"
+        SDL_LIBS=`echo "$SDL_LIBS" | sed 's/-lSDLmain //'`
+        ;;
+    esac
 
     sdl_major_version=`$SDL_CONFIG $sdl_args --version | \
            sed 's/\([[0-9]]*\).\([[0-9]]*\).\([[0-9]]*\)/\1/'`
@@ -67,6 +73,9 @@ dnl
 #include <stdlib.h>
 #include <string.h>
 #include "SDL.h"
+#ifdef main
+#undef main
+#endif
 
 char*
 my_strdup (char *str)
@@ -144,6 +153,9 @@ int main (int argc, char *argv[])
           AC_TRY_LINK([
 #include <stdio.h>
 #include "SDL.h"
+#ifdef main
+#undef main
+#endif
 
 int main(int argc, char *argv[])
 { return 0; }

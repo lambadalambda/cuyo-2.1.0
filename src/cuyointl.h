@@ -39,6 +39,7 @@ Modified 2001,2008-2011 by the cuyo developers
 
   #define _(String) (String)
   #define N_(String) (String)
+  #define ngettext(Singular, Plural, N) ((N) == 1 ? (Singular) : (Plural))
 
 #endif
 
@@ -59,4 +60,3 @@ char * convert_for_window_title(const char *);
       because the string may contain non-terminating 0s. */
 
 #endif
-

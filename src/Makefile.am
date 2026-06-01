@@ -33,14 +33,14 @@ cuyo_SOURCES = bilddatei.cpp blopbesitzer.cpp blop.cpp blopgitter.cpp configdate
 cuyo_SOURCES += $(BUILT_SOURCES)
 
 ## Damit auch die Header in die Distribution kommen
-noinst_HEADERS = bilddatei.h blopbesitzer.h blopgitter.h blop.h configdatei.h cuyointl.h fall.h inkompatibel.h cuyo.h kiplayer.h layout.h leveldaten.h nachbariterator.h sorte.h spielfeld.h pfaditerator.h fehler.h xpmladen.h code.h knoten.h datendatei.h variable.h definition.h bildstapel.h aufnahme.h punktefeld.h global.h prefsdaten.h sound.h ort.h ui.h stringzeug.h version.h ui2cuyo.h font.h sdltools.h blatt.h menueintrag.h maske.h
+noinst_HEADERS = bilddatei.h blopbesitzer.h blopgitter.h blop.h configdatei.h cuyointl.h fall.h inkompatibel.h cuyo.h kiplayer.h layout.h leveldaten.h nachbariterator.h sorte.h spielfeld.h pfaditerator.h fehler.h xpmladen.h code.h knoten.h datendatei.h variable.h definition.h bildstapel.h aufnahme.h punktefeld.h global.h prefsdaten.h sound.h ort.h ui.h stringzeug.h version.h ui2cuyo.h font.h sdltools.h blatt.h menueintrag.h maske.h sdl2_mixer_compat.h
 
 ## Damit der User keinen bison zu haben braucht, liefert automake
 ## das parser.cc automatisch mit. Aber offenbar nicht das parser.h.
 noinst_HEADERS += parser.h
 
 # Offenbar blickt das depend-dings nicht, dass scanner.ll von
-# parser.h abhängt:
+# parser.h abhï¿½ngt:
 scanner.ll: parser.h
 
 ## Lex und Yacc...:
@@ -52,7 +52,7 @@ cuyo_LDADD = $(SDL_LIBS)
 
 ## PKGDATADIR := Verzeichnis mit level.descr, etc.
 ## Dadurch, dass es so hier steht, kann man das
-## Data-Dir zu Makezeiten noch ändern (im Gegensatz zu: steht in configure.in;
+## Data-Dir zu Makezeiten noch ï¿½ndern (im Gegensatz zu: steht in configure.in;
 ## dann ist es nach ./configure schon festgelegt).
 AM_CPPFLAGS = $(SDL_CPPFLAGS) -DPKGDATADIR=\"$(pkgdatadir)\" -DLOCALEDIR=\"$(localedir)\"
 
@@ -60,7 +60,7 @@ AM_CPPFLAGS = $(SDL_CPPFLAGS) -DPKGDATADIR=\"$(pkgdatadir)\" -DLOCALEDIR=\"$(loc
 ## wird ARGV[0]-Pfad/../Resources verwendet
 
 
-# Damit man alles unnötige Zeug löschen kann
+# Damit man alles unnï¿½tige Zeug lï¿½schen kann
 MAINTAINERCLEANFILES = Makefile.in
 
 CLEANFILES = parser.output
@@ -68,5 +68,4 @@ CLEANFILES = parser.output
 # Cuyo starten...
 run: cuyo
 	./cuyo -d
-
 

@@ -249,12 +249,12 @@ noinst_HEADERS = bilddatei.h blopbesitzer.h blopgitter.h blop.h \
 	datendatei.h variable.h definition.h bildstapel.h aufnahme.h \
 	punktefeld.h global.h prefsdaten.h sound.h ort.h ui.h \
 	stringzeug.h version.h ui2cuyo.h font.h sdltools.h blatt.h \
-	menueintrag.h maske.h parser.h
+	menueintrag.h maske.h sdl2_mixer_compat.h parser.h
 AM_YFLAGS = -d -v
 cuyo_LDADD = $(SDL_LIBS)
 AM_CPPFLAGS = $(SDL_CPPFLAGS) -DPKGDATADIR=\"$(pkgdatadir)\" -DLOCALEDIR=\"$(localedir)\"
 
-# Damit man alles unnötige Zeug löschen kann
+# Damit man alles unnï¿½tige Zeug lï¿½schen kann
 MAINTAINERCLEANFILES = Makefile.in
 CLEANFILES = parser.output
 all: all-am
@@ -628,7 +628,7 @@ uninstall-am: uninstall-binPROGRAMS
 
 
 # Offenbar blickt das depend-dings nicht, dass scanner.ll von
-# parser.h abhängt:
+# parser.h abhï¿½ngt:
 scanner.ll: parser.h
 
 # Cuyo starten...

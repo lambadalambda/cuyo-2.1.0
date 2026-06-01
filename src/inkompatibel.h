@@ -30,9 +30,13 @@
 #define HAVE_LIBZ 0
 #endif
 
+#ifndef HAVE_SDL2_MIXER
+#define HAVE_SDL2_MIXER 0
+#endif
+
 
 #ifdef WIN32
-/* Ob das folgende die beste Lösung für Windows ist, weiß ich nicht.
+/* Ob das folgende die beste Lï¿½sung fï¿½r Windows ist, weiï¿½ ich nicht.
    Aber es ist eine. */s
 #ifndef PKGDATADIR
 #define PKGDATADIR (PACKAGE"-"VERSION"\\data")
@@ -54,4 +58,3 @@
 
 
 #endif
-

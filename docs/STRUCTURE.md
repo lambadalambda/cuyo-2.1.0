@@ -19,7 +19,7 @@ The release is configured with `./configure` and built with `make`.
 Important build inputs:
 
 - C++ compiler, `make`, Autotools if regenerating `configure` files.
-- SDL 1.2 and SDL_mixer. The current configure checks are in `configure.ac` via `AM_PATH_SDL_CUYO(1.2.0)` and direct `SDL_mixer` checks.
+- SDL 1.2 and SDL_mixer. The current configure checks are in `configure.ac` via `AM_PATH_SDL_CUYO(1.2.0)` and direct `SDL_mixer` checks. On modern Homebrew, the port can use `sdl12-compat` plus an `SDL2_mixer` fallback because SDL_mixer 1.2 is no longer packaged.
 - zlib, optional at build time, enables loading `.xpm.gz` assets.
 - gettext tooling for translations.
 - flex and bison when regenerating `src/scanner.cc`, `src/parser.cc`, or `src/parser.h` from `src/scanner.ll` and `src/parser.yy`.
@@ -40,6 +40,7 @@ Runtime assets are found through `PfadIterator` in `src/pfaditerator.cpp`.
 - Passed level files can make their own directory the search base.
 - Installed builds use the compiled `PKGDATADIR` value.
 - Builds defining `MACOSX` ignore `PKGDATADIR` and search relative to the executable at `../Resources/`, which is the old app-bundle path.
+- For source-tree builds configured with `--datadir=$(pwd)/data`, Automake expands runtime data to `$(datadir)/cuyo`. Create `data/cuyo -> .` or run with an equivalent local data layout.
 
 Modern macOS porting should preserve this behavior for app bundles while also making local development builds easy to run from the source tree.
 
@@ -71,6 +72,6 @@ Modern macOS porting should preserve this behavior for app bundles while also ma
 The code already has a historical `MACOSX` data-path branch, but the main portability risk is SDL 1.2. Modern macOS typically provides SDL2, or SDL 1.2 compatibility through packages such as `sdl12-compat`. A careful port can proceed in small stages:
 
 - First make the existing SDL 1.2 build work with contemporary compilers and package paths.
-- Then decide whether to keep SDL 1.2 through compatibility libraries or migrate the rendering/event/audio layer to SDL2.
+- Keep SDL 1.2 through `sdl12-compat` where possible. Since Homebrew no longer ships SDL_mixer 1.2, the current port links Cuyo's existing sound code to SDL2_mixer through a small local compatibility declaration header.
 - Keep data lookup testable for both source-tree runs and macOS app bundles.
 - Avoid rewriting game logic while stabilizing the platform layer.
