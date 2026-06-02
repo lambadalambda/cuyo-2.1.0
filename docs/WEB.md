@@ -51,6 +51,8 @@ This keeps SDL 1 video/input and uses Emscripten's `libmodplug` port to decode `
 
 The repository includes a Pages workflow at `.github/workflows/pages.yml`. On pushes to `main`, it installs Emscripten, runs `WEB_SOUND=1 web/build.sh`, verifies the package with `node cuyo.js -h`, uploads `web/dist/`, and deploys the playable browser build to GitHub Pages.
 
+Live build: <https://lambadalambda.github.io/cuyo-2.1.0/>
+
 ## Manual Configure Probe
 
 The manual configure command is useful while debugging configure or compiler probes. Use an out-of-tree build so the native macOS configuration remains intact:
