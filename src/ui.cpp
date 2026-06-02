@@ -27,6 +27,10 @@ Modified 2006,2008,2010,2011,2014 by the cuyo developers
 #include <unistd.h>
 #endif
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #include <vector>
 #include <stdio.h>
 
@@ -78,6 +82,12 @@ BlattHauptmenu * mBlattMenu;
 /** Welches "Blatt" wird grad angezeigt */
 Blatt * mBlatt;
 
+#ifdef __EMSCRIPTEN__
+int mWebZeit;
+int mWebGraphikAusgefallen;
+bool mWebDestroyed;
+#endif
+
 
 
 
@@ -89,6 +99,41 @@ Blatt * mBlatt;
 void menuAufruf(int id);
 
 void vielleichtAllesAnzeigen();
+
+void runStep(int & zeit, int & graphikAusgefallen, bool darfWarten);
+
+#ifdef __EMSCRIPTEN__
+void logWebError(const Fehler & f) {
+  print_to_stderr(_sprintf("Error: %s\n", f.getText().data()));
+}
+
+void stopWebLoop() {
+  emscripten_cancel_main_loop();
+  if (!mWebDestroyed) {
+    mWebDestroyed = true;
+    try {
+      destroy();
+    } catch (Fehler f) {
+      logWebError(f);
+    }
+  }
+}
+
+void webMainLoopStep() {
+  try {
+    if (mQuit) {
+      stopWebLoop();
+      return;
+    }
+    runStep(mWebZeit, mWebGraphikAusgefallen, false);
+    if (mQuit)
+      stopWebLoop();
+  } catch (Fehler f) {
+    logWebError(f);
+    stopWebLoop();
+  }
+}
+#endif
 
 
 /***************************************************************************/
@@ -165,61 +210,73 @@ void zeitSchritt() {
 
 
 
+void runStep(int & zeit, int & graphikAusgefallen, bool darfWarten) {
+  /* Alle wartenden Events aus der Queue holen. Wenn eins dieser Events
+     ein Graphik-Update fordert, dann wird das sofort ausgeführt, auch
+     wenn wir in Zeitnot sind. Deshalb von früher rumliegende
+     Graphikupdate-Bestellungen kurz wegspeichern */
+  bool gun_merk = mGraphikUpdateNoetig;
+  mGraphikUpdateNoetig = false;
+  SDL_Event evt;
+  while (SDLTools::pollEvent(evt))
+    doEvent(evt);
+
+  if (mGraphikUpdateNoetig) {
+    sofortAllesAnzeigen();
+    graphikAusgefallen = 0;
+  } else {
+    mGraphikUpdateNoetig = gun_merk;
+  }
+
+  /* Ein bisschen Zeit für's Betriebsystem */
+  /* (Geht das nicht besser?) */
+  if (darfWarten)
+    SDL_Delay(10);
+
+  int akt_zeit = SDL_GetTicks();
+  if (akt_zeit > zeit) {
+    zeitSchritt();
+
+    /* Wenn wir schon einen ganzen Zeitschritt verspaetung haben
+       (und die Graphik nicht grad eben schon zu oft ausgefallen ist),
+       dann Graphik ausfallen lassen */
+    bool ausfallen = akt_zeit - zeit > 80 && graphikAusgefallen < 3;
+    if (ausfallen) graphikAusgefallen++; else graphikAusgefallen = 0;
+
+    if (!ausfallen) {
+      /* Graphik (falls nötig) updaten. Möglicherweise handelt es sich
+         um einen Update, der gar nicht von diesem zeitSchritt()-Aufruf
+         gefordert wurde, sondern von einem älteren */
+      vielleichtAllesAnzeigen();
+    }
+
+    zeit += 80;
+    /* Nicht zu viel Verspaetung ansammeln lassen: Wenn wir schon 5
+       Zeitschritte verspaetung haben, ist wohl nix zu machen; dann
+       laeuft das Spiel halt langsamer */
+    if (zeit < akt_zeit - 300)
+      zeit = akt_zeit - 300;
+  }
+}
+
+
+
 void run() {
   mQuit = false;
   int zeit = SDL_GetTicks() + 80;
   /* Wie oft hintereinander ist die Graphik grad ausgefallen? */
   int graphikAusgefallen = 0;
 
+#ifdef __EMSCRIPTEN__
+  mWebZeit = zeit;
+  mWebGraphikAusgefallen = graphikAusgefallen;
+  mWebDestroyed = false;
+  emscripten_set_main_loop(webMainLoopStep, 0, 1);
+#else
   while (!mQuit) {
-  
-  
-    /* Alle wartenden Events aus der Queue holen. Wenn eins dieser Events
-       ein Graphik-Update fordert, dann wird das sofort ausgeführt, auch
-       wenn wir in Zeitnot sind. Deshalb von früher rumliegende
-       Graphikupdate-Bestellungen kurz wegspeichern */
-    bool gun_merk = mGraphikUpdateNoetig;
-    mGraphikUpdateNoetig = false;
-    SDL_Event evt;
-    while (SDLTools::pollEvent(evt))
-      doEvent(evt);
-      
-    if (mGraphikUpdateNoetig) {
-      sofortAllesAnzeigen();
-      graphikAusgefallen = 0;
-    } else {
-      mGraphikUpdateNoetig = gun_merk;
-    }
-    
-    /* Ein bisschen Zeit für's Betriebsystem */
-    /* (Geht das nicht besser?) */
-    SDL_Delay(10);
-    
-    int akt_zeit = SDL_GetTicks();
-    if (akt_zeit > zeit) {
-      zeitSchritt();
-
-      /* Wenn wir schon einen ganzen Zeitschritt verspaetung haben
-         (und die Graphik nicht grad eben schon zu oft ausgefallen ist),
-         dann Graphik ausfallen lassen */
-      bool ausfallen = akt_zeit - zeit > 80 && graphikAusgefallen < 3;
-      if (ausfallen) graphikAusgefallen++; else graphikAusgefallen = 0;
-      
-      if (!ausfallen) {
-        /* Graphik (falls nötig) updaten. Möglicherweise handelt es sich
-           um einen Update, der gar nicht von diesem zeitSchritt()-Aufruf
-           gefordert wurde, sondern von einem älteren */
-        vielleichtAllesAnzeigen();
-      }
-
-      zeit += 80;
-      /* Nicht zu viel Verspaetung ansammeln lassen: Wenn wir schon 5
-         Zeitschritte verspaetung haben, ist wohl nix zu machen; dann
-	 laeuft das Spiel halt langsamer */
-      if (zeit < akt_zeit - 300)
-        zeit = akt_zeit - 300;
-    }
+    runStep(zeit, graphikAusgefallen, true);
   }
+#endif
 }
 
 

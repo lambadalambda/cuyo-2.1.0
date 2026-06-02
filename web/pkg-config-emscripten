@@ -1,0 +1,21 @@
+#! /bin/sh
+
+set -eu
+
+case "$1" in
+  --exists)
+    test "$2" = SDL2_mixer
+    ;;
+  --cflags)
+    test "$2" = SDL2_mixer
+    echo '-sUSE_SDL=1 -sUSE_SDL_MIXER=2 -sUSE_ZLIB=1'
+    ;;
+  --libs)
+    test "$2" = SDL2_mixer
+    echo ''
+    ;;
+  *)
+    echo "unsupported pkg-config argument for Emscripten shim: $1" >&2
+    exit 1
+    ;;
+esac

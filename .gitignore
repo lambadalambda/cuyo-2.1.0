@@ -35,3 +35,11 @@
 
 # macOS metadata
 .DS_Store
+
+# Emscripten/web build outputs
+/build-web/
+/web/dist/
+
+# Playwright smoke-test outputs
+/test-results/
+/playwright-report/

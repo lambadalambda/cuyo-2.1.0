@@ -29,7 +29,11 @@ SUBDIRS = src data docs icons po
 # AUTOMAKE_OPTIONS = foreign 
 
 
-EXTRA_DIST = autogen.sh sdl.m4 macos/build-app.sh
+EXTRA_DIST = autogen.sh sdl.m4 macos/build-app.sh \
+  .github/workflows/pages.yml \
+  docs/WEB.md \
+  web/build.sh web/index.html web/pkg-config \
+  web/pkg-config-emscripten web/sdl-config-emscripten
 
 APP_BUNDLE = Cuyo.app
 

@@ -54,6 +54,7 @@ SDL_Surface * gSampleSurface32 = 0;
 
 /* The pixel format used for maskedDisplayFormat() */
 SDL_PixelFormat gMaskedFormat;
+Uint8 gMaskedColorKey;
 /* The replacement colour for the ColourKey, if necessary */
 Uint8 gColkeyErsatz;
 
@@ -68,6 +69,24 @@ int gVirtualWidth = L_usual_width;
 int gVirtualHeight = L_usual_height;
 
 bool gFullScreen = false;
+
+
+void setMaskedFormatColorKey(Uint8 colkey) {
+  gMaskedColorKey = colkey;
+#ifndef __EMSCRIPTEN__
+  gMaskedFormat.colorkey = colkey;
+#endif
+}
+
+
+void setSurfaceColorKey(SDL_Surface * surface, Uint8 colkey) {
+#ifdef __EMSCRIPTEN__
+  SDLASSERT(SDL_SetColorKey(surface, SDL_SRCCOLORKEY, colkey) == 0);
+#else
+  surface->flags |= SDL_SRCCOLORKEY;
+  surface->format->colorkey = colkey;
+#endif
+}
 
 
 void myQuitSDL() {
@@ -128,6 +147,7 @@ bool fullscreenSize(int & w, int & h) {
   if (modes == (SDL_Rect**) -1) {
     w = L_preferred_width;
     h = L_preferred_height;
+    return true;
   }
   
   /* Return the smallest resolution which is as least as
@@ -201,7 +221,7 @@ void computeMaskedFormat() {
     gMaskedFormat.palette = neupal;
 
     if (ncolours < 255) {
-      gMaskedFormat.colorkey = ncolours + 1;
+      setMaskedFormatColorKey(ncolours + 1);
       gColkeyErsatz = 0;  // Wird eh nicht benutzt...
     }
     else {
@@ -231,7 +251,7 @@ void computeMaskedFormat() {
 
       #undef DIST
 
-      gMaskedFormat.colorkey = c2best;
+      setMaskedFormatColorKey(c2best);
       gColkeyErsatz = c1best;
     }
   }
@@ -262,8 +282,10 @@ void initSDL(int opt_w, int opt_h) {
   computeMaskedFormat();
   
  
+#ifndef __EMSCRIPTEN__
   SDL_EventState(SDL_KEYUP, SDL_IGNORE);
   SDL_EventState(SDL_ACTIVEEVENT, SDL_IGNORE);
+#endif
   
   /* We need the characters corresponding to key-events for the menus:
      For example, on a French keyboard, shift-& is 1 */
@@ -458,9 +480,8 @@ SDL_Surface * maskedDisplayFormat(SDL_Surface * src) {
        Seufz. Also selber nachbearbeiten. */
     SDLASSERT(!SDL_MUSTLOCK(src) && !SDL_MUSTLOCK(ret));
 
-    ret->flags |= SDL_SRCCOLORKEY;
-    Uint8 colkey = gMaskedFormat.colorkey;
-    ret->format->colorkey = colkey;
+    Uint8 colkey = gMaskedColorKey;
+    setSurfaceColorKey(ret, colkey);
     Uint32 amask = src->format->Amask;
     Uint8 * srcrow = (Uint8 *) src->pixels;
     Uint8 * retrow = (Uint8 *) ret->pixels;
@@ -501,9 +522,6 @@ SDL_Surface * scaleSurface(SDL_Surface * s) {
   int h2 = s->h * gScale / scale_base;
   SDL_Surface * ret = SDLTools::createSurface32(w2+1, h2+1);
 
-  SDL_LockSurface(s);
-  SDL_LockSurface(ret);
-
   /* Fill the safety margin (which is there to buffer rounding errors in
      Area::blitSurface().). */
   Uint32 trans=SDL_MapRGBA(ret->format,0,0,0,0);
@@ -511,6 +529,9 @@ SDL_Surface * scaleSurface(SDL_Surface * s) {
   SDL_FillRect(ret,&r,trans);
   r=rect(0,h2,w2,1);
   SDL_FillRect(ret,&r,trans);
+
+  SDL_LockSurface(s);
+  SDL_LockSurface(ret);
 
   for (int y = 0; y < h2; y++) {
     for (int x = 0; x < w2; x++) {
@@ -593,8 +614,15 @@ int getScale() {
    And for resize events, the window and scaling is already
    prepared. */
 bool pollEvent(SDL_Event & evt) {
+#ifdef __EMSCRIPTEN__
+  do {
+    if (!SDL_PollEvent(&evt))
+      return false;
+  } while (evt.type == SDL_KEYUP || evt.type == SDL_ACTIVEEVENT);
+#else
   if (!SDL_PollEvent(&evt))
     return false;
+#endif
   
   if (evt.type == SDL_VIDEORESIZE) {
     setVideoMode(evt.resize.w, evt.resize.h);
@@ -984,4 +1012,3 @@ namespace Area {
   }
 
 }
-

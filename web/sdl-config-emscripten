@@ -1,0 +1,22 @@
+#! /bin/sh
+
+set -eu
+
+for arg in "$@"; do
+  case "$arg" in
+    --version)
+      echo 1.2.15
+      exit 0
+      ;;
+    --cflags)
+      echo '-sUSE_SDL=1 -sUSE_SDL_MIXER=2 -sUSE_ZLIB=1'
+      exit 0
+      ;;
+    --libs)
+      echo '-sUSE_SDL=1 -sUSE_ZLIB=1'
+      exit 0
+      ;;
+  esac
+done
+
+exit 0

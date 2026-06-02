@@ -25,14 +25,223 @@ Modified 2003-2006,2008,2010,2011,2014 by the cuyo developers
 
 #include <SDL.h>
 
+#include "cuyointl.h"
+#include "sound.h"
+#include "stringzeug.h"
+
+#if defined(__EMSCRIPTEN__) && !defined(CUYO_WEB_ENABLE_SOUND)
+
+namespace Sound {
+
+void init() {}
+void destroy() {}
+void checkePrefsStatus() {}
+void setMusic(Str) {}
+int ladSample(Str) { return sample_nix; }
+void loescheUserSamples() {}
+void playSample(int, SoundOrt, int, int) {}
+
+}
+
+#elif defined(__EMSCRIPTEN__) && defined(CUYO_WEB_ENABLE_SOUND)
+
+#include <cstdio>
+#include <cstring>
+
+#include <libmodplug/modplug.h>
+
+#include "fehler.h"
+#include "pfaditerator.h"
+#include "prefsdaten.h"
+
+#define web_sound_freq 44100
+#define web_sound_chunk_size 1024
+#define web_sound_music_volume 256
+
+namespace {
+
+bool ladDatei(const Str & pfad, std::vector<unsigned char> & inhalt) {
+  FILE * datei = fopen(pfad.data(), "rb");
+  if (!datei)
+    return false;
+
+  if (fseek(datei, 0, SEEK_END) != 0) {
+    fclose(datei);
+    return false;
+  }
+
+  long groesse = ftell(datei);
+  if (groesse <= 0 || groesse > 0x7fffffffL) {
+    fclose(datei);
+    return false;
+  }
+
+  rewind(datei);
+  inhalt.resize(groesse);
+  size_t gelesen = fread(&inhalt[0], 1, inhalt.size(), datei);
+  fclose(datei);
+
+  return gelesen == inhalt.size();
+}
+
+}
+
+namespace Sound {
+
+  bool mSoundInitialisiert;
+  bool mSoundGeht;
+  ModPlugFile * mAktMod;
+  std::vector<unsigned char> mAktModDaten;
+
+void loescheMusic() {
+  if (!mSoundGeht)
+    return;
+
+  SDL_LockAudio();
+  ModPlugFile * alt = mAktMod;
+  mAktMod = 0;
+  SDL_UnlockAudio();
+
+  if (alt)
+    ModPlug_Unload(alt);
+  mAktModDaten.clear();
+}
+
+void audioCallback(void *, Uint8 * stream, int len) {
+  memset(stream, 0, len);
+
+  if (!mAktMod)
+    return;
+
+  int pos = 0;
+  while (pos < len) {
+    int gelesen = ModPlug_Read(mAktMod, stream + pos, len - pos);
+    if (gelesen <= 0) {
+      ModPlug_Seek(mAktMod, 0);
+      gelesen = ModPlug_Read(mAktMod, stream + pos, len - pos);
+      if (gelesen <= 0)
+        break;
+    }
+    pos += gelesen;
+  }
+}
+
+void init() {
+  mSoundInitialisiert = false;
+  mSoundGeht = false;
+  mAktMod = 0;
+
+  checkePrefsStatus();
+}
+
+void destroy() {
+  loescheMusic();
+
+  if (!mSoundGeht)
+    return;
+
+  SDL_CloseAudio();
+  SDL_QuitSubSystem(SDL_INIT_AUDIO);
+  mSoundGeht = false;
+}
+
+void checkePrefsStatus() {
+  if (mSoundGeht && !PrefsDaten::getSound()) {
+    loescheMusic();
+    SDL_PauseAudio(1);
+    return;
+  }
+
+  if (mSoundInitialisiert)
+    return;
+  if (!PrefsDaten::getSound())
+    return;
+
+  mSoundInitialisiert = true;
+
+  if (SDL_InitSubSystem(SDL_INIT_AUDIO) < 0) {
+    // TRANSLATORS: The %s is a (hopefully) more specific error message
+    print_to_stderr(_sprintf("Sound does not work: %s\n", SDL_GetError()));
+    return;
+  }
+
+  SDL_AudioSpec spec;
+  memset(&spec, 0, sizeof(spec));
+  spec.freq = web_sound_freq;
+  spec.format = AUDIO_S16;
+  spec.channels = 2;
+  spec.samples = web_sound_chunk_size;
+  spec.callback = audioCallback;
+
+  if (SDL_OpenAudio(&spec, 0) < 0) {
+    // TRANSLATORS: The %s is a (hopefully) more specific error message
+    print_to_stderr(_sprintf("Sound does not work: %s\n", SDL_GetError()));
+    SDL_QuitSubSystem(SDL_INIT_AUDIO);
+    return;
+  }
+
+  ModPlug_Settings einstellungen;
+  ModPlug_GetSettings(&einstellungen);
+  einstellungen.mChannels = 2;
+  einstellungen.mBits = 16;
+  einstellungen.mFrequency = web_sound_freq;
+  einstellungen.mResamplingMode = MODPLUG_RESAMPLE_LINEAR;
+  einstellungen.mLoopCount = -1;
+  ModPlug_SetSettings(&einstellungen);
+
+  mSoundGeht = true;
+}
+
+void setMusic(Str na) {
+  if (!mSoundGeht)
+    return;
+
+  loescheMusic();
+
+  if (na == "" || !PrefsDaten::getSound()) {
+    SDL_PauseAudio(1);
+    return;
+  }
+
+  try {
+    for (PfadIterator pi(_sprintf("sounds/%s", na.data()));; ++pi) {
+      std::vector<unsigned char> daten;
+      if (!ladDatei(pi.pfad(), daten))
+        continue;
+
+      ModPlugFile * neu = ModPlug_Load(&daten[0], (int) daten.size());
+      if (!neu)
+        continue;
+
+      ModPlug_SetMasterVolume(neu, web_sound_music_volume);
+
+      SDL_LockAudio();
+      mAktMod = neu;
+      mAktModDaten.swap(daten);
+      SDL_UnlockAudio();
+      SDL_PauseAudio(0);
+      return;
+    }
+  } catch (Fehler fe) {
+    print_to_stderr(fe.getText()+"\n");
+    return;
+  }
+}
+
+int ladSample(Str) { return sample_nix; }
+void loescheUserSamples() {}
+void playSample(int, SoundOrt, int, int) {}
+
+} // namespace Sound
+
+#else
+
 #if HAVE_SDL2_MIXER
 #include "sdl2_mixer_compat.h"
 #else
 #include <SDL_mixer.h>
 #endif
 
-#include "cuyointl.h"
-#include "sound.h"
 #include "pfaditerator.h"
 #include "fehler.h"
 
@@ -271,3 +480,5 @@ void playSample(int nr, SoundOrt so, int xz /*=1*/, int xn /*=2*/) {
 
 
 } // namespace Sound
+
+#endif
